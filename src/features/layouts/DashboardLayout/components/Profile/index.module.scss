@@ -1,0 +1,174 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.profile {
+  position: relative;
+
+  &.sidebarProfile {
+    width: 100%;
+    max-width: 100%;
+    // padding: 0.5rem 0;
+    // border-top: 1px solid theme.$Recepto-Grey-Light-200;
+    margin-top: auto;
+    overflow: visible; // Allow dropdown to escape
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &.collapsed {
+    overflow: visible !important;
+
+    &.sidebarProfile {
+      overflow: visible !important;
+    }
+
+    .profileDropdown {
+      width: 100% !important;
+    }
+
+    .profileTrigger {
+      justify-content: center !important;
+      padding: 0.625rem !important;
+
+      &.sidebarProfile {
+        justify-content: center !important;
+        padding: 0.625rem !important;
+      }
+
+      &Content {
+        display: none !important;
+      }
+    }
+  }
+
+  &Dropdown {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+
+    .dropdown {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .dropdownTrigger {
+      border-color: white;
+      width: 100%;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .dropdownTrigger.isOpen {
+      border: 1px solid theme.$Recepto-Hover;
+      border-bottom: none;
+    }
+
+    @media (max-width: 1380px) {
+      width: 100% !important;
+    }
+  }
+
+  &Icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.profileTrigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &.sidebarProfile {
+    width: 100%;
+    padding: 0.5rem 0.625rem;
+    border-radius: 12px;
+    transition: background-color 0.2s ease;
+    justify-content: flex-start;
+
+    &:hover {
+      background-color: rgba(99, 102, 241, 0.04);
+    }
+  }
+
+  &Image {
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  &Content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    flex: 1;
+    text-align: left;
+    overflow: hidden;
+    max-width: calc(100% - 52px); // Account for avatar + gap
+
+    @media (max-width: 1380px) {
+      display: none;
+    }
+  }
+
+  &Name {
+    font-size: 14px;
+    font-weight: 500;
+    color: theme.$Recepto-Gray;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+  }
+
+  &Role {
+    font-size: 12px;
+    color: theme.$Recepto-Grey-Light-400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    max-width: 100%;
+    display: block;
+
+    &Admin {
+      color: theme.$Recepto-Grey-Light-400;
+    }
+  }
+}
+
+.filterItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 2px 0;
+
+  span {
+    flex: 1;
+    font-size: 14px;
+    color: inherit;
+  }
+}
+
+.filterCheckbox {
+  width: 16px;
+  height: 16px;
+  margin-left: 12px;
+  cursor: pointer;
+  accent-color: #007bff;
+  border-radius: 3px;
+
+  &:checked {
+    accent-color: #0056b3;
+  }
+
+  &:hover {
+    transform: scale(1.1);
+    transition: transform 0.1s ease;
+  }
+}

@@ -1,0 +1,73 @@
+@use "@theme" as theme;
+
+.openRate {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  width: 100%;
+
+  &Tooltip {
+    background-color: theme.$Recepto-Grey-Light-100;
+    padding: 0.25rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.25rem;
+    color: theme.$Recepto-Grey-Light-700;
+  }
+
+  &InfoIcon {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: theme.$Recepto-Grey-Light-400;
+    font-size: 0.875rem;
+  }
+}
+
+.outreachTemplateHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &Icon {
+    color: theme.$Recepto-Grey-Light-500;
+    flex-shrink: 0;
+  }
+}
+
+.automationConfigHeader {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+
+  &Icon {
+    color: theme.$Recepto-Grey-Light-500;
+    flex-shrink: 0;
+  }
+}
+
+.mailsHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &Icon {
+    color: theme.$Recepto-Grey-Light-500;
+    flex-shrink: 0;
+  }
+}
+
+.linkedinHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &Icon {
+    color: theme.$Recepto-Grey-Light-500;
+    flex-shrink: 0;
+  }
+}

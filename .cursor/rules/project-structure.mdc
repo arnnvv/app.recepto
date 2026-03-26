@@ -1,0 +1,119 @@
+---
+description: "Project folder layout and where to add or find code. Apply when creating new files, adding features, deciding where to place code, or when the user asks about project structure."
+alwaysApply: false
+---
+# Project Structure
+
+This document describes the LiveIntent Panel (React + TypeScript + Vite) folder layout and where to add or find code.
+
+## Root layout
+PROJECT_ROOT/
+├── .cursor/rules/ # Cursor rule files (.mdc)
+├── .cursor/skills/ # Cursor skills (e.g. ui-design-brain for UI component best practices)
+├── .github/ # CI/CD, workflows, copilot instructions
+├── amplify/ # AWS Amplify backend (auth, data, functions)
+├── public/ # Static assets (favicons, images, robots, sitemap)
+├── src/ # Application source (see below)
+├── index.html
+├── package.json
+├── vite.config.ts
+├── tsconfig.json
+├── eslint.config.js
+├── docker-compose.yml
+├── Dockerfile
+└── README.md
+
+## Source (`src/`)
+
+The app uses a **feature-based** layout with shared **app** code and **path aliases** (`@/`, `@app/`, `@components/`, `@store/`, `@services/`, `@features/`, `@utils/`, `@assets/`, `@hooks/`, `@context/`).
+src/
+├── app/ # Core app: components, store, services, hooks, routes
+├── features/ # Feature modules: layouts and pages
+├── utils/ # Shared utilities, constants, styles, types
+├── types/ # Global type declarations (e.g. vite-env, persona-filters)
+└── index.scss # Global styles entry
+
+
+## App (`src/app/`)
+
+Core application code: reusable UI, state, API, routing, and cross-cutting services.
+
+| Folder | Purpose |
+|--------|---------|
+| `components/` | Reusable UI components (one folder per component: `index.tsx` + `index.module.scss`) |
+| `context/` | React context providers |
+| `hooks/` | Shared React hooks (e.g. debounce, pagination, click-outside) |
+| `layouts/` | App-level layouts (e.g. CenterContent) |
+| `routes.tsx` | Route configuration |
+| `store/` | Redux: `slices/`, `api/` (RTK Query), `actions/` |
+| `services/` | API clients, analytics (Mixpanel), Sentry, New Relic, SSE, Amplify |
+| `types/` | App-level TypeScript types (extension, model, etc.) |
+| `assets/` | Fonts, images, SVGs used by the app |
+| `index.tsx` | App entry / root component |
+
+**Store layout:**
+
+- `store/slices/` – Redux slices (auth, filter, leads, sidebar, etc.)
+- `store/api/` – RTK Query APIs (`backend/`, `cms/`, `extension/`, `utils/`)
+- `store/actions/` – Global actions (e.g. reset on logout)
+
+**Services layout:**
+
+- `services/api/backend/` – Backend API modules (auth, leads, outreach, etc.)
+- `services/api/extension/` – Extension API
+- `services/analytics/`, `sentry/`, `newrelic/`, `sse/`, `amplify/` – Other services
+
+## Features (`src/features/`)
+
+Feature-based modules: **layouts** (shells, nav) and **pages** (screens and their components).
+features/
+├── layouts/ # Route-level layouts
+│ ├── AuthenticationLayout/
+│ ├── DashboardLayout/ # Main app shell (NavBar, Sidebar, etc.)
+│ ├── PlatformLayout/
+│ ├── ProtectedListenerRouteLayout/
+│ └── SettingsLayout/
+└── pages/ # Full-page features
+├── Dashboard/ # Main dashboard (HomePage, OutreachBot, Configuration, etc.)
+├── DowntimeScreen/
+├── LeadSideBar/
+├── Login/
+├── OAuth/
+├── Onboarding/
+├── Platform/ # Slack, Whatsapp
+├── Settings/ # Billing, EmailAccounts, HubspotConfig, etc.
+└── ...
+
+**Page structure:** Each page (e.g. `Dashboard/OutreachBot/`) typically has:
+
+- `index.tsx` + `index.module.scss` for the page
+- `components/` for page-specific components (each with `index.tsx` + `index.module.scss`)
+
+## Utils (`src/utils/`)
+
+Shared logic and styling: no React or Redux, used by `app/` and `features/`.
+
+| Folder / file | Purpose |
+|---------------|---------|
+| `constants/` | Enums, routes, API tags, env, external links, etc. |
+| `styles/` | Theme (`theme/`), typography, responsive utilities |
+| `classes/` | Class name helpers (e.g. mergeModuleClasses) |
+| `data-utils/` | Data helpers (credits, leads, CSV, etc.) |
+| `validators/` | Validation (e.g. email) |
+| `avatar/`, `image/`, `text-utils/`, `type/` | Small utility groups |
+| Root `.ts` files | Standalone utils (e.g. `layoutUtils.ts`, `cn.ts`) |
+
+## Where to put new code
+
+| Type of code | Location |
+|--------------|----------|
+| Reusable UI component | `src/app/components/ComponentName/` |
+| Redux slice | `src/app/store/slices/` |
+| RTK Query API | `src/app/store/api/` |
+| Backend API module | `src/app/services/api/backend/` |
+| Shared hook | `src/app/hooks/` |
+| Route layout | `src/features/layouts/LayoutName/` |
+| Page / screen | `src/features/pages/Area/PageName/` |
+| Page-only component | `src/features/pages/Area/PageName/components/` |
+| Shared constant or util | `src/utils/` (e.g. `constants/`, `data-utils/`) |
+| Global type declaration | `src/types/` or `src/app/types/` |

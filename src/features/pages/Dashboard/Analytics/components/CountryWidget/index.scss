@@ -1,0 +1,359 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.country-widget {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  width: 100%;
+  height: 420px; // Reduced height as requested
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  position: relative; // For tooltip positioning
+}
+
+.country-widget-loading,
+.country-widget-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 13px;
+  color: #64748b;
+  background: #f8fafc;
+}
+
+.country-widget-loading-shimmer {
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 1rem;
+}
+
+// Header - matching redesign styles
+.country-widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e2e8f0;
+
+  .title-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  // ... existing title styles kept mostly same, just slight spacing tweaks ...
+  .icon-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .title-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 400;
+  }
+
+  .total-stats {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  .total-amount {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+    line-height: 1.2;
+  }
+
+  .total-label {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+  }
+}
+
+// Content area
+.country-widget-content {
+  display: flex;
+  flex-direction: row; // Side by side
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+
+  @media (max-width: 900px) {
+    flex-direction: column; // Stack on smaller screens
+  }
+}
+
+// Map Section (Left/Main)
+.map-section-main {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 10px 0 10px 0; // Reduced left padding, no right padding
+  margin-right: 16px; // Add gap between map and stats
+  background: transparent;
+}
+
+// Tooltip Styling - Light Mode Friendly
+.map-tooltip {
+  position: absolute;
+  z-index: 100;
+  background: #ffffff;
+  color: #1e293b;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  pointer-events: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  border: 1px solid #e2e8f0;
+  max-width: 200px; // Max width for wrapping
+  white-space: normal; // Allow wrapping
+  word-wrap: break-word;
+  transform: translateX(-50%);
+
+  .tooltip-city {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .tooltip-stats {
+    color: #64748b;
+    font-size: 12px;
+  }
+}
+
+.world-map {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 8px; // Soft rounded corners
+  overflow: hidden; // Clip content to rounded corners
+
+  .marker-glow {
+    transition:
+      r 0.3s ease,
+      opacity 0.3s ease;
+  }
+
+  .marker-glow.ripple {
+    animation: marker-ripple 0.6s ease-out;
+  }
+
+  .marker-inner {
+    transition:
+      r 0.2s ease,
+      fill 0.2s ease;
+  }
+
+  .marker-inner:hover {
+    fill: #7c3aed;
+  }
+}
+
+// Right Section: Sidebar List
+.stats-section-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  padding: 20px 24px 20px 10px;
+  background: transparent;
+  border-left: none;
+  display: flex;
+  flex-direction: column;
+
+  @media (max-width: 900px) {
+    width: 100%;
+    border-top: 1px solid #e2e8f0;
+    height: auto;
+    padding: 24px;
+    padding-bottom: 24px;
+  }
+}
+
+.country-list-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100%;
+  padding: 8px 16px 16px 0; // Increased right padding to prevent scrollbar overlap
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch; // Smooth scrolling on iOS
+  will-change: scroll-position; // Hint for browser optimization
+  transform: translateZ(0); // Force hardware acceleration
+  backface-visibility: hidden; // Prevent jittering
+
+  // Auto-hide scrollbar - shows on hover
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: transparent; // Hidden by default
+    border-radius: 3px;
+    transition: background 0.3s;
+  }
+
+  // Show scrollbar on hover
+  &:hover::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+  }
+
+  &:hover::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+
+  // Firefox scrollbar - auto-hide not fully supported, keep thin
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+
+  &:hover {
+    scrollbar-color: #cbd5e1 transparent;
+  }
+}
+
+// Item Styling (Progress Bar Style)
+.country-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  padding: 4px 0;
+  will-change: transform, opacity; // Smooth animations
+  transform: translateZ(0); // Force GPU layer
+
+  &:hover,
+  &.active {
+    .country-name {
+      color: #8b5cf6;
+    }
+
+    .progress-fill {
+      background: #7c3aed;
+    }
+  }
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.country-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+// Others dot wrapper (for "Other Locations" item)
+.others-dot-wrapper {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  background: #f1f5f9;
+}
+
+.others-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+.country-name {
+  font-size: 12px; // Scaled down
+  font-weight: 500;
+  color: #334155;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.15s ease;
+}
+
+.stats-value {
+  font-size: 11px; // Scaled down
+  font-weight: 600;
+  color: #1e293b;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+// Progress Bar
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: #f1f5f9;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #8b5cf6;
+  border-radius: 2px;
+  transition: background 0.2s ease;
+
+  &.others-fill {
+    background: #94a3b8;
+  }
+}
+
+.no-data {
+  width: 100%;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 13px;
+  padding: 12px;
+}

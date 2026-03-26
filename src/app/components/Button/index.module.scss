@@ -1,0 +1,148 @@
+@use "@theme" as theme;
+@use "@typography" as typography;
+.default {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  outline: none;
+  border: none;
+  @include typography.Tag-L;
+  height: 100%;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  width: fit-content;
+  border-radius: 7px;
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+// Variant classes
+.primary {
+  // Primary variant styles
+  background-color: transparent;
+}
+
+.secondary {
+  // Secondary variant styles
+  background-color: transparent;
+}
+
+.white {
+  // White variant styles
+  background-color: transparent;
+}
+
+.whiteOutline {
+  // White with border variant styles
+  background-color: theme.$Recepto-White;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  @include typography.Tag-M;
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-200;
+  }
+}
+
+.dangerOutline {
+  // Danger with border variant styles
+  background-color: theme.$Recepto-White;
+  border: 1px solid theme.$Recepto-Error-600;
+  color: theme.$Recepto-Error-600;
+  @include typography.Tag-M;
+  &:hover {
+    background-color: theme.$Recepto-Error-50;
+  }
+}
+
+.outline {
+  // Outline variant styles
+  background-color: transparent;
+}
+
+.danger {
+  // Danger variant styles
+  background-color: transparent;
+}
+
+.success {
+  // Success variant styles
+  background-color: transparent;
+}
+
+// Size classes
+.small {
+  // Small size styles
+  padding: 0.25rem 0.5rem;
+}
+
+.medium {
+  // Medium size styles
+  padding: 0.5rem 1rem;
+}
+
+.large {
+  // Large size styles
+  padding: 0.75rem 1.5rem;
+}
+
+// State classes
+.fullWidth {
+  // Full width styles
+  width: 100%;
+}
+
+.loading {
+  // Loading state styles
+  opacity: 0.7;
+}
+
+.disabled {
+  // Disabled state styles
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+// Icon and content containers
+.iconContainer {
+  // Icon container styles
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.content {
+  // Text content container styles
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.icon {
+  // Individual icon styles
+  display: flex;
+  align-items: center;
+}
+
+// Loading spinner
+.spinner {
+  // Spinner container styles
+  display: flex;
+  align-items: center;
+}
+
+.spinnerDot {
+  // Spinner dot animation styles
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

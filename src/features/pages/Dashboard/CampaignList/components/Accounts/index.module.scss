@@ -1,0 +1,67 @@
+@use "@theme" as theme;
+@use "@typography" as typography;
+
+.accounts {
+  display: flex;
+  align-items: center;
+
+  &Container {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    cursor: default;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-50;
+    }
+  }
+
+  &Icon {
+    width: 16px;
+    height: 16px;
+    color: theme.$Recepto-Grey-Light-500;
+    flex-shrink: 0;
+  }
+
+  &Count {
+    @include typography.Body-XS;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: theme.$Recepto-Grey-Light-900;
+  }
+
+  &Label {
+    @include typography.Body-XS;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: theme.$Recepto-Grey-Light-700;
+  }
+
+  &NewBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 10px;
+    background-color: theme.$Recepto-Success-50;
+    color: theme.$Recepto-Success-700;
+    @include typography.Body-XS;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  &NewTag {
+    @include typography.Body-XS;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: theme.$Recepto-Brand-600;
+    background-color: theme.$Recepto-Brand-50;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+  }
+}

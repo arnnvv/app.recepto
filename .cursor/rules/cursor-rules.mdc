@@ -1,0 +1,87 @@
+---
+alwaysApply: false
+description: How and where to add Cursor rules in this project; use when creating or editing rule files in .cursor/rules/ or when deciding where to place new rules.
+globs: .cursor/rules/**/*.mdc
+---
+# Cursor Rules – location and creation
+
+How to add and structure cursor rules in this project.
+
+## 1. Where rules live
+
+- **Location:** Always place rule files in `PROJECT_ROOT/.cursor/rules/`.
+- **Do not** put rule files in the project root, in other subdirectories, or outside `.cursor/rules/`.
+
+```
+.cursor/rules/
+├── cursor-rules.mdc          # This file – how to create rules
+├── project-structure.mdc     # Folder layout, where to put code
+├── component-creation.mdc    # UI components – global check, SCSS, naming
+├── component-api-integration.mdc  # Using RTK hooks in components (GET/POST/PUT/DELETE)
+├── rtk-api.mdc               # RTK Query API – backend APIs, cache, types
+├── react-component.mdc       # React component patterns
+├── product-context.mdc       # Product overview, features, constructs – use when confused about the product
+├── codebase-confusion.mdc    # Confusing patterns, naming mismatches, restructuring ideas – use when confused about code
+└── your-rule-name.mdc
+```
+
+## 2. Naming
+
+- Use **kebab-case** for filenames (e.g. `component-creation.mdc`, `rtk-api.mdc`).
+- Use the **.mdc** extension.
+- Use a name that describes the rule’s purpose.
+
+## 3. Rule file structure
+
+Each rule file has **YAML frontmatter** at the top, then **markdown content**.
+
+### Frontmatter
+
+- **`alwaysApply`** (required): `true` or `false`.
+  - `true`: Rule is always considered (e.g. component-creation, component-api-integration).
+  - `false`: Rule is used when relevant (e.g. when working in a specific area); add a line in the body like *“Apply this rule when creating or editing files in …”*.
+- **`globs`**: Optional. Path pattern(s) so the rule applies when matching files are open. If you get “file is not present in the workspace”, remove `globs` and scope the rule in the body text instead.
+- **`description`**: Optional. Short summary of the rule’s purpose.
+
+### Body
+
+- Start with a **# Title** (one main heading).
+- Use **## Sections** and bullet lists for steps and guidelines.
+- Use **code blocks** (e.g. ` ```tsx `, ` ```scss `) for examples.
+- Prefer **clear “do / don’t”** and **reference files** (e.g. `src/app/services/api/backend/leads.ts`) where helpful.
+
+### Example template
+
+```markdown
+---
+alwaysApply: false
+---
+# Rule title
+
+Short intro. Apply this rule when [creating/editing files in …].
+
+## 1. First section
+
+- Bullet points.
+- Guidelines.
+
+## 2. Examples
+
+```typescript
+// Good
+const x = useGetFooQuery({ id });
+
+// Avoid
+fetch("/api/foo").then(...)
+```
+```
+
+## 4. Summary
+
+| Item | Convention |
+|------|------------|
+| Location | `.cursor/rules/*.mdc` only |
+| Filename | kebab-case, descriptive, `.mdc` |
+| Frontmatter | `alwaysApply` (required); `globs` / `description` optional |
+| Scoping | Prefer “Apply when…” in body if `globs` causes issues |
+| Content | Title, sections, bullets, code examples, do/don’t |

@@ -1,0 +1,116 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.profileCreationChooser {
+  max-width: 900px !important;
+  min-width: 700px;
+  width: 95vw;
+
+  @media screen and (max-width: 1024px) {
+    max-width: 90vw !important;
+    min-width: 80vw;
+  }
+
+  @media screen and (max-width: 768px) {
+    min-width: 90vw;
+    max-width: 90vw !important;
+  }
+}
+
+.modalContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+}
+
+.description {
+  @include typography.Body-M;
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.optionsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 0.5rem;
+
+  @media screen and (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+.optionCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  gap: 1.25rem;
+  min-height: 200px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  transition: all 0.15s ease-in-out;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  &:hover {
+    border-color: theme.$Recepto-Brand-300;
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.1),
+      0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  &:focus {
+    outline: 2px solid theme.$Recepto-Brand-500;
+    outline-offset: 2px;
+  }
+}
+
+.iconContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  background-color: theme.$Recepto-Brand-50;
+  border-radius: 50%;
+}
+
+.optionIcon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.optionContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.optionTitle {
+  @include typography.Heading-Title-L($font-weight: 700);
+  color: theme.$Recepto-Grey-Dark-700;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.optionDescription {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Dark-600;
+  margin: 0;
+  line-height: 1.5;
+}

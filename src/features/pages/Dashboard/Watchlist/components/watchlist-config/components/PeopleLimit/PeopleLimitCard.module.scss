@@ -1,0 +1,63 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.peopleLimitCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: theme.$Recepto-Brand-50;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  width: 100%;
+
+  &HeaderRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    &PlanBadge {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: theme.$Recepto-Brand-50;
+      mix-blend-mode: multiply;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.75rem;
+
+      &Icon {
+        width: 1rem;
+        height: 1rem;
+      }
+
+      &Text {
+        @include typography.Tag-S;
+        color: theme.$Recepto-Brand-500;
+      }
+    }
+
+    &Count {
+      @include typography.Body-S;
+      color: theme.$Recepto-Grey-Light-600;
+    }
+  }
+
+  &ProgressBarBg {
+    width: 100%;
+    height: 10px;
+    background: theme.$Recepto-White;
+    border-radius: 0.5rem;
+    overflow: hidden;
+
+    &Fill {
+      height: 100%;
+      background: theme.$Recepto-Brand-500;
+      border-radius: 0.5rem;
+      transition: width 0.3s;
+    }
+  }
+
+  &Note {
+    @include typography.Body-XS($line-height: 1);
+    color: theme.$Recepto-Grey-Light-500;
+  }
+}

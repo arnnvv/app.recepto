@@ -1,0 +1,226 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+  color: theme.$Recepto-Grey-Light-600;
+
+  &Trigger {
+    width: 100%;
+    padding: 0.15rem 0.5rem;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    transition: all 0.2s ease;
+    cursor: pointer;
+
+    &:hover:not(.isDisabled) {
+      background-color: rgba(99, 102, 241, 0.04);
+      border-color: rgba(99, 102, 241, 0.5);
+    }
+
+    &.isOpen {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      border-bottom: none;
+    }
+
+    &.isDisabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      background-color: #f3f4f6;
+    }
+  }
+
+  &TriggerText {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &Chevron {
+    width: 18px;
+    height: 32px;
+    margin-left: 8px;
+    transition: transform 0.2s ease;
+
+    &.isOpen {
+      transform: rotate(180deg);
+    }
+  }
+
+  &Menu {
+    position: absolute;
+    z-index: 10;
+    width: 100%;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-top: none;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.1),
+      0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: all 0.2s ease;
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-8px);
+    overflow: hidden;
+    pointer-events: none;
+
+    &.isOpen {
+      max-height: 420px;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      z-index: 3;
+    }
+
+    &.isScrollable {
+      .dropdownMenuContent {
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #cbd5e1 #f8fafc;
+
+        &::-webkit-scrollbar {
+          width: 8px;
+        }
+
+        &::-webkit-scrollbar-track {
+          background: #f8fafc;
+          border-radius: 999px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background: #cbd5e1;
+          border-radius: 999px;
+        }
+
+        &::-webkit-scrollbar-thumb:hover {
+          background: #94a3b8;
+        }
+      }
+    }
+
+    &.isSearchable {
+      .dropdownMenuContent {
+        padding-top: 0;
+      }
+    }
+  }
+
+  &MenuContent {
+    padding: 4px 0;
+  }
+
+  &Search {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  &SearchIcon {
+    color: theme.$Recepto-Grey-Light-500;
+    flex-shrink: 0;
+  }
+
+  &SearchInput {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: theme.$Recepto-Grey-Light-700;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    outline: none;
+
+    &::placeholder {
+      color: theme.$Recepto-Grey-Light-400;
+    }
+  }
+
+  &SearchClear {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: theme.$Recepto-Grey-Light-500;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+
+    &:hover {
+      background-color: #f1f5f9;
+      color: theme.$Recepto-Grey-Light-700;
+    }
+  }
+
+  &Item {
+    width: 100%;
+    padding: 8px 16px;
+    color: theme.$Recepto-Grey-Light-600;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.15s ease;
+
+    &:hover:not(.isDisabled) {
+      background-color: rgba(99, 102, 241, 0.04);
+    }
+
+    &:active:not(.isDisabled) {
+      background-color: rgba(99, 102, 241, 0.1);
+    }
+
+    &.isDisabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      color: #9ca3af;
+    }
+  }
+
+  &ItemIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &ItemLabel {
+    color: theme.$Recepto-Grey-Light-600;
+    z-index: 10;
+    min-width: 0;
+    flex: 1;
+  }
+
+  &EmptyState {
+    padding: 16px;
+    color: theme.$Recepto-Grey-Light-500;
+    font-size: 0.875rem;
+    text-align: center;
+  }
+}

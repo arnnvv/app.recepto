@@ -1,0 +1,126 @@
+@use "@theme" as theme;
+
+.contactActionButton {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+
+  &Container {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+
+  &Button {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+
+    &:hover {
+      background-color: #f9fafb;
+    }
+
+    img {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+  }
+
+  &TooltipContent {
+    padding: 0.25rem 0.5rem;
+    border-radius: 8px;
+    color: #8e97ab;
+    background: white;
+  }
+
+  &Dots {
+    position: relative;
+    padding: 0.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d0d5dd;
+    background-color: #f9fafb;
+    border-radius: 8px;
+
+    &:hover {
+      border: 1px solid #99a1b3;
+      background-color: #edeff2;
+    }
+
+    &Image {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+  }
+
+  &Dropdown {
+    position: absolute;
+    top: 110%;
+    right: 0;
+    width: 220px;
+    background-color: #fff;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.1),
+      0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+    &Item {
+      display: flex;
+      flex-direction: row;
+      gap: 0.5rem;
+      align-items: center;
+      padding: 1rem;
+      border-bottom: 1px solid #d0d5dd;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &ReportIcon {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+
+      &Text {
+        font-size: 14px;
+        font-family: "Inter", sans-serif;
+        font-weight: 500;
+        color: #a16207;
+      }
+    }
+  }
+
+  &Send {
+    display: flex;
+    background-color: #f9fafb;
+    flex-direction: row;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+
+    &Icon {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    &Text {
+      font-size: 12px;
+      font-family: "Inter", sans-serif;
+      color: #8e97ab;
+      font-weight: 600;
+    }
+  }
+}

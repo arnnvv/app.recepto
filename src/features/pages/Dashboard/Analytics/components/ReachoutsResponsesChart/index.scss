@@ -1,0 +1,538 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.reachouts-responses-chart {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+
+  .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 16px 20px;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-bottom: 1px solid #e2e8f0;
+
+    .chart-title-section {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+
+      .card-icon-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+      }
+
+      .chart-title-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 0px;
+
+        .chart-title {
+          font-size: 15px;
+          font-weight: 600;
+          color: #1e293b;
+          margin: 0;
+          line-height: 1.3;
+        }
+
+        .chart-header-meta {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 10px;
+          margin-top: 2px;
+        }
+
+        .chart-subtitle {
+          font-size: 13px;
+          color: #64748b;
+          font-weight: 400;
+          margin: 0;
+        }
+
+        .kpi-date-range-tag {
+          display: inline-block;
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: #263244;
+          background: #f1f5f9;
+          padding: 2px 8px;
+          border-radius: 20px;
+          white-space: nowrap;
+        }
+      }
+    }
+
+    .chart-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 16px;
+      border-left: 1px solid #e2e8f0;
+
+      .kpi-date-range-tag {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #263244;
+        background: #f1f5f9;
+        padding: 2px 8px;
+        border-radius: 20px;
+        white-space: nowrap;
+      }
+
+      .time-range-selector {
+        display: flex;
+        background: #f1f5f9;
+        border-radius: 6px;
+        padding: 2px;
+
+        .range-btn {
+          padding: 6px 12px;
+          border: none;
+          background: transparent;
+          font-size: 12px;
+          font-weight: 500;
+          color: #64748b;
+          cursor: pointer;
+          border-radius: 4px;
+          transition: all 0.15s ease;
+
+          &:hover {
+            color: #475569;
+          }
+
+          &.active {
+            background: #fff;
+            color: #1e293b;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+          }
+        }
+      }
+
+      .header-action-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border: 1px solid theme.$Recepto-Grey-Light-300;
+        border-radius: 6px;
+        background: #fff;
+        color: theme.$Recepto-Grey-Light-900;
+        cursor: pointer;
+        transition: all 0.15s ease;
+
+        &:hover {
+          background: #f8fafc;
+          color: #475569;
+          border-color: #cbd5e1;
+        }
+
+        &.expand-btn {
+          width: auto;
+          min-height: 32px;
+          padding: 6px 12px;
+          gap: 6px;
+          background: #3b82f6;
+          border-color: #3b82f6;
+          color: #fff;
+
+          .expand-btn-label {
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+          }
+
+          &:hover {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+
+  .chart-body-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 20px;
+    align-items: start;
+    padding: 0 20px 20px 20px; // No top padding
+
+    .chart-main-area {
+      width: 100%;
+      min-width: 0; // Prevent grid overflow with charts
+
+      .chart-container {
+        padding-top: 6px;
+        width: 100%;
+        height: 320px;
+      }
+    }
+
+    .chart-side-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-left: 20px;
+      padding-top: 20px;
+      padding-bottom: 20px;
+      margin-bottom: -20px; // Extend border past parent padding
+      border-left: 1px solid #f3f4f6;
+      align-self: stretch;
+
+      .chart-side-legend-header {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .chart-side-legend-clear-filters {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 11px;
+        font-weight: 500;
+        color: #64748b;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        padding: 4px 8px;
+        border-radius: 6px;
+        cursor: pointer;
+        flex-shrink: 0;
+        white-space: nowrap;
+
+        &:hover {
+          background: #e2e8f0;
+          border-color: #cbd5e1;
+          color: #475569;
+        }
+      }
+
+      .legend-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: #6b7280;
+        margin: 0 0 4px 0;
+      }
+
+      .play-search-input {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        margin-bottom: 0;
+
+        svg {
+          color: #9ca3af;
+          flex-shrink: 0;
+        }
+
+        input {
+          flex: 1;
+          border: none;
+          background: transparent;
+          font-size: 12px;
+          color: #374151;
+          outline: none;
+          min-width: 0;
+
+          &::placeholder {
+            color: #9ca3af;
+          }
+        }
+      }
+
+      .plays-list-wrapper {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        max-height: 240px;
+
+        .fade-overlay {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 24px;
+          pointer-events: none;
+          z-index: 2;
+          transition: opacity 0.2s ease;
+
+          &.fade-top {
+            top: 0;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+          }
+
+          &.fade-bottom {
+            bottom: 0;
+            background: linear-gradient(to top, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+          }
+        }
+      }
+
+      .plays-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 240px;
+        overflow-y: auto;
+        padding-right: 4px;
+
+        // Custom scrollbar styling
+        &::-webkit-scrollbar {
+          width: 4px;
+        }
+
+        &::-webkit-scrollbar-track {
+          background: transparent;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background: #d1d5db;
+          border-radius: 2px;
+
+          &:hover {
+            background: #9ca3af;
+          }
+        }
+
+        .play-item {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          cursor: pointer;
+          padding: 6px 8px;
+          border-radius: 6px;
+          transition: background-color 0.15s ease;
+          user-select: none;
+          flex-shrink: 0;
+
+          &:hover {
+            background-color: #f9fafb;
+          }
+
+          &.selected {
+            background-color: #f3f4f6;
+          }
+
+          .checkbox-custom {
+            width: 16px;
+            height: 16px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            background: #fff;
+          }
+
+          .chart-legend-play-icon-badge {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+
+            .chart-legend-play-icon {
+              width: 14px;
+              height: 14px;
+              color: #ffffff;
+            }
+          }
+
+          .play-name {
+            flex: 1;
+            min-width: 0;
+            font-size: 13px;
+            color: #374151;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+
+          .play-volume-badge {
+            flex-shrink: 0;
+            font-size: 11px;
+            font-weight: 600;
+            color: #6b7280;
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+          }
+        }
+
+        .no-plays-message {
+          font-size: 13px;
+          color: #9ca3af;
+          font-style: italic;
+          padding: 6px 8px;
+        }
+      }
+
+      .view-more-option {
+        margin-top: auto;
+        padding-top: 12px;
+
+        .view-more-text {
+          font-size: 13px;
+          color: #3b82f6;
+          font-weight: 500;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Custom Highcharts tooltip styles matching the pixel-perfect design
+.highcharts-tooltip {
+  filter: drop-shadow(0 4px 6px -1px rgba(0, 0, 0, 0.1));
+  z-index: 6000 !important;
+  pointer-events: none;
+}
+
+// Chart Loading and Empty States
+@keyframes chart-shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.chart-loading,
+.chart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 250px;
+  padding: 40px 20px;
+
+  p {
+    margin: 16px 0 0 0;
+    color: #6b7280;
+    font-size: 14px;
+  }
+
+  .loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #f3f4f6;
+    border-top: 3px solid #3b82f6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+}
+
+.chart-loading--shimmer {
+  position: relative;
+  overflow: hidden;
+
+  .chart-loading-shimmer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, #f1f5f9 8%, #e2e8f0 18%, #f1f5f9 33%);
+    background-size: 800px 104px;
+    animation: chart-shimmer 1.5s infinite linear;
+  }
+
+  p {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.chart-empty {
+  p {
+    color: #9ca3af;
+    font-style: italic;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .reachouts-responses-chart {
+    padding: 16px;
+
+    .chart-header {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+
+      .chart-controls {
+        justify-content: flex-start;
+        padding-left: 0;
+        border-left: none;
+        padding-top: 12px;
+        border-top: 1px solid #e2e8f0;
+      }
+    }
+
+    .chart-body-wrapper {
+      grid-template-columns: 1fr;
+      gap: 16px;
+
+      .chart-side-legend {
+        border-left: none;
+        border-top: 1px solid #f3f4f6;
+        padding-left: 0;
+        padding-top: 16px;
+
+        .plays-list {
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 8px;
+
+          .play-item {
+            padding: 4px 8px;
+          }
+        }
+      }
+    }
+  }
+}

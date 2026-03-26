@@ -1,0 +1,122 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.SmartBuilderGraph {
+  background: theme.$Recepto-White;
+  border-radius: 0.875rem;
+  padding: 1rem;
+  width: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  gap: 1rem;
+
+  &Header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  &Title {
+    @include typography.Tag-M;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+
+  &Timeframe {
+    @include typography.Tag-S;
+    color: theme.$Recepto-Grey-Light-500;
+  }
+
+  &ChartContainer {
+    flex: 1;
+    position: relative;
+  }
+
+  &Grid {
+    stroke: #e5e7eb;
+    stroke-width: 1;
+    opacity: 0.3;
+  }
+
+  &Line {
+    stroke: #3b82f6;
+    stroke-width: 3;
+  }
+
+  &XAxis {
+    .recharts-cartesian-axis-tick-value {
+      fill: #6b7280;
+      font-size: 12px;
+      font-weight: 400;
+    }
+  }
+
+  &YAxis {
+    .recharts-cartesian-axis-tick-value {
+      fill: #6b7280;
+      font-size: 12px;
+      font-weight: 400;
+    }
+  }
+
+  &Empty {
+    display: flex;
+    padding-top: 3rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    &Text {
+      @include typography.Heading-Title-L;
+      color: theme.$Recepto-Gray;
+    }
+
+    &Subtext {
+      @include typography.Body-S;
+      text-align: center;
+      color: theme.$Recepto-Grey-Light-400;
+    }
+  }
+}
+
+.tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: theme.$Recepto-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  pointer-events: none;
+
+  &ValueContainer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &Date {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-500;
+  }
+
+  &Value {
+    @include typography.Heading-Title-L($font-weight: 700);
+    color: theme.$Recepto-Grey-Light-900;
+  }
+
+  &Percent {
+    background-color: theme.$Recepto-Success-100;
+    color: theme.$Recepto-Success-600;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 0.25rem;
+  }
+}

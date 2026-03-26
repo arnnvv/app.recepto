@@ -1,0 +1,153 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.campaignPerformance {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 1.5rem 1.5rem 0 1.5rem;
+  background: theme.$Recepto-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+  width: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+
+  &Header {
+    display: flex;
+    justify-content: space-between;
+
+    &Title {
+      @include typography.Tag-M;
+      color: theme.$Recepto-Grey-Light-700;
+    }
+
+    &Subtitle {
+      @include typography.Tag-S;
+      color: theme.$Recepto-Grey-Light-600;
+    }
+  }
+
+  &List {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 350px;
+    overflow-y: auto;
+  }
+
+  &Item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    padding: 0 0.875rem;
+    transition: background-color 0.2s ease;
+    border-radius: 0.5rem;
+    min-height: 60px;
+    position: relative;
+
+    &ChartContainer {
+      width: 50%;
+      height: 60px;
+      flex-shrink: 0;
+    }
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-50;
+    }
+
+    &Icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: theme.$Recepto-White;
+      font-size: 14px;
+    }
+
+    &Name {
+      @include typography.Body-S;
+      color: theme.$Recepto-Grey-Light-500;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+  }
+
+  &Tooltip {
+    background: theme.$Recepto-White;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    pointer-events: none;
+
+    &Title {
+      color: theme.$Recepto-Text-Dark;
+      margin: 0 0 12px 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      @include typography.Body-S;
+      font-weight: 600;
+    }
+
+    &Metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    &Metric {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      &Circle {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      &Label {
+        color: theme.$Recepto-Grey-Light-400;
+        @include typography.Body-XS;
+        min-width: 80px;
+      }
+
+      &Value {
+        color: theme.$Recepto-Text-Dark;
+        @include typography.Body-XS;
+        font-weight: 500;
+      }
+    }
+  }
+
+  &Empty {
+    display: flex;
+    padding-top: 3rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    &Text {
+      @include typography.Heading-Title-L;
+      color: theme.$Recepto-Gray;
+    }
+
+    &Subtext {
+      @include typography.Body-S;
+      text-align: center;
+      color: theme.$Recepto-Grey-Light-400;
+    }
+  }
+}

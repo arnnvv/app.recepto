@@ -1,0 +1,55 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.profileCard {
+  display: flex;
+  padding: 0.75rem 1.5rem;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  width: 265px;
+
+  &AvatarWrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    &Avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    &Info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+
+      &Name {
+        @include typography.Heading-Title-S;
+        color: theme.$Recepto-Base-Black;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 140px;
+      }
+
+      &Role {
+        @include typography.Body-S;
+        color: theme.$Recepto-Grey-Light-500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 140px;
+      }
+    }
+  }
+
+  &CloseBtn {
+    cursor: pointer;
+  }
+}

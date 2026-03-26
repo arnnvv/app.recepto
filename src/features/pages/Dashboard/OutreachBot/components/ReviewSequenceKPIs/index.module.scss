@@ -1,0 +1,1641 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+// Unified palette: LinkedIn (blue) vs Email (teal/green) hue families
+$page-primary: #2563eb;
+$page-primaryLight: #3b82f6;
+$page-primaryDark: #1d4ed8;
+$page-indigo: #4f46e5;
+$page-violet: #6d28d9;
+$page-emerald: #059669;
+$page-amber: #d97706;
+$page-linkedIn: #0a66c2;
+$page-linkedInLight: #2563eb;
+$page-linkedInDark: #1d4ed8;
+$page-email: #0d9488;
+$page-emailEmerald: #059669;
+
+.reviewPage {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+// KPI row – analytics-style grid
+.kpiRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kpiCard {
+  background: theme.$Recepto-Base-White;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 160px;
+  justify-content: space-between;
+  box-shadow: none;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: #cbd5e1;
+  }
+
+  @media (max-width: 640px) {
+    min-height: 140px;
+    padding: 14px;
+  }
+}
+
+// Analytics-style KPI card: header strip + body, same colors as Analytics KPICards
+.kpiCardInteractive {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 160px;
+  justify-content: space-between;
+  box-shadow: none;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: #cbd5e1;
+  }
+}
+
+.cardHeaderMini {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: -16px -16px 16px -16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.cardTitleWithIcon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+
+  .cardTitleMini,
+  .cardTitle {
+    margin: 0;
+  }
+}
+
+.cardTitleInfoIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #64748b;
+  cursor: help;
+
+  &:hover {
+    color: #475569;
+  }
+}
+
+.cardTitleIconReachouts {
+  flex-shrink: 0;
+  color: $page-primary;
+}
+
+.cardTitleIconLinkedIn {
+  flex-shrink: 0;
+  color: $page-linkedIn;
+}
+
+.cardTitleIconEmail {
+  flex-shrink: 0;
+  color: $page-email;
+}
+
+.cardTitleIconReplies {
+  flex-shrink: 0;
+  color: $page-indigo;
+}
+
+.cardTitleIconDecisionMakers {
+  flex-shrink: 0;
+  color: $page-indigo;
+}
+
+.cardTitleIconActivity {
+  flex-shrink: 0;
+  color: $page-primary;
+}
+
+.cardTitleMini {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.cardBodyMini {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+}
+
+.channelStatsCompact {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.primaryStatRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.primaryStatValue {
+  font-size: 24px;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabelInline {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+// Replies card donut – pixel-perfect match to Analytics .card-content-donut
+.cardContentDonut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 12px;
+  min-height: 0;
+  flex: 1;
+}
+
+.donutChartWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+}
+
+.legendContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  margin-left: 24px;
+  min-width: 0;
+}
+
+.legendRowItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.legendLabelGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legendLabelText {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.legendValueText {
+  font-size: 14px;
+  color: #0f172a;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpiSegments {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.kpiSegment {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.375rem 0.5rem;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-50;
+  }
+
+  &[aria-pressed="true"] {
+    background: theme.$Recepto-Brand-50;
+  }
+}
+
+.kpiSegmentIcon {
+  width: 16px;
+  height: 16px;
+  color: theme.$Recepto-Grey-Light-500;
+  flex-shrink: 0;
+}
+
+.kpiSegmentLabel {
+  @include typography.Caption($font-weight: 500);
+  color: theme.$Recepto-Grey-Light-700;
+}
+
+.kpiSegmentBar {
+  height: 6px;
+  border-radius: 3px;
+  background: theme.$Recepto-Grey-Light-200;
+  overflow: hidden;
+  min-width: 48px;
+}
+
+.kpiSegmentBarFill {
+  height: 100%;
+  border-radius: 3px;
+  background: theme.$Recepto-Brand-500;
+  transition: width 0.25s ease;
+}
+
+.kpiSegmentValue {
+  @include typography.Body-XS($font-weight: 600);
+  color: theme.$Recepto-Grey-Light-900;
+  font-variant-numeric: tabular-nums;
+}
+
+// Replies card – donut chart (Analytics-inspired)
+.repliesDonutCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+.repliesDonutHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.75rem;
+  flex-shrink: 0;
+}
+
+.repliesDonutTitle {
+  @include typography.Heading-Title-XS($font-weight: 600);
+  color: theme.$Recepto-Grey-Light-900;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.repliesDonutTotal {
+  @include typography.Heading-Title-S($font-weight: 700);
+  color: theme.$Recepto-Grey-Light-900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.repliesDonutContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+}
+
+.repliesDonutChartWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+}
+
+.repliesDonutSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.chartSegmentInteractive {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  outline: none !important;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &:focus {
+    outline: none !important;
+  }
+
+  &:focus-visible {
+    outline: none !important;
+  }
+}
+
+.chartTooltip {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 8px 12px !important;
+  border-radius: 8px !important;
+  background: theme.$Recepto-Base-White !important;
+  color: theme.$Recepto-Grey-Light-900 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+  border: 1px solid rgba(102, 112, 133, 0.2) !important;
+  max-width: 240px !important;
+}
+
+.chartTooltipModern {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  max-width: none !important;
+}
+
+.chartTooltipModernFilled {
+  padding: 0 !important;
+  background: #ffffff !important;
+  opacity: 1 !important;
+  border: 1px solid theme.$Recepto-Grey-Light-200 !important;
+  border-radius: 12px !important;
+  box-shadow:
+    0 10px 40px rgba(16, 24, 40, 0.12),
+    0 4px 12px rgba(16, 24, 40, 0.08) !important;
+  max-width: none !important;
+  z-index: 2147483647 !important;
+}
+
+.repliesDonutLegend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.repliesDonutLegendRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.repliesDonutLegendLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.repliesDonutLegendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.repliesDonutLegendText {
+  @include typography.Body-XS($font-weight: 500);
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.repliesDonutLegendValue {
+  @include typography.Body-XS($font-weight: 600);
+  color: theme.$Recepto-Grey-Light-900;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.funnelVisualization {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.attendanceStyleBar {
+  display: flex;
+  width: 100%;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  gap: 3px;
+  background: transparent;
+}
+
+.barSegment {
+  height: 100%;
+  min-width: 2px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition:
+    width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 0.2s ease;
+
+  &:hover {
+    filter: brightness(1.15);
+  }
+}
+
+.barSegmentMails {
+  background: $page-email;
+}
+
+.barSegmentLinkedIn {
+  background: $page-linkedIn;
+}
+
+.barSegmentConnectionsInmails {
+  background: $page-linkedInDark;
+}
+
+.legendRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legendDotMails {
+  background: $page-email;
+}
+
+.legendDotLinkedIn {
+  background: $page-linkedIn;
+}
+
+.legendDotConnectionsInmails {
+  background: $page-linkedInDark;
+}
+
+.legendLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.legendValue {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-left: 2px;
+}
+
+.kpiValueRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.kpiValue {
+  font-size: 24px;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpiBadgeGreat {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(5, 150, 105, 0.12);
+  color: $page-emerald;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.kpiHelper {
+  @include typography.Caption($font-weight: 500);
+  color: theme.$Recepto-Grey-Light-500;
+  margin-top: 0.125rem;
+}
+
+.kpiCardSkeleton {
+  background: theme.$Recepto-Base-White;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  min-height: 160px;
+  animation: reviewPagePulse 2s ease-in-out infinite;
+}
+
+@keyframes reviewPagePulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.twoColRow {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.65fr) minmax(0, 1.6fr);
+  gap: 1.25rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: theme.$Recepto-Base-White;
+  border-radius: 12px;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  padding: 1.25rem;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+
+  .cardTitleWithIcon {
+    margin-bottom: 0.5rem;
+  }
+}
+
+.cardTitle {
+  @include typography.Heading-Title-XS($font-weight: 600);
+  color: theme.$Recepto-Grey-Light-900;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.cardSubtitle {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0 0 1rem 0;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.funnelList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.funnelItem {
+  display: grid;
+  grid-template-columns: 72px 40px 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.funnelLabel {
+  @include typography.Body-XS($font-weight: 500);
+  color: theme.$Recepto-Grey-Light-800;
+}
+
+.funnelValue {
+  @include typography.Body-S($font-weight: 600);
+  color: theme.$Recepto-Grey-Light-900;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.funnelBarWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.funnelBarTrack {
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  min-width: 48px;
+  transition: width 0.3s ease;
+}
+
+.funnelBarFilled {
+  background: theme.$Recepto-Brand-500;
+}
+
+.funnelBarEmpty {
+  background: theme.$Recepto-Grey-Light-200;
+  width: 100%;
+  max-width: 120px;
+}
+
+.funnelBarPct {
+  @include typography.Body-XS($font-weight: 600);
+  color: theme.$Recepto-Base-White;
+  font-variant-numeric: tabular-nums;
+}
+
+.funnelBarEmpty .funnelBarPct {
+  color: theme.$Recepto-Grey-Light-600;
+}
+
+.funnelDropOff {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Grey-Light-500;
+  flex-shrink: 0;
+}
+
+.emptyState {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 160px;
+}
+
+.emptyStateIcon {
+  color: theme.$Recepto-Grey-Light-400;
+  flex-shrink: 0;
+}
+
+.emptyStateText {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Grey-Light-500;
+  margin: 0;
+  text-align: center;
+}
+
+.dummyChart {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 0.25rem;
+}
+
+.dummyChartBar {
+  display: grid;
+  grid-template-columns: 90px 1fr 44px;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 28px;
+}
+
+.dummyChartLabel {
+  @include typography.Body-XS($font-weight: 500);
+  color: theme.$Recepto-Grey-Light-700;
+}
+
+.dummyChartTrack {
+  height: 10px;
+  background: theme.$Recepto-Grey-Light-200;
+  border-radius: 5px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.dummyChartFill {
+  height: 100%;
+  background: theme.$Recepto-Brand-500;
+  border-radius: 5px;
+  transition: width 0.3s ease;
+  min-width: 2px;
+}
+
+.dummyChartValue {
+  @include typography.Body-XS($font-weight: 600);
+  color: theme.$Recepto-Grey-Light-800;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.leadBreakdownSummary {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0 0 0.75rem 0;
+  line-height: 1.4;
+}
+
+.leadBreakdownSummaryStrong {
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Light-900;
+}
+
+.leadBreakdownSummaryDot {
+  color: theme.$Recepto-Grey-Light-400;
+  font-weight: 400;
+}
+
+// Lead breakdown – centered block: pie then legend; clear alignment and spacing
+.leadBreakdownFunnel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 0.25rem;
+
+  // Hide focus/selection rectangle on donut segments (tooltip anchor)
+  .leadBreakdownFunnelDonutSvg circle.chartSegmentInteractive {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+}
+
+.leadBreakdownFunnelDonutWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 160px;
+  min-width: 160px;
+  min-height: 160px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.leadBreakdownFunnelDonutSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.leadBreakdownFunnelCenter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+  min-width: 0;
+  max-width: 90%;
+  text-align: center;
+}
+
+.leadBreakdownFunnelCenterLabel {
+  @include typography.Body-XS($font-weight: 400);
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.3;
+  display: block;
+  white-space: nowrap;
+}
+
+.leadBreakdownFunnelCenterValue {
+  @include typography.Heading-Title-S($font-weight: 700);
+  color: #1e293b;
+  font-size: 20px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  display: block;
+  white-space: nowrap;
+}
+
+.leadBreakdownFunnelLegend {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin: 0;
+  min-width: 0;
+  justify-content: center;
+  align-items: center;
+}
+
+.leadBreakdownFunnelLegendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.leadBreakdownFunnelLegendSwatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.leadBreakdownFunnelLegendText {
+  @include typography.Body-XS($font-weight: 500);
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+// Custom tooltip for lead breakdown donut – positioned at segment midpoint, no react-tooltip
+.leadBreakdownDonutTooltip {
+  position: absolute;
+  z-index: 10;
+  padding: 10px 14px 12px;
+  background: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 12px;
+  box-shadow:
+    0 10px 40px rgba(16, 24, 40, 0.12),
+    0 4px 12px rgba(16, 24, 40, 0.08);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.leadBreakdownDonutTooltipRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  font-size: 14px;
+}
+
+.leadBreakdownDonutTooltipDot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.leadBreakdownDonutTooltipMetric {
+  flex: 1;
+  color: theme.$Recepto-Grey-Light-700;
+}
+
+.leadBreakdownDonutTooltipValue {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Light-900;
+}
+
+.activityCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+
+  .cardTitle {
+    margin: 0;
+  }
+}
+
+.activityProfileDropdownWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.activityProfileDropdownLabel {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-700;
+  white-space: nowrap;
+}
+
+.activityProfileDropdown {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.activityProfileDropdownButton {
+  @include typography.Body-S;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 140px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 6px;
+  background: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Light-900;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: theme.$Recepto-Grey-Light-400;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: theme.$Recepto-Brand-600;
+    box-shadow: 0 0 0 2px theme.$Recepto-Brand-100;
+  }
+}
+
+.activityProfileDropdownButtonText {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.activityProfileDropdownButtonIcon {
+  flex-shrink: 0;
+  color: theme.$Recepto-Grey-Light-500;
+  transition: transform 0.2s ease;
+}
+
+.activityProfileDropdownButtonIconOpen {
+  flex-shrink: 0;
+  color: theme.$Recepto-Grey-Light-500;
+  transform: rotate(180deg);
+}
+
+.activityProfileDropdownList {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 100%;
+  max-height: 240px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0;
+  background: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(16, 24, 40, 0.12);
+  z-index: 10;
+
+  scrollbar-width: thin;
+  scrollbar-color: theme.$Recepto-Grey-Light-400 theme.$Recepto-Grey-Light-100;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: theme.$Recepto-Grey-Light-100;
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: theme.$Recepto-Grey-Light-400;
+    border-radius: 3px;
+
+    &:hover {
+      background: theme.$Recepto-Grey-Light-500;
+    }
+  }
+}
+
+.activityProfileDropdownItem {
+  margin: 0;
+}
+
+.activityProfileDropdownItemButton {
+  @include typography.Body-S;
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background: transparent;
+  color: theme.$Recepto-Grey-Light-900;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+  }
+
+  &:focus {
+    outline: none;
+    background-color: theme.$Recepto-Brand-50;
+  }
+}
+
+.activityCardBody {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 20px;
+  align-items: start;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 20px;
+  overflow: visible;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    padding-bottom: 16px;
+  }
+}
+
+.activityChartWrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 280px;
+  overflow: visible;
+
+  :global(.highcharts-container) {
+    width: 100% !important;
+    overflow: visible !important;
+  }
+}
+
+.chartSideLegend {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 20px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  margin-bottom: -20px;
+  border-left: 1px solid #f3f4f6;
+  align-self: stretch;
+  min-width: 0;
+
+  @media (max-width: 900px) {
+    border-left: none;
+    border-top: 1px solid #f3f4f6;
+    padding-left: 0;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    margin-bottom: -16px;
+  }
+}
+
+.chartSideLegendHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.chartSideLegendClearFilters {
+  @include typography.Body-XS($font-weight: 500);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: theme.$Recepto-Grey-Light-600;
+  background: theme.$Recepto-Grey-Light-100;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-width: 0;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-200;
+    border-color: theme.$Recepto-Grey-Light-300;
+    color: theme.$Recepto-Grey-Light-800;
+  }
+}
+
+.playSearchInput {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  margin-bottom: 0;
+
+  svg {
+    color: #9ca3af;
+    flex-shrink: 0;
+  }
+
+  input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    color: #374151;
+    outline: none;
+    min-width: 0;
+
+    &::placeholder {
+      color: #9ca3af;
+    }
+  }
+}
+
+.playsListWrapper {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  max-height: 160px;
+}
+
+.playsList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding-right: 4px;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 2px;
+
+    &:hover {
+      background: #9ca3af;
+    }
+  }
+}
+
+.playItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+  user-select: none;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+
+  &:hover {
+    background-color: #f9fafb;
+  }
+}
+
+.playItemSelected {
+  background-color: #f3f4f6;
+}
+
+.checkboxCustom {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.playName {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  color: #374151;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.playItemColorDot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.playItemCountTag {
+  --tag-color: #6b7280;
+  flex-shrink: 0;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--tag-color) 18%, transparent);
+  color: var(--tag-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.fadeOverlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 24px;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.2s ease;
+}
+
+.fadeTop {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.fadeBottom {
+  bottom: 0;
+  height: 10px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.noPlaysMessage {
+  font-size: 13px;
+  color: #9ca3af;
+  font-style: italic;
+  padding: 6px 8px;
+}
+
+.activityChartLoading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  z-index: 1;
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-600;
+}
+
+// Lead Response Rate card – use page palette for consistency
+$rr-blue: $page-primary;
+$rr-blue-light: $page-primaryLight;
+$rr-blue-dark: $page-primaryDark;
+$rr-track: #f1f5f9;
+$rr-text: #1e293b;
+$rr-muted: #64748b;
+$rr-stripe: #e2e8f0;
+
+.rrCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+.rrHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.rrGaugeBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.rrTitle {
+  @include typography.Heading-Title-XS($font-weight: 700);
+  color: $rr-text;
+  font-size: 1rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.rrPeriod {
+  @include typography.Caption($font-weight: 400);
+  color: $rr-muted;
+  font-size: 13px;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+.rrGaugeInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rrLabelLeft,
+.rrLabelRight {
+  @include typography.Caption($font-weight: 400);
+  color: $rr-muted;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.rrVisualRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  position: relative;
+  min-height: 56px;
+  min-width: 0;
+  padding-bottom: 4px;
+}
+
+.rrEmojiEnd {
+  flex-shrink: 0;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.rrFeedbackWrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f8fafc;
+  padding: 4px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.rrFeedbackText {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.feedbackNeedsWork {
+  color: #ef4444;
+}
+
+.feedbackAverage {
+  color: #f59e0b;
+}
+
+.feedbackGood {
+  color: #10b981;
+}
+
+.feedbackExcellent {
+  color: $page-primary;
+}
+
+.rrProgressBarWrap {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  overflow: visible;
+  padding-top: 26px;
+}
+
+.rrProgressBar {
+  width: 100%;
+  height: 20px;
+  min-height: 20px;
+  background: repeating-linear-gradient(-45deg, $rr-track, $rr-track 2px, $rr-stripe 2px, $rr-stripe 4px);
+  border-radius: 999px;
+  overflow: visible;
+  position: relative;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.rrProgressFill {
+  height: 100%;
+  background: linear-gradient(90deg, $rr-blue-dark, $rr-blue);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+  min-width: 2px;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.rrValueBadge {
+  position: absolute;
+  top: 0;
+  transform: translate(-50%, -100%);
+  background: linear-gradient(180deg, $rr-blue-light 0%, $rr-blue 40%, $rr-blue-dark 100%);
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 999px;
+  @include typography.Body-XS($font-weight: 700);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-align: center;
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.25) inset,
+    0 4px 12px rgba(37, 99, 235, 0.45),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+// Activity over time chart – modern informative tooltip (single wrapper + header/body)
+:global(.highcharts-tooltip) {
+  z-index: 2147483647 !important;
+  pointer-events: none;
+}
+
+:global(.highcharts-tooltip.activity-chart-tooltip-modern),
+:global(.activity-chart-tooltip-modern) {
+  filter: none !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  font-family: inherit !important;
+}
+
+:global(.activity-tooltip-modern) {
+  position: relative;
+  z-index: 2147483647;
+  pointer-events: none;
+  min-width: 260px;
+  max-width: 320px;
+  background: theme.$Recepto-Base-White;
+  border-radius: 12px;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  box-shadow:
+    0 10px 40px rgba(16, 24, 40, 0.12),
+    0 4px 12px rgba(16, 24, 40, 0.08);
+  font-family: inherit;
+  overflow: hidden;
+}
+
+:global(.activity-tooltip-modern--opaque) {
+  background: #ffffff !important;
+  opacity: 1 !important;
+}
+
+:global(.activity-tooltip-modern) {
+  :global(.activity-tooltip-modern__header) {
+    padding: 12px 14px 10px;
+    background: linear-gradient(180deg, theme.$Recepto-Grey-Light-50 0%, theme.$Recepto-Base-White 100%);
+    border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+  }
+
+  :global(.activity-tooltip-modern__label) {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: theme.$Recepto-Grey-Light-500;
+    margin-bottom: 2px;
+  }
+
+  :global(.activity-tooltip-modern__date-row) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  :global(.activity-tooltip-modern__date) {
+    font-size: 14px;
+    font-weight: 600;
+    color: theme.$Recepto-Grey-Light-900;
+    line-height: 1.3;
+  }
+
+  :global(.activity-tooltip-modern__total) {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 500;
+    color: theme.$Recepto-Grey-Light-600;
+    padding: 2px 8px;
+    background: theme.$Recepto-Grey-Light-100;
+    border-radius: 6px;
+  }
+
+  :global(.activity-tooltip-modern__body) {
+    padding: 10px 14px 12px;
+  }
+
+  :global(.activity-tooltip-modern__section) {
+    &:not(:first-child) {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid theme.$Recepto-Grey-Light-200;
+    }
+  }
+
+  :global(.activity-tooltip-modern__section-title) {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: theme.$Recepto-Grey-Light-500;
+    margin-bottom: 6px;
+  }
+
+  :global(.activity-tooltip-modern__row) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+    font-size: 14px;
+  }
+
+  :global(.activity-tooltip-modern__dot) {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  }
+
+  :global(.activity-tooltip-modern__metric) {
+    flex: 1;
+    color: theme.$Recepto-Grey-Light-700;
+  }
+
+  :global(.activity-tooltip-modern__value) {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: theme.$Recepto-Grey-Light-900;
+  }
+}

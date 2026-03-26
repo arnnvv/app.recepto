@@ -1,0 +1,179 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.dashboardNavBar {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  // padding: 1.5rem 1rem 1.5rem 1rem;
+  padding: 0.5rem 1rem;
+  // padding-bottom: 2.7rem;
+  border-bottom: 0.5px rgba(0, 0, 0, 0.1) solid;
+  // height: 4rem;
+  background-color: white;
+
+  &Right {
+    z-index: 9;
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+    justify-content: center;
+    align-items: center;
+
+    &JoinNow {
+      color: theme.$Recepto-Text-Dark;
+      border: none;
+    }
+
+    &Signin {
+      border: 1.5px solid theme.$Recepto-Primary;
+      color: theme.$Recepto-Primary;
+    }
+  }
+}
+
+.notificationWrapper {
+  position: relative;
+}
+
+.notificationBell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  background-color: transparent;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  color: theme.$Recepto-Grey-Light-600;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+    color: theme.$Recepto-Grey-Dark-700;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.notificationBellAnimated {
+  animation: bellPulse 2s ease-in-out infinite;
+
+  svg {
+    animation: bellShake 0.5s ease-in-out infinite;
+  }
+}
+
+@keyframes bellPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.025);
+  }
+}
+
+@keyframes bellShake {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: rotate(-5deg);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: rotate(5deg);
+  }
+}
+
+.notificationBadge {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding: 0 0.25rem;
+  background-color: theme.$Recepto-Error-500;
+  color: theme.$Recepto-Base-White;
+  border-radius: 0.5625rem;
+  @include typography.Tag-M;
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1;
+  border: 2px solid theme.$Recepto-Base-White;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.notificationBadgeAnimated {
+  animation: badgePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.9;
+  }
+}
+
+.notificationDropdown {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  width: 500px;
+  max-width: calc(100vw - 2rem);
+  z-index: 1000;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border-radius: 0.5rem;
+  background-color: theme.$Recepto-Base-White;
+  border: 0.5px solid theme.$Recepto-Grey-Light-200;
+
+  @media screen and (max-width: 567px) {
+    display: none;
+  }
+}
+
+.btnCommon {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  justify-content: center;
+  background-color: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+
+  &:hover {
+    cursor: pointer;
+  }
+}

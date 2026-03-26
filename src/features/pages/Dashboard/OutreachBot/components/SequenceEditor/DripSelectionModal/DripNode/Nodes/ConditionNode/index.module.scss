@@ -1,0 +1,164 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.conditionNode {
+  background-color: theme.$Recepto-Brand-100;
+  border: 2px dashed theme.$Recepto-Brand-300;
+  border-radius: 1.5rem;
+}
+
+.conditionNodeIconGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.conditionNodeIconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  background-color: theme.$Recepto-Brand-100;
+  border-radius: 0.375rem;
+  color: theme.$Recepto-Brand-600;
+}
+
+.conditionNodeIcon {
+  flex-shrink: 0;
+  stroke-width: 2.5;
+}
+
+.conditionNodeChannelIconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: theme.$Recepto-Base-White;
+  border-radius: 0.75rem;
+}
+
+.conditionNodeChannelIcon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.conditionNodeTitle {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  @include typography.Heading-Title-L;
+  color: theme.$Recepto-Grey-Dark-900;
+  // font-family: "JetBrains Mono", monospace;
+}
+
+.conditionNodeHandles {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0.15rem 0;
+}
+
+.editBadge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  z-index: 100;
+  cursor: help;
+  transition: all 0.2s ease;
+  pointer-events: auto;
+
+  svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  &.added {
+    background-color: #10b981;
+    color: white;
+    box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+  }
+
+  &.modified {
+    background-color: #f59e0b;
+    color: white;
+    box-shadow: 0 2px 4px rgba(245, 158, 11, 0.3);
+  }
+
+  &.removed {
+    background-color: #ef4444;
+    color: white;
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+  }
+
+  &:hover {
+    transform: scale(1.15);
+
+    .editTooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+}
+
+.editTooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  padding: 0.75rem;
+  min-width: 200px;
+  max-width: 300px;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+  pointer-events: none;
+  white-space: normal;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: 12px;
+    border: 6px solid transparent;
+    border-top-color: white;
+  }
+}
+
+.editTooltipTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Light-900;
+  margin-bottom: 0.5rem;
+}
+
+.editTooltipChanges {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.editTooltipChange {
+  font-size: 0.8125rem;
+  color: theme.$Recepto-Grey-Light-600;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid #f3f4f6;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}

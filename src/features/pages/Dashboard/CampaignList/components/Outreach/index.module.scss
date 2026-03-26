@@ -1,0 +1,29 @@
+@use "@theme" as theme;
+@use "@typography" as typography;
+
+.outreach {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.outreachItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+}
+
+.outreachIcon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.outreachOff {
+  @include typography.Tag-M;
+  color: theme.$Recepto-Grey-Light-500;
+  text-transform: lowercase;
+}

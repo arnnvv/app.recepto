@@ -1,0 +1,288 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.sourcesSettings {
+  padding: 3rem 4rem;
+  max-width: 80rem;
+  width: 100%;
+}
+
+.mainLayout {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+.mainContent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  max-width: 850px;
+}
+
+.contentHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.applyScopeButton {
+  @include typography.Tag-L($font-weight: 500);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 8px;
+  background-color: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Light-700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    color: theme.$Recepto-Grey-Light-500;
+  }
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-400;
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.pageHeader {
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  &Top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  &Title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    h1 {
+      @include typography.Heading-Display-S;
+      color: theme.$Recepto-Grey-Light-900;
+      margin: 0;
+      // font-family: "JetBrains Mono", monospace;
+    }
+
+    &Icon {
+      color: theme.$Recepto-Grey-Light-500;
+      cursor: help;
+    }
+  }
+
+  &Link {
+    @include typography.Body-M($font-weight: 500);
+    color: theme.$Recepto-Brand-600;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: theme.$Recepto-Brand-700;
+      text-decoration: underline;
+    }
+
+    &Icon {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  &Description {
+    @include typography.Body-M;
+    color: theme.$Recepto-Grey-Light-700;
+    margin: 0;
+    // font-family: "JetBrains Mono", monospace;
+    line-height: 1.6;
+
+    &Highlight {
+      color: theme.$Recepto-Brand-600;
+      font-weight: 500;
+    }
+  }
+}
+
+.settingsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sectionCard {
+  background: transparent;
+  // border-radius: 12px;
+  // border: 1px solid rgba(0, 0, 0, 0.08);
+  // padding: 1.5rem;
+
+  .sectionTitle {
+    @include typography.Heading-Title-L;
+  }
+  .sectionDescription {
+    @include typography.Body-M;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.sourcesContainer {
+  // Override any default margins/padding from the Sources component
+  & > * {
+    margin: 0;
+  }
+}
+
+.optOutList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.optOutItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: rgb(248, 250, 252);
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.optOutInfo {
+  flex: 1;
+
+  h4 {
+    color: rgb(30, 41, 59);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+  }
+
+  p {
+    color: rgb(71, 85, 105);
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
+.optOutButton {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  border: 1px solid;
+}
+
+.optOutButtonSuccess {
+  background-color: #10b981;
+  color: white;
+  border-color: #10b981;
+
+  &:hover {
+    background-color: #059669;
+    border-color: #059669;
+  }
+}
+
+.optOutButtonDanger {
+  background-color: #ef4444;
+  color: white;
+  border-color: #ef4444;
+
+  &:hover {
+    background-color: #dc2626;
+    border-color: #dc2626;
+  }
+}
+
+// Responsive styles
+@media (max-width: 1024px) {
+  .sourcesSettings {
+    padding: 1.5rem 2rem;
+    max-width: 100%;
+  }
+
+  .mainLayout {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .sourcesSettings {
+    padding: 1rem;
+  }
+
+  .pageHeader {
+    margin-bottom: 1.5rem;
+
+    &Top {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    &Title h1 {
+      font-size: 1.25rem;
+    }
+
+    &Description {
+      font-size: 0.9rem;
+    }
+  }
+
+  .mainLayout {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contentHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .optOutItem {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .optOutButton {
+    width: 100%;
+    justify-content: center;
+  }
+}

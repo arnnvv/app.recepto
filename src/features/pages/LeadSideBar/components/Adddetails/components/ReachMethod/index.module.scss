@@ -1,0 +1,64 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.reachoutFooterContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  .reachoutFooter {
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+
+    .reachoutTitle {
+      width: 40%;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 1rem 0rem;
+      color: #344054;
+      font-family: "Inter", sans-serif;
+    }
+
+    .ctaContainer {
+      display: flex;
+      align-items: center;
+      justify-content: end;
+      gap: 1rem;
+      width: 100%;
+
+      &Title {
+        font-size: 14px;
+        font-weight: 600;
+        padding: 1rem 0rem;
+        color: #667085;
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+
+      &Icons {
+        display: flex;
+        gap: 8px;
+      }
+
+      &Btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.5rem;
+        border-radius: 8px;
+        border: 1px solid #2859df66;
+        cursor: pointer;
+
+        &:hover {
+          background: #fff;
+        }
+      }
+
+      &Icon {
+        padding: 0.18rem;
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+}

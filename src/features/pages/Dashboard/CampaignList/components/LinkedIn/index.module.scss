@@ -1,0 +1,22 @@
+@use "@theme" as theme;
+@use "@typography" as typography;
+
+.linkedin {
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+
+  &Count {
+    @include typography.Body-M;
+    color: theme.$Recepto-Grey-Light-500;
+  }
+
+  &New {
+    @include typography.Body-XS;
+    padding: 0.125rem 0.5rem;
+    border-radius: 4px;
+    background-color: theme.$Recepto-Brand-100;
+    color: theme.$Recepto-Brand-700;
+  }
+}

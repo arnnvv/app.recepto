@@ -1,0 +1,76 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.automatedStep {
+  background-color: theme.$Recepto-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.automatedStepContent {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.automatedStepTitle {
+  @include typography.Heading-Title-L;
+  color: theme.$Recepto-Grey-Light-900;
+  margin: 0;
+  font-weight: 600;
+}
+
+.automatedStepStats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.automatedStepStatsBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background-color: theme.$Recepto-Success-50;
+  color: theme.$Recepto-Success-700;
+  @include typography.Body-S;
+
+  &:nth-child(2) {
+    background-color: theme.$Recepto-Grey-Light-50;
+    color: theme.$Recepto-Grey-Light-500;
+  }
+}
+
+.automatedStepStatsBadgeIcon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.automatedStepStatsBadgeText {
+  @include typography.Body-S;
+}
+
+.automatedStepAutomated {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.automatedStepAutomatedIcon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(40%) sepia(95%) saturate(2000%) hue-rotate(200deg) brightness(0.95)
+    contrast(1.1);
+}
+
+.automatedStepAutomatedText {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-900;
+}

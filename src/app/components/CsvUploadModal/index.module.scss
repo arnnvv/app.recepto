@@ -1,0 +1,265 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.csvUploadModal {
+  &Overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+  }
+
+  &Content {
+    position: relative;
+    background-color: theme.$Recepto-Base-White;
+    border-radius: 1rem;
+    padding: 2rem;
+    max-width: 520px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.2s ease;
+  }
+
+  &CloseButton {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 0.5rem;
+    border: none;
+    background-color: theme.$Recepto-Grey-Light-100;
+    color: theme.$Recepto-Grey-Dark-600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-200;
+      color: theme.$Recepto-Grey-Dark-900;
+    }
+  }
+
+  &Header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  &HeaderIcons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &IconBox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 0.75rem;
+    background-color: theme.$Recepto-Brand-50;
+    color: theme.$Recepto-Brand-600;
+
+    &Yellow {
+      background-color: #fef3c7;
+    }
+  }
+
+  &ArrowIcon {
+    color: theme.$Recepto-Grey-Light-500;
+  }
+
+  &Title {
+    @include typography.Heading-Title-L($font-weight: 700);
+    color: theme.$Recepto-Grey-Dark-700;
+    margin: 0 0 0.75rem 0;
+  }
+
+  &Description {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-600;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  &Instructions {
+    margin-bottom: 1.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    background-color: theme.$Recepto-Base-White;
+    overflow: hidden;
+  }
+
+  &InstructionsHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-50;
+    }
+  }
+
+  &InstructionsHeaderLeft {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &InstructionsHelpIcon {
+    color: theme.$Recepto-Grey-Light-600;
+    flex-shrink: 0;
+  }
+
+  &InstructionsTitle {
+    @include typography.Body-S($font-weight: 600);
+    color: theme.$Recepto-Grey-Dark-800;
+    margin: 0;
+  }
+
+  &InstructionsCaret {
+    color: theme.$Recepto-Grey-Light-600;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+
+  &InstructionsContent {
+    padding: 1rem 1rem 1rem 1rem;
+    border-top: 1px solid theme.$Recepto-Grey-Light-200;
+  }
+
+  &InstructionsList {
+    margin: 0;
+    padding-left: 1.25rem;
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Dark-700;
+    line-height: 1.6;
+
+    li {
+      margin-bottom: 0.5rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      code {
+        background-color: theme.$Recepto-Grey-Light-100;
+        padding: 0.125rem 0.375rem;
+        border-radius: 0.25rem;
+        font-family: monospace;
+        font-size: 0.875rem;
+        color: theme.$Recepto-Brand-700;
+      }
+    }
+  }
+
+  &DropZone {
+    border: 2px dashed theme.$Recepto-Grey-Light-300;
+    border-radius: 0.5rem;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: theme.$Recepto-Base-White;
+    margin-bottom: 1.25rem;
+
+    &:hover {
+      border-color: theme.$Recepto-Brand-400;
+      background-color: theme.$Recepto-Brand-50;
+    }
+
+    &Active {
+      border-color: theme.$Recepto-Brand-500;
+      background-color: theme.$Recepto-Brand-50;
+    }
+  }
+
+  &DropZoneIconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  &DropZoneIcon {
+    color: theme.$Recepto-Grey-Light-500;
+  }
+
+  &DropZoneText {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Dark-700;
+    margin: 0 0 0.25rem 0;
+  }
+
+  &DropZoneHint {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-600;
+    margin: 0;
+  }
+
+  &FileInput {
+    display: none;
+  }
+
+  &DropZoneError {
+    border-color: theme.$Recepto-Error-300;
+    background-color: theme.$Recepto-Error-50;
+
+    &:hover {
+      border-color: theme.$Recepto-Error-400;
+      background-color: theme.$Recepto-Error-100;
+    }
+  }
+
+  &Error {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    margin-top: 1rem;
+    border-radius: 0.5rem;
+    background-color: theme.$Recepto-Error-50;
+    border: 1px solid theme.$Recepto-Error-200;
+  }
+
+  &ErrorIcon {
+    color: theme.$Recepto-Error-600;
+    flex-shrink: 0;
+  }
+
+  &ErrorText {
+    @include typography.Body-S($font-weight: 500);
+    color: theme.$Recepto-Error-700;
+    line-height: 1.4;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

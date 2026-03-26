@@ -1,0 +1,93 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.blocklistCard {
+  padding: 1rem;
+  background-color: theme.$Recepto-Base-White;
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  &Header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    &Profile {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1;
+
+      &Image {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        background-color: theme.$Recepto-Brand-50;
+      }
+
+      &Info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+        min-width: 0;
+
+        &Name {
+          @include typography.Heading-Title-S;
+          color: theme.$Recepto-Grey-Dark-700;
+          font-weight: 600;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        &TimeGroup {
+          display: flex;
+          gap: 0.25rem;
+        }
+
+        &Time {
+          @include typography.Body-S;
+          display: flex;
+          align-items: center;
+          gap: 0.25rem;
+          color: theme.$Recepto-Grey-Light-500;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+
+          &Text {
+            @include typography.Body-XS;
+            color: theme.$Recepto-Grey-Light-500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+        }
+
+        &DesignationGroup {
+          display: flex;
+          align-items: center;
+          gap: 0.25rem;
+        }
+
+        &Designation {
+          @include typography.Body-M;
+          color: theme.$Recepto-Grey-Light-600;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      }
+    }
+  }
+}

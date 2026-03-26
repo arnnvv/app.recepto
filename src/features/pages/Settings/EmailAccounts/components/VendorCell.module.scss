@@ -1,0 +1,12 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.vendorCell {
+  display: flex;
+  align-items: center;
+}
+
+.vendor {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-700;
+}

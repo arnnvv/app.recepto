@@ -1,0 +1,58 @@
+@use "@utilities/typography" as typography;
+@use "@utilities" as util;
+@use "@theme" as theme;
+
+:root {
+  --ripple-dark-purple: #{theme.$Ripple-Dark-Purple};
+  --ripple-dark-purple-50: #{theme.$Ripple-Dark-Purple-50};
+  --ripple-purple: #{theme.$Ripple-Purple};
+  --ripple-light-blue: #{theme.$Ripple-Light-Blue};
+  --ripple-white: #{theme.$Recepto-Base-White};
+  font-size: 14px;
+}
+
+// default style
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  text-rendering: geometricPrecision;
+  font-smooth: antialiased;
+  -webkit-font-smoothing: antialiased;
+  font-family: "Plus Jakarta Sans";
+}
+
+body {
+  margin: 0;
+  background-color: theme.$Recepto-Base-White;
+}
+
+@media (min-width: 1600px) {
+  :root {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1400px) and (max-width: 1599px) {
+  :root {
+    font-size: 14.5px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+  :root {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  :root {
+    font-size: 13.5px;
+  }
+}
+
+@media (min-width: 800px) and (max-width: 1023px) {
+  :root {
+    font-size: 13px;
+  }
+}

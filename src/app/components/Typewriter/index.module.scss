@@ -1,0 +1,24 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.typewriter {
+  display: inline-block;
+  font-family: monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: blink 0.75s step-end infinite;
+
+  &Cursor {
+    display: none;
+  }
+}
+
+@keyframes blink {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: #000;
+  }
+}

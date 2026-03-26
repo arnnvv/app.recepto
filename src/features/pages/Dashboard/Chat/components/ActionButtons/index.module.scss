@@ -1,0 +1,132 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.actionButtonsContainer {
+  margin-left: 1rem;
+  margin-bottom: 1rem;
+  max-width: 85%;
+}
+
+.actionButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.selectedInfo {
+  font-size: 0.75rem;
+  color: theme.$Recepto-Brand-600;
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+.actionButton {
+  display: flex;
+  align-items: flex-start;
+  width: fit-content;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  background-color: theme.$Recepto-Grey-Light-50;
+  color: theme.$Recepto-Grey-Light-700;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-100;
+    border-color: theme.$Recepto-Grey-Light-400;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &--primary {
+    background-color: theme.$Recepto-Brand-500;
+    border-color: theme.$Recepto-Brand-500;
+    color: theme.$Recepto-Base-White;
+
+    &:hover {
+      background-color: theme.$Recepto-Brand-600;
+      border-color: theme.$Recepto-Brand-600;
+    }
+
+    .actionButtonIcon {
+      background-color: theme.$Recepto-Brand-400;
+      color: theme.$Recepto-Base-White;
+    }
+  }
+
+  &--secondary {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-300;
+    color: theme.$Recepto-Grey-Light-700;
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-100;
+      border-color: theme.$Recepto-Grey-Light-400;
+    }
+  }
+
+  &Selected {
+    background-color: theme.$Recepto-Brand-100;
+    border-color: theme.$Recepto-Brand-500;
+    color: theme.$Recepto-Brand-700;
+
+    &:hover {
+      background-color: theme.$Recepto-Brand-50;
+      border-color: theme.$Recepto-Brand-600;
+    }
+
+    .actionButtonIcon {
+      background-color: theme.$Recepto-Brand-500;
+      color: theme.$Recepto-Base-White;
+    }
+
+    &.actionButton--primary {
+      background-color: theme.$Recepto-Brand-600;
+      border-color: theme.$Recepto-Brand-600;
+      color: theme.$Recepto-Base-White;
+
+      &:hover {
+        background-color: theme.$Recepto-Brand-700;
+        border-color: theme.$Recepto-Brand-700;
+      }
+
+      .actionButtonIcon {
+        background-color: theme.$Recepto-Brand-400;
+      }
+    }
+  }
+}
+
+.actionButtonIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background-color: theme.$Recepto-Grey-Light-600;
+  color: theme.$Recepto-Base-White;
+  font-size: 0.65rem;
+  font-weight: 600;
+  flex-shrink: 0;
+
+  &:empty {
+    background-color: transparent;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+  }
+}
+
+.actionButtonText {
+  @include typography.Body-M($line-height: 110%);
+  font-weight: 500;
+  color: theme.$Recepto-Grey-Light-700;
+  white-space: pre-wrap;
+  align-self: flex-start;
+  text-align: left;
+}

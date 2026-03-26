@@ -1,0 +1,61 @@
+---
+alwaysApply: false
+globs: src/features/pages/**
+---
+# Component–API integration
+
+When integrating backend APIs in React components (e.g. in `src/features/pages/`) use **RTK Query hooks only**. Do not call fetch/axios directly.
+
+## Which hook to use
+
+- **GET / read data:** Use the **query** hook generated for that endpoint (e.g. `useGetIcpStatsQuery`, `useFetchLeadsQuery`, `useLeadLinkQuery`). Pass the same argument shape the endpoint expects (e.g. `{ companyId }`).
+- **POST / create:** Use the **mutation** hook (e.g. `useRequestContactMutation`, `useCreateXMutation`). Call the trigger function with the request body/params.
+- **PUT / PATCH / update:** Use the **mutation** hook for the update endpoint (e.g. `useUpdateLeadMutation`). Call the trigger with the payload.
+- **DELETE:** Use the **mutation** hook for the delete endpoint (e.g. `useDeleteXMutation`). Call the trigger with the required ids/params.
+
+## Usage pattern
+
+- **Queries:** Use the hook with the same args as the API (e.g. `companyId`). Destructure `data`, `isLoading`, `isError`, `error` as needed.
+
+```tsx
+const { data, isLoading, isError } = useGetIcpStatsQuery({ companyId: companyId ?? "" });
+```
+
+- **Mutations (POST / PUT / PATCH / DELETE):** Call the mutation trigger **without `.unwrap()`**. Use `isSuccess`, `isError`, `error` from the hook result to handle outcomes. **Do not use `.unwrap()`** unless it is truly urgent (e.g. you must await the result in a strict sequence and cannot use the hook’s state). Prefer the hook’s built-in state over unwrap.
+
+**Preferred (no unwrap):**
+
+```tsx
+const [updateLead, { isLoading: isUpdating, isSuccess, isError, error }] = useUpdateLeadMutation();
+
+const handleSave = () => {
+  updateLead({ id: leadId, is_shortlisted: true, companyId });
+};
+// Handle success/error via isSuccess, isError, error, or in a parent / useEffect
+```
+
+**Avoid unwrap; use only when urgent:**
+
+```tsx
+// ❌ Avoid: unwrap for normal flows
+const handleSave = async () => {
+  try {
+    await updateLead({ id: leadId, companyId }).unwrap();
+    toast.success("Saved");
+  } catch (e) {
+    toast.error("Failed");
+  }
+};
+
+// ✅ Use unwrap only when urgent (e.g. must await before next step)
+const handleSubmit = async () => {
+  try {
+    const result = await createItem(payload).unwrap();
+    navigate(`/items/${result.id}`);
+  } catch {
+    // handle error
+  }
+};
+```
+
+Summary: For POST/PUT, **call the mutation without unwrap** and rely on the hook’s `isSuccess` / `isError` / `error`. Use **unwrap only when** you must await the result (e.g. navigation or strict sequencing); otherwise never use it.

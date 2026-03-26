@@ -1,0 +1,59 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.client-focus-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.client-focus-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.client-focus-block-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-700;
+  line-height: 1.2;
+}
+
+.client-focus-block-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.checkbox-group {
+  display: flex;
+  gap: 16px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: theme.$Recepto-Grey-Dark-700;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  border: 1px solid theme.$Recepto-Grey-Dark-300;
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:checked {
+    background-color: theme.$Recepto-Brand-500;
+    border-color: theme.$Recepto-Brand-500;
+  }
+}
+
+.checkbox-text {
+  font-size: 14px;
+  line-height: 1.2;
+  user-select: none;
+}

@@ -1,0 +1,677 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.nodeTemplateModalOverlay {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.nodeTemplateModalContent {
+  background-color: theme.$Recepto-Base-White;
+  border-radius: 1rem;
+  box-shadow:
+    0px 7px 4px 0px rgba(0, 0, 0, 0.02),
+    0px 3px 3px 0px rgba(0, 0, 0, 0.03),
+    0px 1px 2px 0px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.nodeTemplateModalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+}
+
+.nodeTemplateModalHeaderTitle {
+  flex: 1;
+}
+
+.nodeTemplateModalTitle {
+  @include typography.Heading-Title-L($font-weight: 600);
+  color: theme.$Recepto-Text-Dark;
+  margin: 0;
+}
+
+.nodeTemplateModalSubtitle {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0;
+}
+
+.nodeTemplateModalCloseButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  background-color: theme.$Recepto-Grey-Light-50;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  color: theme.$Recepto-Grey-Light-700;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-100;
+  }
+}
+
+.nodeTemplateModalBody {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.nodeTemplateModalLoading {
+  @include typography.Body-M;
+  color: theme.$Recepto-Grey-Light-600;
+  text-align: center;
+  padding: 2rem;
+}
+
+@keyframes nodeTemplateModalShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.nodeTemplateModalLoadingSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.nodeTemplateModalSkeletonBar {
+  height: 12px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    theme.$Recepto-Grey-Light-100 0%,
+    theme.$Recepto-Grey-Light-50 50%,
+    theme.$Recepto-Grey-Light-100 100%
+  );
+  background-size: 200% 100%;
+  animation: nodeTemplateModalShimmer 1.5s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+// AI Help Section
+.nodeTemplateModalAISection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background-color: theme.$Recepto-Brand-50;
+  border-radius: 0.5rem;
+  border: 1px solid theme.$Recepto-Brand-200;
+}
+
+.nodeTemplateModalAIText {
+  @include typography.Body-M;
+  color: theme.$Recepto-Text-Dark;
+  margin: 0;
+}
+
+.nodeTemplateModalAIButton {
+  padding: 0.5rem 1rem;
+  background-color: theme.$Recepto-Brand-500;
+  color: theme.$Recepto-Base-White;
+  border: none;
+  border-radius: 0.5rem;
+  @include typography.Heading-Title-S;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: theme.$Recepto-Brand-600;
+  }
+}
+
+// Selected Template Section
+.nodeTemplateModalSelectedTemplate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+}
+
+.nodeTemplateModalSelectedTemplateLabel {
+  @include typography.Body-M;
+  color: theme.$Recepto-Text-Dark;
+}
+
+.nodeTemplateModalUnlinkButton {
+  padding: 0.5rem 1rem;
+  background-color: transparent;
+  color: theme.$Recepto-Brand-500;
+  border: 1px solid theme.$Recepto-Brand-300;
+  border-radius: 0.5rem;
+  @include typography.Body-S;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: theme.$Recepto-Brand-50;
+    border-color: theme.$Recepto-Brand-400;
+  }
+}
+
+// Subject Field
+.nodeTemplateModalSubject {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nodeTemplateModalSubjectLabel {
+  @include typography.Heading-Title-S;
+  color: theme.$Recepto-Text-Dark;
+}
+
+.nodeTemplateModalSubjectInputWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nodeTemplateModalSubjectInput {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  @include typography.Body-M;
+  color: theme.$Recepto-Text-Dark;
+  outline: none;
+  transition: border-color 0.2s ease;
+
+  &:focus {
+    border-color: theme.$Recepto-Brand-500;
+  }
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-500;
+  }
+}
+
+.nodeTemplateModalAIGenerateButton {
+  padding: 0.5rem 1rem;
+  background-color: theme.$Recepto-Brand-500;
+  color: theme.$Recepto-Base-White;
+  border: none;
+  border-radius: 0.5rem;
+  @include typography.Body-S;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: theme.$Recepto-Brand-600;
+  }
+}
+
+// Email Body Editor
+.nodeTemplateModalEmailBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.nodeTemplateModalEmailBodyTextarea {
+  width: 100%;
+  min-height: 300px;
+  padding: 1rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  @include typography.Body-M;
+  color: theme.$Recepto-Text-Dark;
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+
+  &:focus {
+    border-color: theme.$Recepto-Brand-500;
+  }
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-500;
+  }
+}
+
+// Bottom Toolbar
+.nodeTemplateModalToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid theme.$Recepto-Grey-Light-200;
+  background-color: theme.$Recepto-Grey-Light-50;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nodeTemplateModalToolbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.nodeTemplateModalToolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.nodeTemplateModalToolbarDropdown {
+  position: relative;
+}
+
+.nodeTemplateModalToolbarButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  @include typography.Body-S;
+  color: theme.$Recepto-Text-Dark;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-400;
+  }
+}
+
+.nodeTemplateModalToolbarDropdownMenu {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 0.5rem;
+  background-color: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  min-width: 200px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+}
+
+.nodeTemplateModalToolbarDropdownCategory {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  @include typography.Body-S;
+  color: theme.$Recepto-Text-Dark;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  position: relative;
+
+  &:hover {
+    background-color: theme.$Recepto-Brand-50;
+    color: theme.$Recepto-Brand-500;
+  }
+}
+
+.nodeTemplateModalToolbarDropdownSubmenu {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  margin-left: 0.5rem;
+  background-color: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  min-width: 250px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1002;
+  display: flex;
+  flex-direction: column;
+}
+
+.nodeTemplateModalToolbarDropdownItem {
+  padding: 0.75rem 1rem;
+  @include typography.Body-S;
+  color: theme.$Recepto-Text-Dark;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: theme.$Recepto-Brand-50;
+    color: theme.$Recepto-Brand-500;
+  }
+
+  &:first-child {
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+  }
+
+  &:last-child {
+    border-bottom-left-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+  }
+}
+
+.nodeTemplateModalToolbarIcons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nodeTemplateModalToolbarIconButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  background-color: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  color: theme.$Recepto-Grey-Light-700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-400;
+    color: theme.$Recepto-Text-Dark;
+  }
+}
+
+.nodeTemplateModalToolbarActionButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  @include typography.Body-S;
+  color: theme.$Recepto-Text-Dark;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-400;
+  }
+}
+
+.nodeTemplateModalToolbarActionButtonPrimary {
+  background-color: theme.$Recepto-Brand-500;
+  border-color: theme.$Recepto-Brand-500;
+  color: theme.$Recepto-Base-White;
+
+  &:hover {
+    background-color: theme.$Recepto-Brand-600;
+    border-color: theme.$Recepto-Brand-600;
+  }
+}
+
+.nodeTemplateModalToolbarActionButtonDanger {
+  color: theme.$Recepto-Error-500;
+  border-color: theme.$Recepto-Error-300;
+
+  &:hover {
+    background-color: theme.$Recepto-Error-50;
+    border-color: theme.$Recepto-Error-400;
+  }
+}
+
+// Legacy styles (keeping for backward compatibility if needed)
+.nodeTemplateModalSearch {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  background-color: theme.$Recepto-Base-White;
+}
+
+.nodeTemplateModalSearchIcon {
+  color: theme.$Recepto-Grey-Light-500;
+  flex-shrink: 0;
+}
+
+.nodeTemplateModalSearchInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  @include typography.Body-M;
+  color: theme.$Recepto-Text-Dark;
+  background: transparent;
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-500;
+  }
+}
+
+.nodeTemplateModalCurrent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.nodeTemplateModalCurrentTitle {
+  @include typography.Heading-Title-S;
+  color: theme.$Recepto-Text-Dark;
+  margin: 0;
+}
+
+.nodeTemplateModalCurrentCard {
+  padding: 1rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  background-color: theme.$Recepto-Grey-Light-50;
+}
+
+.nodeTemplateModalCurrentCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.nodeTemplateModalCurrentCardName {
+  @include typography.Heading-Title-S;
+  color: theme.$Recepto-Text-Dark;
+}
+
+.nodeTemplateModalChannelIcon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.nodeTemplateModalCurrentCardDescription {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0;
+}
+
+.nodeTemplateModalCurrentCardEmpty {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-500;
+  margin: 0;
+  font-style: italic;
+}
+
+.nodeTemplateModalList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.nodeTemplateModalListTitle {
+  @include typography.Heading-Title-S;
+  color: theme.$Recepto-Text-Dark;
+  margin: 0;
+}
+
+.nodeTemplateModalListContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.nodeTemplateModalListItem {
+  padding: 1rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  background-color: theme.$Recepto-Base-White;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: theme.$Recepto-Brand-300;
+    background-color: theme.$Recepto-Brand-50;
+  }
+}
+
+.nodeTemplateModalListItemSelected {
+  border-color: theme.$Recepto-Brand-500;
+  background-color: theme.$Recepto-Brand-50;
+}
+
+.nodeTemplateModalListItemCurrent {
+  border-color: theme.$Recepto-Grey-Light-400;
+  background-color: theme.$Recepto-Grey-Light-50;
+}
+
+.nodeTemplateModalListItemContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nodeTemplateModalListItemHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.nodeTemplateModalListItemName {
+  @include typography.Heading-Title-S;
+  color: theme.$Recepto-Text-Dark;
+  flex: 1;
+}
+
+.nodeTemplateModalListItemBadge {
+  @include typography.Tag-M;
+  padding: 0.25rem 0.5rem;
+  background-color: theme.$Recepto-Grey-Light-200;
+  color: theme.$Recepto-Grey-Light-700;
+  border-radius: 0.25rem;
+}
+
+.nodeTemplateModalListItemCheck {
+  color: theme.$Recepto-Brand-500;
+  flex-shrink: 0;
+}
+
+.nodeTemplateModalListItemDescription {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0;
+}
+
+.nodeTemplateModalListItemStats {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nodeTemplateModalListItemStat {
+  @include typography.Tag-M;
+  color: theme.$Recepto-Grey-Light-600;
+}
+
+.nodeTemplateModalEmpty {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-500;
+  text-align: center;
+  padding: 2rem;
+  font-style: italic;
+}
+
+.nodeTemplateModalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border-top: 1px solid theme.$Recepto-Grey-Light-200;
+}
+
+.nodeTemplateModalFooterButton {
+  padding: 0.65rem 1.5rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  background-color: theme.$Recepto-Base-White;
+  @include typography.Heading-Title-S;
+  color: theme.$Recepto-Text-Dark;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-400;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.nodeTemplateModalFooterButtonPrimary {
+  background-color: theme.$Recepto-Brand-500;
+  border-color: theme.$Recepto-Brand-500;
+  color: theme.$Recepto-Base-White;
+
+  &:hover:not(:disabled) {
+    background-color: theme.$Recepto-Brand-600;
+    border-color: theme.$Recepto-Brand-600;
+  }
+}

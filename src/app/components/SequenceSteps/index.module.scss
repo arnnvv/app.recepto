@@ -1,0 +1,7 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.sequenceSteps {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Dark-600;
+}

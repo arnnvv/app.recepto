@@ -1,0 +1,196 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.errorContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  padding: 2rem;
+}
+
+.errorCard {
+  background: theme.$Recepto-White;
+  border: 1px solid theme.$Recepto-Error-200;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.errorIcon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 64px;
+  height: 64px;
+  background: theme.$Recepto-Error-100;
+  border-radius: 50%;
+  color: theme.$Recepto-Error-600;
+  margin: 0 auto 1.5rem auto;
+}
+
+.errorContent {
+  margin-bottom: 2rem;
+}
+
+.errorTitle {
+  @include typography.Heading-Title-S;
+  color: theme.$Recepto-Error-800;
+  margin-bottom: 0.75rem;
+}
+
+.errorDescription {
+  @include typography.Body-M;
+  color: theme.$Recepto-Grey-Light-700;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.errorDetails {
+  margin-top: 1rem;
+  text-align: left;
+
+  summary {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-600;
+    cursor: pointer;
+    padding: 0.5rem;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    border-radius: 6px;
+    background: theme.$Recepto-Grey-Light-50;
+    margin-bottom: 0.5rem;
+
+    &:hover {
+      background: theme.$Recepto-Grey-Light-100;
+    }
+  }
+}
+
+.errorStack {
+  background: theme.$Recepto-Grey-Light-50;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 6px;
+  padding: 1rem;
+  max-height: 200px;
+  overflow-y: auto;
+
+  p {
+    @include typography.Tag-M;
+    color: theme.$Recepto-Grey-Light-700;
+    margin-bottom: 0.5rem;
+
+    strong {
+      font-weight: 600;
+    }
+  }
+
+  pre {
+    @include typography.Tag-M;
+    color: theme.$Recepto-Grey-Light-600;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+    font-family: "Courier New", monospace;
+  }
+}
+
+.errorActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.primaryAction {
+  @include typography.Body-S;
+  background: theme.$Recepto-Error-600;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: theme.$Recepto-White;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 40px;
+  padding: 0 1.5rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: theme.$Recepto-Error-700;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.secondaryAction {
+  @include typography.Body-S;
+  background: theme.$Recepto-White;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 8px;
+  color: theme.$Recepto-Grey-Light-700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 40px;
+  padding: 0 1.5rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-400;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Responsive design
+@media (max-width: 640px) {
+  .errorContainer {
+    padding: 1rem;
+    min-height: 250px;
+  }
+
+  .errorCard {
+    padding: 1.5rem;
+  }
+
+  .errorActions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    justify-content: center;
+  }
+}
+
+// Animation
+.errorCard {
+  animation: fadeInScale 0.4s ease-out;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,401 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.compactPlayFilter {
+  background: white;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  width: 100%;
+  max-width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+
+  &Loading {
+    padding: 1.25rem;
+    width: 100%;
+    min-height: 0;
+  }
+
+  &Empty {
+    padding: 2rem 1.25rem;
+    text-align: center;
+    color: theme.$Recepto-Grey-Light-600;
+
+    p {
+      @include typography.Body-S;
+      font-weight: 500;
+      margin: 0 0 0.5rem 0;
+      color: theme.$Recepto-Grey-Light-700;
+    }
+
+    span {
+      @include typography.Body-XS;
+      color: theme.$Recepto-Grey-Light-500;
+    }
+  }
+}
+
+.compactFilterHeader {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+
+  &Title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    @include typography.Body-S;
+    font-weight: 600;
+    color: theme.$Recepto-Grey-Light-700;
+    letter-spacing: -0.01em;
+
+    &Count {
+      @include typography.Body-XS;
+      background: theme.$Recepto-Brand-500;
+      color: white;
+      border-radius: 0.5rem;
+      padding: 0.125rem 0.5rem;
+      font-weight: 500;
+      min-width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}
+
+.compactFilterContent {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+}
+
+.selectedFilters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+
+  &Header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &Title {
+      @include typography.Body-S;
+      font-weight: 600;
+      color: theme.$Recepto-Grey-Light-700;
+      letter-spacing: -0.01em;
+    }
+
+    &ClearAllButton {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      @include typography.Body-XS;
+      color: theme.$Recepto-Grey-Light-600;
+      background: white;
+      border: 1px solid theme.$Recepto-Grey-Light-200;
+      cursor: pointer;
+      padding: 0.375rem 0.75rem;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      font-weight: 500;
+
+      &:hover {
+        background-color: theme.$Recepto-Grey-Light-50;
+        border-color: theme.$Recepto-Grey-Light-300;
+        color: theme.$Recepto-Grey-Light-700;
+      }
+
+      &:active {
+        transform: scale(0.98);
+      }
+    }
+  }
+
+  &Tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    align-items: center;
+  }
+}
+
+.filterTag {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid;
+  @include typography.Tag-M;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  &:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  &ColorDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  &Text {
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 120px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &Remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.125rem;
+    color: inherit;
+    opacity: 0.6;
+    transition: all 0.15s ease;
+    margin-left: 0.125rem;
+    border-radius: 4px;
+
+    &:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+}
+
+.searchContainer {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &Icon {
+    color: theme.$Recepto-Grey-Light-400;
+    flex-shrink: 0;
+  }
+
+  &Input {
+    flex: 1;
+    border: none;
+    outline: none;
+    @include typography.Body-S;
+    background: none;
+    color: theme.$Recepto-Grey-Light-700;
+
+    &::placeholder {
+      color: theme.$Recepto-Grey-Light-400;
+    }
+  }
+}
+
+.selectAllContainer {
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+
+  &Btn {
+    padding: 0.375rem 0.75rem;
+    border: 1px solid theme.$Recepto-Brand-500;
+    border-radius: 6px;
+    background: white;
+    color: theme.$Recepto-Brand-500;
+    @include typography.Tag-S;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: theme.$Recepto-Brand-500;
+      color: white;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}
+
+.playList {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  max-height: 600px;
+  margin-top: 0.5rem;
+
+  &NoPlays {
+    padding: 1rem;
+    text-align: center;
+    color: theme.$Recepto-Grey-Light-600;
+    @include typography.Body-XS;
+    font-style: italic;
+  }
+}
+
+.playColorDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.instanceItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border: 1px solid;
+  border-radius: 8px;
+  margin: 0 1rem 0.5rem 1rem;
+  font-weight: 500;
+
+  &:last-child {
+    margin-bottom: 0.5rem;
+  }
+
+  &:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  &Text {
+    @include typography.Body-S;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    flex: 1;
+    min-width: 0;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  &Check {
+    font-size: 1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  &OutreachIcons {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-left: 0.25rem;
+    vertical-align: middle;
+    line-height: 0;
+    flex-shrink: 0;
+  }
+}
+
+.outreachTypeIcon {
+  flex-shrink: 0;
+  color: theme.$Recepto-Grey-Dark-500;
+  vertical-align: middle;
+  display: inline-block;
+  width: auto;
+  height: auto;
+  line-height: 0;
+}
+
+// Responsive design
+@media (max-width: 1024px) {
+  .compactPlayFilter {
+    max-width: 260px;
+  }
+}
+
+@media (max-width: 768px) {
+  .compactPlayFilter {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 1rem;
+    height: auto;
+    max-height: 70vh;
+  }
+
+  .playList {
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .compactPlayFilter {
+    height: auto;
+    max-height: 60vh;
+  }
+
+  .compactFilterHeader {
+    &Title {
+      @include typography.Body-S;
+    }
+  }
+
+  .filterTag {
+    &Text {
+      max-width: 80px;
+    }
+  }
+
+  .playItem {
+    padding: 0.625rem 0.75rem;
+
+    &Info {
+      &Title {
+        @include typography.Body-XS;
+      }
+
+      &Category {
+        font-size: 0.625rem;
+      }
+    }
+  }
+
+  .instanceItem {
+    margin: 0 0.5rem 0.5rem 0.5rem;
+    padding: 0.5rem 0.625rem;
+
+    &Text {
+      @include typography.Body-XS;
+    }
+
+    &Check {
+      font-size: 0.875rem;
+    }
+  }
+
+  .playList {
+    max-height: 300px;
+  }
+}

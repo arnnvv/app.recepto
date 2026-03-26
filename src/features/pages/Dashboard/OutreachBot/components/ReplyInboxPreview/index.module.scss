@@ -1,0 +1,62 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.replyInboxPreview {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.25rem;
+}
+
+.replyList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.replyCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem;
+  background: theme.$Recepto-Grey-Light-50;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+  min-height: 0;
+}
+
+.replyAvatar {
+  flex-shrink: 0;
+}
+
+.replyContent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.replyName {
+  @include typography.Body-XS($font-weight: 600);
+  color: theme.$Recepto-Grey-Light-900;
+}
+
+.replySnippet {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.emptyText {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Grey-Light-500;
+  margin: 0;
+  padding: 1rem 0;
+}

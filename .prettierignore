@@ -1,0 +1,13 @@
+.yarn
+.husky
+.github
+amplify
+node_modules
+dist
+src/app/assets/
+
+# extensions
+*.md
+*.svg
+*.lock
+.gitkeep

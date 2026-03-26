@@ -1,0 +1,25 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.revenueBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.revenueBlockHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.revenueBlockTitle {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Dark-700;
+  font-weight: 600;
+}
+
+.revenueBlockContent {
+  display: flex;
+  flex-direction: column;
+}

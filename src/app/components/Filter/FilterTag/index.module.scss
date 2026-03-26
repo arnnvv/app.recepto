@@ -1,0 +1,40 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.filterTag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+  background-color: theme.$Recepto-White;
+  color: theme.$Recepto-Grey-Light-700;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+  padding: 0.375rem 0.625rem;
+  @include typography.Tag-S($font-weight: 500);
+
+  & > span:first-of-type {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.removeTag {
+  background: none;
+  border: none;
+  color: theme.$Recepto-Grey-Light-500;
+  cursor: pointer;
+  padding: 0.125rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-100;
+    color: theme.$Recepto-Grey-Light-700;
+  }
+}

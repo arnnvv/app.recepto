@@ -1,0 +1,124 @@
+@use "@theme" as theme;
+
+.pricingCardSkeleton {
+  background: theme.$Recepto-Base-White;
+  border: 2px solid theme.$Recepto-Grey-Light-100;
+  border-radius: 16px;
+  padding: 0;
+  position: relative;
+  height: fit-content;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.pricingCardSkeletonHeader {
+  padding: 2rem 2rem 1.5rem;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-100;
+}
+
+.pricingCardSkeletonName {
+  height: 24px;
+  width: 40%;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.pricingCardSkeletonPrice {
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.pricingCardSkeletonPriceAmount {
+  height: 40px;
+  width: 120px;
+  border-radius: 8px;
+}
+
+.pricingCardSkeletonPricePeriod {
+  height: 20px;
+  width: 80px;
+  border-radius: 6px;
+}
+
+.pricingCardSkeletonDescription {
+  height: 14px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+
+  &:last-child {
+    width: 80%;
+  }
+}
+
+.pricingCardSkeletonFeatures {
+  padding: 1.5rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pricingCardSkeletonFeatureItem {
+  height: 16px;
+  border-radius: 6px;
+
+  &:nth-child(odd) {
+    width: 90%;
+  }
+
+  &:nth-child(even) {
+    width: 85%;
+  }
+}
+
+.pricingCardSkeletonAction {
+  padding: 0 2rem 2rem;
+}
+
+.pricingCardSkeletonButton {
+  height: 46px;
+  width: 100%;
+  border-radius: 12px;
+}
+
+// Shimmer animation
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(
+    to right,
+    theme.$Recepto-Grey-Light-50 0%,
+    theme.$Recepto-Grey-Light-100 20%,
+    theme.$Recepto-Grey-Light-50 40%,
+    theme.$Recepto-Grey-Light-50 100%
+  );
+  background-size: 1000px 100%;
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .pricingCardSkeleton {
+    margin-bottom: 1.5rem;
+  }
+
+  .pricingCardSkeletonHeader {
+    padding: 1.5rem 1.5rem 1rem;
+  }
+
+  .pricingCardSkeletonFeatures {
+    padding: 1rem 1.5rem 1.5rem;
+  }
+
+  .pricingCardSkeletonAction {
+    padding: 0 1.5rem 1.5rem;
+  }
+}

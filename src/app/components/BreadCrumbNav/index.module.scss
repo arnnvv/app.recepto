@@ -1,0 +1,69 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.breadcrumb {
+  &Container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    max-width: 70%;
+  }
+
+  &Item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+    max-width: 80%;
+    cursor: pointer;
+    &.clickable {
+      cursor: pointer;
+
+      &:hover {
+        color: theme.$Recepto-Grey-Dark-950;
+      }
+    }
+  }
+
+  &Icon {
+    background-color: theme.$Recepto-Grey-Light-100;
+    padding: 0.25rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+
+    &Container {
+      width: 29px;
+      height: 29px;
+      border-radius: 7px;
+      border: 2px solid theme.$Recepto-Base-White;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+  }
+
+  &Separator {
+    font-size: 0.875rem;
+    color: theme.$Recepto-Grey-Light-400;
+  }
+
+  &Name {
+    white-space: nowrap;
+    color: theme.$Recepto-Grey-Light-500;
+    @include typography.Heading-Title-XS;
+    text-wrap: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

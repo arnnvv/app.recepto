@@ -1,0 +1,55 @@
+@use "@theme" as theme;
+@use "@typography" as typography;
+
+.profileInfoContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 200px;
+  position: relative;
+}
+
+.avatarContainer {
+  width: 32px;
+  height: 32px;
+}
+
+.profileImage {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.textContainer {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding-right: 2rem;
+}
+
+.name {
+  @include typography.Heading-Title-XS;
+  color: theme.$Recepto-Grey-Light-900;
+  margin: 0;
+  text-overflow: ellipsis;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  overflow: hidden;
+  max-width: 150px;
+}
+
+.time {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-500;
+  margin: 0;
+}
+
+.hoverToggleWrapper {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}

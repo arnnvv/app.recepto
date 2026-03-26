@@ -1,0 +1,80 @@
+// CSS Custom Properties for color variants
+:root {
+  // Primary colors (brand)
+  --brand-50: #eff6ff;
+  --brand-500: #2859df;
+  --brand-500-16: rgba(40, 89, 223, 0.16);
+
+  // Secondary colors (warning)
+  --warning-50: #fffbeb;
+  --warning-500: #f59e0b;
+  --warning-500-16: rgba(245, 158, 11, 0.16);
+}
+
+.customSlider {
+  position: relative;
+  width: 100%;
+
+  .sliderMarksContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sliderMark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .sliderMarkIndicator {
+    width: 2px;
+    height: 8px;
+    border-radius: 1px;
+    transition: background-color 0.2s ease;
+  }
+
+  .sliderMarkText {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--gray-600, #4b5563);
+    user-select: none;
+  }
+
+  // Variant-specific styling
+  &[data-variant="primary"] {
+    .sliderMarkIndicator {
+      background-color: var(--brand-300, #93c5fd);
+    }
+  }
+
+  &[data-variant="secondary"] {
+    .sliderMarkIndicator {
+      background-color: var(--warning-300, #fcd34d);
+    }
+  }
+
+  // Responsive adjustments
+  @media (max-width: 768px) {
+    .sliderMarkText {
+      font-size: 0.6875rem;
+    }
+
+    .sliderMarkIndicator {
+      width: 1.5px;
+      height: 6px;
+    }
+  }
+}
+
+// Optional: Animation for smooth transitions
+.customSlider .slider {
+  .MuiSlider-thumb {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .MuiSlider-track {
+    transition: background-color 0.2s ease;
+  }
+}

@@ -1,0 +1,128 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.comment {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &Title {
+    @include typography.Heading-Title-S($font-weight: 700);
+    color: theme.$Recepto-Grey-Light-700;
+  }
+
+  &Box {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+
+    &Input {
+      display: flex;
+      flex: 1;
+      @include typography.Body-M;
+      color: theme.$Recepto-Grey-Light-800;
+      border: 1px solid theme.$Recepto-Grey-Light-300;
+      border-radius: 0.5rem;
+      padding: 0.5rem 0.875rem;
+      outline: none;
+      resize: none;
+      overflow: auto;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      max-height: 6rem;
+      field-sizing: content;
+      height: auto;
+    }
+
+    &SendButton {
+      display: flex;
+      align-items: center;
+      height: fit-content;
+      justify-content: center;
+      cursor: pointer;
+      @include typography.Body-S;
+      color: theme.$Recepto-Grey-Light-700;
+      border: 1px solid theme.$Recepto-Grey-Light-300;
+      border-radius: 0.5rem;
+      background-color: theme.$Recepto-Brand-500;
+      transition: all 0.2s ease;
+      padding: 0.5rem;
+
+      &:hover {
+        background-color: theme.$Recepto-Brand-600;
+      }
+
+      &Icon {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+    }
+  }
+
+  &List {
+    display: flex;
+    flex-direction: column;
+    padding: 0.875rem;
+    border-radius: 0.3rem;
+    background-color: theme.$Recepto-Brand-50;
+    border: 1px solid theme.$Recepto-Brand-200;
+    gap: 0.5rem;
+
+    &Text {
+      @include typography.Body-M;
+      color: theme.$Recepto-Grey-Light-800;
+    }
+
+    &Footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      &User {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        &Avatar {
+          width: 1.5rem;
+          height: 1.5rem;
+          border-radius: 50%;
+        }
+
+        &Name {
+          @include typography.Tag-M;
+          color: theme.$Recepto-Grey-Light-700;
+        }
+      }
+
+      &Actions {
+        display: flex;
+        align-items: center;
+        gap: 0.875rem;
+
+        &Edit {
+          @include typography.Body-XS;
+          color: theme.$Recepto-Brand-600;
+          cursor: pointer;
+        }
+
+        &Time {
+          @include typography.Body-XS;
+          color: theme.$Recepto-Grey-Light-500;
+        }
+
+        &Cancel {
+          @include typography.Body-XS;
+          color: theme.$Recepto-Grey-Light-500;
+          cursor: pointer;
+        }
+
+        &Save {
+          @include typography.Body-XS;
+          color: theme.$Recepto-Brand-600;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+}

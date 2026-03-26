@@ -1,0 +1,420 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
+
+.playStrategyVisualization {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+
+  &Constrained {
+    .playStrategyVisualizationContainer {
+      justify-content: flex-start;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-bottom: 0.75rem;
+      scrollbar-gutter: stable both-edges;
+      scrollbar-width: auto;
+      scrollbar-color: theme.$Recepto-Grey-Light-400 theme.$Recepto-Grey-Light-100;
+
+      &::-webkit-scrollbar {
+        height: 12px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: theme.$Recepto-Grey-Light-100;
+        border-radius: 999px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: theme.$Recepto-Grey-Light-400;
+        border-radius: 999px;
+        border: 2px solid theme.$Recepto-Grey-Light-100;
+      }
+
+      &::-webkit-scrollbar-thumb:hover {
+        background: theme.$Recepto-Grey-Light-500;
+      }
+    }
+
+    .playStrategyVisualizationNodes {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      width: max-content;
+      min-width: 920px;
+      padding: 0 1rem;
+      gap: 1rem;
+    }
+
+    .playStrategyVisualizationSourceNodes {
+      width: 188px;
+    }
+
+    .playStrategyVisualizationIntentNodes {
+      width: 320px;
+    }
+
+    .playStrategyVisualizationNodeGroupSource {
+      max-width: 188px;
+    }
+  }
+}
+
+.playStrategyVisualizationContainer {
+  position: relative;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0;
+  overflow: visible;
+
+  @media (min-width: 768px) {
+    min-height: 50vh;
+    padding: 0.75rem 0;
+  }
+
+  @media (max-height: 920px) {
+    min-height: 42vh;
+  }
+
+  @media (max-height: 780px) {
+    min-height: 36vh;
+    padding: 0.25rem 0;
+  }
+
+  @media (min-width: 1024px) and (max-width: 1399px) {
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 0.75rem;
+    scrollbar-gutter: stable both-edges;
+    scrollbar-width: auto;
+    scrollbar-color: theme.$Recepto-Grey-Light-400 theme.$Recepto-Grey-Light-100;
+
+    &::-webkit-scrollbar {
+      height: 12px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: theme.$Recepto-Grey-Light-100;
+      border-radius: 999px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: theme.$Recepto-Grey-Light-400;
+      border-radius: 999px;
+      border: 2px solid theme.$Recepto-Grey-Light-100;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: theme.$Recepto-Grey-Light-500;
+    }
+  }
+}
+
+.playStrategyVisualizationGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(16, 24, 40, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 24, 40, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 65% 65% at 50% 50%, black 45%, transparent 100%);
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.playStrategyVisualizationNodes {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+  overflow: visible;
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  @media (min-width: 1024px) and (max-width: 1399px) {
+    width: max-content;
+    min-width: 920px;
+    justify-content: flex-start;
+    padding: 0 1rem;
+  }
+
+  @media (min-width: 1400px) and (max-width: 1599px) {
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 1600px) {
+    gap: 1.5rem;
+  }
+}
+
+.playStrategyVisualizationSourceNodes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+
+  @media (min-width: 1024px) {
+    width: 188px;
+  }
+
+  @media (min-width: 1600px) {
+    width: 208px;
+  }
+}
+
+.playStrategyVisualizationIntentNodes {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+
+  @media (min-width: 1024px) {
+    width: 320px;
+  }
+
+  @media (min-width: 1600px) {
+    width: 360px;
+  }
+}
+
+.playStrategyVisualizationNodeGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  position: relative;
+}
+
+.playStrategyVisualizationNodeGroupIntent {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+.playStrategyVisualizationNodeGroupSource {
+  width: 100%;
+
+  @media (min-width: 1024px) {
+    max-width: 188px;
+  }
+
+  @media (min-width: 1600px) {
+    max-width: 208px;
+  }
+}
+
+.playStrategyVisualizationNodeGroupOther {
+  width: auto;
+}
+
+.playStrategyVisualizationNodeGroupProcessor {
+  width: auto;
+  flex-shrink: 0;
+}
+
+.playStrategyVisualizationNodeGroupFilter {
+  width: 88px;
+  flex-shrink: 0;
+}
+
+.playStrategyVisualizationNodeGroupOutput {
+  width: 128px;
+  flex-shrink: 0;
+
+  @media (min-width: 1400px) {
+    width: 136px;
+  }
+}
+
+.playStrategyVisualizationNodeGroupFirstIntent {
+  @media (min-width: 1024px) {
+    margin-top: 0;
+  }
+}
+
+.playStrategyVisualizationNodeLabel {
+  @include typography.Tag-S($font-weight: 600);
+  color: theme.$Recepto-Grey-Light-500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.25rem;
+}
+
+.playStrategyVisualizationNodeLabelIntent {
+  @include typography.Tag-S($font-weight: 600);
+  color: theme.$Recepto-Brand-600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.playStrategyVisualizationNodeLabelFilter {
+  @include typography.Tag-S($font-weight: 600);
+  color: theme.$Recepto-Warning-600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.playStrategyVisualizationNodeIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.playStrategyVisualizationProcessorChip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  gap: 0.625rem;
+  position: relative;
+  z-index: 10;
+}
+
+.playStrategyVisualizationProcessorChipCore {
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+  border: 1px solid rgba(51, 92, 255, 0.22);
+  border-radius: 1.125rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 24px rgba(51, 92, 255, 0.14);
+  overflow: hidden;
+  z-index: 11;
+}
+
+.playStrategyVisualizationProcessorChipLogo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+}
+
+.playStrategyVisualizationProcessorChipText {
+  @include typography.Tag-S($font-weight: 600);
+  color: theme.$Recepto-Grey-Dark-700;
+  text-align: center;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 0;
+}
+
+.playStrategyVisualizationMatchBadge {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #fff8eb 0%, #fff3d7 100%);
+  border: 2px solid rgba(253, 176, 34, 0.8);
+  box-shadow: 0 10px 24px rgba(247, 144, 9, 0.18);
+}
+
+.playStrategyVisualizationMatchBadgeInner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.playStrategyVisualizationMatchBadgeIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: theme.$Recepto-Warning-700;
+}
+
+.tooltipWrapper {
+  position: relative;
+
+  &[data-tooltip] {
+    &::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) scale(0.5);
+      transform-origin: top;
+      opacity: 0;
+      visibility: hidden;
+      background: white;
+      color: #27272a;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      font-family: "JetBrains Mono", monospace !important;
+      white-space: normal;
+      max-width: 300px;
+      min-width: 200px;
+      text-align: left;
+      line-height: 1.5;
+      box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 9999999999;
+      pointer-events: none;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 4px;
+      background: white;
+      clip-path: polygon(50% 0, 0 100%, 100% 100%);
+      opacity: 0;
+      visibility: hidden;
+      box-shadow: 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 9999999998;
+      pointer-events: none;
+    }
+
+    &:hover {
+      &::after {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) scale(1);
+      }
+
+      &::before {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  }
+}

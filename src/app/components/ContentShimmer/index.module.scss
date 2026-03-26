@@ -1,0 +1,182 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+@keyframes contentShimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.contentShimmer {
+  width: 100%;
+  min-height: 120px;
+}
+
+.contentShimmerContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+%shimmerBase {
+  animation: contentShimmer 1.5s infinite linear;
+  background: linear-gradient(to right, #f0f0f0 8%, #e8e8e8 18%, #f0f0f0 33%);
+  background-size: 800px 104px;
+  border-radius: 6px;
+}
+
+.contentShimmerBlock {
+  @extend %shimmerBase;
+  height: 20px;
+}
+
+// Profile variant
+.contentShimmerProfile {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.contentShimmerAvatar {
+  @extend %shimmerBase;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.contentShimmerProfileInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.contentShimmerTitle {
+  @extend %shimmerBase;
+  height: 24px;
+  width: 180px;
+}
+
+.contentShimmerSubtitle {
+  @extend %shimmerBase;
+  height: 16px;
+  width: 140px;
+}
+
+.contentShimmerStats {
+  display: flex;
+  gap: 1rem;
+}
+
+.contentShimmerStat {
+  @extend %shimmerBase;
+  height: 18px;
+  width: 100px;
+}
+
+.contentShimmerSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contentShimmerSectionHeader {
+  @extend %shimmerBase;
+  height: 20px;
+  width: 140px;
+}
+
+.contentShimmerCard {
+  @extend %shimmerBase;
+  height: 80px;
+  width: 100%;
+}
+
+.contentShimmerAccountCard {
+  @extend %shimmerBase;
+  height: 96px;
+  width: 100%;
+}
+
+// List variant
+.contentShimmerListItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+}
+
+.contentShimmerListAvatar {
+  @extend %shimmerBase;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.contentShimmerListContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  flex: 1;
+}
+
+.contentShimmerListTitle {
+  @extend %shimmerBase;
+  height: 16px;
+  width: 160px;
+}
+
+.contentShimmerListMeta {
+  @extend %shimmerBase;
+  height: 12px;
+  width: 100px;
+}
+
+// Filter variant
+.contentShimmerFilter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contentShimmerFilterBar {
+  @extend %shimmerBase;
+  height: 40px;
+  width: 100%;
+}
+
+.contentShimmerFilterOptions {
+  @extend %shimmerBase;
+  height: 120px;
+  width: 100%;
+}
+
+// Options variant (dropdown/list items)
+.contentShimmerOptionRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.contentShimmerOptionAvatar {
+  @extend %shimmerBase;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.contentShimmerOptionText {
+  @extend %shimmerBase;
+  height: 14px;
+  flex: 1;
+  max-width: 200px;
+}

@@ -1,0 +1,1352 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+// Shimmer animation keyframes
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@mixin shimmer-base {
+  background: linear-gradient(
+    90deg,
+    theme.$Recepto-Grey-Light-50 0%,
+    theme.$Recepto-Grey-Light-100 50%,
+    theme.$Recepto-Grey-Light-50 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 24px;
+}
+
+.playLibraryPage {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden; // Restore overflow hidden
+}
+
+.playLibraryPageHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background-color: theme.$Recepto-Base-White;
+  // Removed position: sticky since we are now using flex layout with scrollable body
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+.playLibraryTitle {
+  @include typography.Heading-Title-L;
+  color: theme.$Recepto-Grey-Dark-900;
+  // font-weight: 700;
+  margin: 0;
+}
+
+.playLibraryPageHeaderControls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.headerRightControls {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tooltipContent {
+  padding: 0.5rem 1rem;
+  background-color: theme.$Recepto-Base-White;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: theme.$Recepto-Grey-Dark-900;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.playViewTabs {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.playViewTab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  border-radius: 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background-color: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  @include typography.Heading-Title-S;
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: theme.$Recepto-Grey-Light-500;
+  position: relative;
+  white-space: nowrap;
+  min-height: unset;
+
+  &:hover:not(.playViewTabActive) {
+    background-color: transparent;
+    color: theme.$Recepto-Grey-Dark-700;
+  }
+}
+
+.playViewTabIcon {
+  width: 16px;
+  height: 16px;
+  color: currentColor;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.playViewTabText {
+  white-space: nowrap;
+  font-weight: inherit;
+}
+
+.playViewTabActive {
+  background-color: transparent;
+  color: theme.$Recepto-Brand-500;
+  font-weight: 600;
+  box-shadow: none;
+  border-bottom-color: theme.$Recepto-Brand-500;
+  position: relative;
+
+  &::before {
+    display: none;
+  }
+
+  .playViewTabIcon {
+    color: inherit;
+  }
+}
+
+.playLibraryHero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem 2rem 2rem;
+  gap: 2rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@keyframes heroIconWave {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px) scale(1.1);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.heroIconsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 0.5rem;
+
+  &:hover {
+    .heroIconWrapper {
+      animation: heroIconWave 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      @for $i from 1 through 5 {
+        &:nth-child(#{$i}) {
+          animation-delay: #{$i * 0.06}s;
+        }
+      }
+    }
+  }
+}
+
+.heroIconWrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 2px solid theme.$Recepto-Base-White;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+  position: relative;
+
+  // Overlap each icon to the left except the first one
+  &:not(:first-child) {
+    margin-left: -4px;
+    z-index: 1;
+  }
+
+  // Increase z-index for later items so they stack on top
+  &:nth-child(2) {
+    z-index: 2;
+  }
+
+  &:nth-child(3) {
+    z-index: 3;
+  }
+
+  &:nth-child(4) {
+    z-index: 4;
+  }
+
+  &:nth-child(5) {
+    z-index: 5;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    z-index: 10; // Bring hovered item to front
+  }
+
+  &:nth-child(odd) {
+    margin-top: -12px;
+  }
+}
+
+.heroIcon {
+  width: 24px;
+  height: 24px;
+  color: theme.$Recepto-Base-White;
+  flex-shrink: 0;
+
+  // Ensure Lucide SVG icons are white and properly sized
+  svg {
+    width: 24px !important;
+    height: 24px !important;
+    color: theme.$Recepto-Base-White !important;
+    stroke: theme.$Recepto-Base-White !important;
+  }
+}
+
+.heroTitle {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-900;
+  text-align: center;
+  max-width: 800px;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.companyLogo {
+  height: 1.1em;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin: 0 0.4rem;
+  border-radius: 6px;
+  display: inline-block;
+  transform: translateY(-0.1em); // Optically center with text cap-height
+  border: 1px solid rgba(0, 0, 0, 0.05); // Subtle border to define edges if white logo
+}
+
+.heroSearchContainer {
+  position: relative;
+  width: 100%;
+  max-width: 708px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.searchModeToggleWrapper {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+// Search bar card - matches the Tailwind structure exactly
+.heroSearchCard {
+  width: 646px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow:
+    0px 0px 0px 1px rgba(0, 0, 0, 0.03),
+    0px 4px 8px -4px rgba(0, 0, 0, 0.02),
+    0px 8px 16px -8px rgba(0, 0, 0, 0.02),
+    0px 12px 20px -12px rgba(0, 0, 0, 0.01);
+  overflow: hidden;
+}
+
+.heroSearchCardInner {
+  height: 56px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.heroSearchIconContainer {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.heroSearchIconBorder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.039);
+}
+
+.heroSearchInputWrapper {
+  flex: 1;
+  padding-top: 8px;
+  padding-bottom: 6px;
+  overflow: visible;
+  position: relative;
+}
+
+.heroSearchIcon {
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.039);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 1;
+  filter: brightness(0) saturate(100%) invert(60%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(90%) contrast(85%);
+}
+
+.heroSearchCategoryTag {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  background-color: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 8px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.heroSearchCategoryTagIcon {
+  flex-shrink: 0;
+}
+
+.heroSearchCategoryTagText {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: theme.$Recepto-Grey-Dark-700;
+  line-height: 1;
+}
+
+.heroSearchCategoryTagClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  background: theme.$Recepto-Grey-Light-100;
+  cursor: pointer;
+  color: theme.$Recepto-Grey-Dark-600;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-200;
+    color: theme.$Recepto-Grey-Dark-900;
+  }
+
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-200;
+    color: theme.$Recepto-Grey-Dark-900;
+  }
+
+  &:active {
+    background-color: theme.$Recepto-Grey-Light-300;
+  }
+}
+
+.heroSearchInput {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 400;
+  color: #262626;
+  font-family: "Inter", sans-serif;
+  padding: 0;
+  margin: 0;
+
+  &::placeholder {
+    color: rgba(38, 38, 38, 0.478);
+  }
+}
+
+.heroSearchInputAnimating {
+  color: transparent !important;
+}
+
+.vanishCanvas {
+  position: absolute;
+  pointer-events: none;
+  transform: scale(0.5);
+  // top: -6px;
+  left: 0;
+  transform-origin: top left;
+  z-index: 1;
+}
+
+.vanishCanvasHidden {
+  opacity: 0;
+}
+
+.heroSearchError {
+  font-size: 12px;
+  color: #dc2626;
+  font-family: "Inter", sans-serif;
+  white-space: nowrap;
+  margin-right: 8px;
+}
+
+.heroSearchClearButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  outline: none;
+  flex-shrink: 0;
+  margin-right: 0.25rem;
+  color: theme.$Recepto-Grey-Light-500;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+    color: theme.$Recepto-Grey-Dark-700;
+  }
+
+  &:active {
+    background-color: theme.$Recepto-Grey-Light-100;
+  }
+}
+
+.heroSearchButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  padding: 0;
+  background-color: theme.$Recepto-Brand-500;
+  border: 1px solid theme.$Recepto-Brand-500;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  outline: none;
+  flex-shrink: 0;
+  color: theme.$Recepto-Base-White;
+
+  &:hover {
+    background-color: theme.$Recepto-Brand-600;
+    border-color: theme.$Recepto-Brand-600;
+  }
+
+  &:active {
+    background-color: theme.$Recepto-Brand-700;
+    border-color: theme.$Recepto-Brand-700;
+  }
+}
+
+.heroSearchButtonPrimary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 16px;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+  flex-shrink: 0;
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: "Inter", sans-serif;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+
+  svg {
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+
+    path {
+      transform-origin: center;
+      transition: transform 0.3s ease;
+    }
+  }
+
+  &:hover {
+    background-color: #1d4ed8;
+    box-shadow: 0 0 0 3px hsla(221, 83%, 53%, 0.3);
+    transform: scale(1.02);
+
+    svg {
+      animation: sparkleIcon 1s ease-in-out infinite;
+    }
+  }
+
+  &:active {
+    background-color: #1e40af;
+    transform: scale(1);
+  }
+}
+
+@keyframes sparkleIcon {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  25% {
+    transform: scale(1.15) rotate(-5deg);
+  }
+
+  50% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  75% {
+    transform: scale(1.15) rotate(5deg);
+  }
+}
+
+.heroSearchButtonGradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 128px;
+  height: 32px;
+  background: linear-gradient(to bottom, #ffffff, transparent);
+  border-radius: 8px;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.heroSearchResults {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  right: 0;
+  background-color: theme.$Recepto-Base-White;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  z-index: 1000;
+  max-height: 500px;
+  display: flex;
+  flex-direction: column;
+  margin-top: 2px;
+}
+
+.heroSearchResultsContent {
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+  min-height: 0;
+  padding: 0.5rem 0;
+
+  // Custom scrollbar styling
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: theme.$Recepto-Grey-Light-300;
+    border-radius: 4px;
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-400;
+    }
+  }
+}
+
+.heroSearchResultsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem 0.75rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: theme.$Recepto-Grey-Dark-900;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+  flex-shrink: 0;
+  background-color: theme.$Recepto-Base-White;
+}
+
+.heroSearchResultsCount {
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Light-500;
+}
+
+.heroSearchResultItem {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  background-color: transparent;
+
+  &:hover {
+    background-color: #f0f0f0;
+  }
+
+  &:active {
+    background-color: #e5e5e5;
+  }
+
+  &:not(:last-child) {
+    margin-bottom: 0.5rem;
+  }
+}
+
+.heroSearchResultItemContent {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.5rem 1.25rem;
+  position: relative;
+}
+
+.heroSearchResultItemIconBadge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid theme.$Recepto-Base-White;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.heroSearchResultItemIcon {
+  width: 18px;
+  height: 18px;
+  color: theme.$Recepto-Base-White;
+  stroke-width: 2.5;
+  flex-shrink: 0;
+}
+
+.heroSearchResultItemText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.heroSearchResultItemTitle {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: theme.$Recepto-Grey-Dark-900;
+  line-height: 1.4;
+}
+
+.heroSearchResultItemMeta {
+  font-size: 0.75rem;
+  color: theme.$Recepto-Grey-Light-500;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+.heroSearchResultItemTag {
+  margin-left: auto;
+  padding: 0.25rem 0.5rem;
+  background-color: theme.$Recepto-Grey-Light-100;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 4px;
+  font-size: 0.625rem;
+  font-weight: 500;
+  color: theme.$Recepto-Grey-Dark-600;
+  font-family:
+    "SF Mono", "Monaco", "Inconsolata", "Fira Code", "Fira Mono", "Droid Sans Mono", "Source Code Pro", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.heroSearchNoResults {
+  padding: 0.5rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heroSearchNoResultsMessage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.heroSearchNoResultsEmoji {
+  font-size: 1.5rem;
+  line-height: 1;
+  filter: grayscale(100%);
+  display: inline-block;
+}
+
+.heroSearchNoResultsText {
+  display: flex;
+  flex-direction: column;
+}
+
+.heroSearchNoResultsTitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: theme.$Recepto-Grey-Dark-600;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.heroSearchWithAiButton {
+  --border_radius: 9999px;
+  --transition: 0.3s ease-in-out;
+
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  transform-origin: center;
+  padding: 0.5rem 1rem;
+  background-color: transparent;
+  border: none;
+  border-radius: var(--border_radius);
+  transform: scale(calc(1 + (var(--active, 0) * 0.05)));
+  transition: transform var(--transition);
+  flex-shrink: 0;
+  margin-left: auto;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background-color: #2563eb;
+    border-radius: var(--border_radius);
+    box-shadow:
+      inset 0 0.5px rgba(255, 255, 255, 0.3),
+      inset 0 -1px 2px 0 rgba(0, 0, 0, 0.2),
+      0px 4px 10px -4px hsla(0 0% 0% / calc(0.3 - var(--active, 0) * 0.1)),
+      0 0 0 calc(var(--active, 0) * 0.25rem) hsla(221 83% 53% / 0.3);
+    transition: all var(--transition);
+    z-index: 0;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background-color: hsla(221 83% 53% / 0.2);
+    background-image:
+      radial-gradient(at 51% 89%, hsla(217, 91%, 60%, 0.5) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(217, 91%, 60%, 0.5) 0px, transparent 50%),
+      radial-gradient(at 22% 91%, hsla(217, 91%, 60%, 0.5) 0px, transparent 50%);
+    background-position: top;
+    opacity: var(--active, 0);
+    border-radius: var(--border_radius);
+    transition: opacity var(--transition);
+    z-index: 2;
+  }
+
+  &:hover,
+  &:focus-visible {
+    --active: 1;
+  }
+
+  &:active {
+    transform: scale(1);
+  }
+}
+
+.dotsBorder {
+  --size_border: calc(100% + 2px);
+  overflow: hidden;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--size_border);
+  height: var(--size_border);
+  background-color: transparent;
+  border-radius: 9999px;
+  z-index: -10;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transform-origin: left;
+    width: 100%;
+    height: 1.5rem;
+    background: linear-gradient(90deg, #93c5fd 0%, #3b82f6 50%, #93c5fd 100%);
+    mask: linear-gradient(transparent 0%, white 120%);
+    animation: rotateBorder 2s linear infinite;
+  }
+}
+
+@keyframes rotateBorder {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sparkle {
+  position: relative;
+  z-index: 10;
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+}
+
+.sparklePath {
+  fill: #ffffff;
+  stroke: #ffffff;
+  transform-origin: center;
+
+  .heroSearchWithAiButton:hover &,
+  .heroSearchWithAiButton:focus & {
+    animation: sparklePath 1.5s linear 0.5s infinite;
+  }
+
+  &:nth-child(1) {
+    --scale_path_1: 1.2;
+  }
+
+  &:nth-child(2) {
+    --scale_path_2: 1.2;
+  }
+
+  &:nth-child(3) {
+    --scale_path_3: 1.2;
+  }
+}
+
+@keyframes sparklePath {
+  0%,
+  34%,
+  71%,
+  100% {
+    transform: scale(1);
+  }
+
+  17% {
+    transform: scale(var(--scale_path_1, 1));
+  }
+
+  49% {
+    transform: scale(var(--scale_path_2, 1));
+  }
+
+  83% {
+    transform: scale(var(--scale_path_3, 1));
+  }
+}
+
+.textButton {
+  position: relative;
+  z-index: 10;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  font-family: "Inter", sans-serif;
+}
+
+.heroSearchDoYouMean {
+  padding: 0.75rem 1.25rem 0.5rem 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.heroSearchDoYouMeanTitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: theme.$Recepto-Grey-Dark-700;
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Light-600;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.heroSearchCreateCustomPlay {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin: 0.5rem 1.25rem 1rem 1.25rem;
+  background-color: theme.$Recepto-Brand-50;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+
+  &:hover {
+    background-color: theme.$Recepto-Brand-100;
+  }
+}
+
+.heroSearchCreateCustomPlayIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.heroSearchCreateCustomPlaySparkle {
+  width: 18px;
+  height: 18px;
+  color: theme.$Recepto-Brand-600;
+  stroke-width: 2.5;
+}
+
+.heroSearchCreateCustomPlayText {
+  flex: 1;
+  font-size: 0.875rem;
+  color: theme.$Recepto-Grey-Dark-900;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.heroSearchCreateCustomPlayTag {
+  padding: 0.25rem 0.625rem;
+  background-color: theme.$Recepto-Brand-100;
+  color: theme.$Recepto-Brand-600;
+  border-radius: 12px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+}
+
+.heroCategories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 800px;
+  margin-top: 0.5rem;
+}
+
+.categoryFilterButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 9999px;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  background-color: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Dark-600;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  min-height: 32px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+
+  &:hover:not(&Active) {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-300;
+    color: theme.$Recepto-Grey-Dark-900;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transform: translateY(-1px);
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.categoryFilterButtonIcon {
+  flex-shrink: 0;
+  color: currentColor;
+  transition: all 0.2s ease;
+}
+
+.categoryFilterButtonActive {
+  background-color: theme.$Recepto-Brand-50;
+  color: theme.$Recepto-Brand-700;
+  border-color: theme.$Recepto-Brand-200;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  &:hover {
+    background-color: theme.$Recepto-Brand-100;
+    border-color: theme.$Recepto-Brand-300;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.categoryFilterButtonShimmer {
+  display: inline-block;
+  width: 80px;
+  height: 36px;
+  border-radius: 24px;
+  @include shimmer-base;
+}
+
+@media (max-width: 1024px) {
+  .playLibraryPageHeaderControls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .playViewTabs {
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .playLibraryPageHeader {
+    padding: 1rem;
+  }
+
+  .headerRightControls {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .requestCustomPlayBannerButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .playLibraryHero {
+    padding: 2rem 1rem;
+  }
+
+  .heroTitle {
+    font-size: 1.75rem;
+  }
+}
+
+.playLibraryPageBody {
+  flex: 1;
+  overflow-y: auto; // Restore internal scrolling
+  padding: 0;
+  background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.requestCustomPlayBannerButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.5rem;
+  background-color: theme.$Recepto-Brand-500;
+  border: 1px solid theme.$Recepto-Brand-500;
+  border-radius: 8px;
+  @include typography.Heading-Title-S;
+  color: theme.$Recepto-Base-White;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: fit-content;
+  font-weight: 600;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+  &:hover {
+    background-color: theme.$Recepto-Brand-600;
+    border-color: theme.$Recepto-Brand-600;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow:
+      0 0 0 3px rgba(40, 89, 223, 0.2),
+      0 2px 4px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  &:active {
+    background-color: theme.$Recepto-Brand-700;
+    border-color: theme.$Recepto-Brand-700;
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: theme.$Recepto-Brand-400;
+    border-color: theme.$Recepto-Brand-400;
+  }
+
+  img {
+    filter: brightness(0) invert(1);
+  }
+}
+
+.requestModalWrapper {
+  width: 500px;
+}
+
+.requestModalContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.requestModalField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.requestModalLabel {
+  @include typography.Heading-Title-S;
+  color: theme.$Recepto-Grey-Dark-700;
+  font-weight: 600;
+}
+
+.requestModalInput,
+.requestModalTextarea {
+  padding: 0.75rem 1rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: theme.$Recepto-Grey-Dark-700;
+  transition: all 0.2s ease;
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-400;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: theme.$Recepto-Brand-500;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  }
+}
+
+.requestModalTextarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.requestModalActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  padding-top: 1rem;
+  border-top: 1px solid theme.$Recepto-Grey-Light-200;
+}
+
+.requestModalCancelBtn,
+.requestModalSubmitBtn {
+  @include typography.Heading-Title-S;
+  padding: 0.65rem 1.5rem;
+  border-radius: 8px;
+  width: 50%;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.requestModalCancelBtn {
+  background-color: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Dark-700;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+
+  &:hover:not(:disabled) {
+    background-color: theme.$Recepto-Grey-Light-100;
+  }
+}
+
+.requestModalSubmitBtn {
+  background-color: theme.$Recepto-Brand-500;
+  color: theme.$Recepto-Base-White;
+
+  &:hover:not(:disabled) {
+    background-color: theme.$Recepto-Brand-600;
+  }
+}
+
+.aiResultsSection {
+  width: 100%;
+  max-width: 900px;
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.aiResultsTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-900;
+  margin: 0;
+}
+
+.aiResultsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.aiResultCard {
+  background-color: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 12px;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+
+  &:hover {
+    border-color: theme.$Recepto-Brand-300;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+  }
+}
+
+.aiResultCardContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.aiResultCardTitle {
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-900;
+  font-size: 1rem;
+}
+
+.aiResultCardDesc {
+  font-size: 0.875rem;
+  color: theme.$Recepto-Grey-Light-500;
+  line-height: 1.5;
+}
+
+.aiResultCardTag {
+  align-self: flex-start;
+  padding: 0.25rem 0.75rem;
+  background-color: theme.$Recepto-Grey-Light-100;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: theme.$Recepto-Grey-Dark-700;
+}
+
+.aiResultCardIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}

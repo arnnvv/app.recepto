@@ -1,0 +1,38 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.ratingCard {
+  // display: flex;
+
+  // justify-content: center;
+  // align-items: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+  width: 2.3rem;
+  height: 2rem;
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  border-radius: 0.35rem;
+  padding: 0.24rem 0.35rem;
+
+  &Good {
+    background: url("../../assets/icons/new/score-high.svg");
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  &Average {
+    background: url("../../assets/icons/new/score-mid.svg");
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  &Bad {
+    background: url("../../assets/icons/new/score-low.svg");
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+}

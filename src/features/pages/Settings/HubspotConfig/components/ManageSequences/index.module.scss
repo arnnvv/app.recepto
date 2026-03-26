@@ -1,0 +1,135 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.manageSequences {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1000px;
+  padding: 20px;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: theme.$Recepto-Grey-Light-900;
+
+  h3 {
+    @include typography.Heading-Title-L($font-size: 16px, $font-weight: 600);
+    margin: 0;
+  }
+
+  svg {
+    color: theme.$Recepto-Brand-600;
+    flex-shrink: 0;
+  }
+}
+
+.sectionDescription {
+  @include typography.Body-S($font-size: 13px);
+  color: theme.$Recepto-Grey-Light-600;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.sequencesList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sequenceCard {
+  background: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+  padding: 16px;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    border-color: theme.$Recepto-Brand-400;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
+  }
+}
+
+.sequenceHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.sequenceInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.sequenceName {
+  @include typography.Body-M($font-size: 14px, $font-weight: 600);
+  color: theme.$Recepto-Grey-Light-900;
+  margin: 0 0 8px 0;
+}
+
+.sequenceMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.sequenceId {
+  @include typography.Body-XS($font-size: 11px);
+  color: theme.$Recepto-Grey-Light-600;
+  background: theme.$Recepto-Grey-Light-50;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.sequenceDate {
+  @include typography.Body-XS($font-size: 11px);
+  color: theme.$Recepto-Grey-Light-600;
+}
+
+.addContactsButton {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  height: auto;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 40px 20px;
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-600;
+}
+
+@media (max-width: 768px) {
+  .sequenceHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .addContactsButton {
+    width: 100%;
+    justify-content: center;
+  }
+}

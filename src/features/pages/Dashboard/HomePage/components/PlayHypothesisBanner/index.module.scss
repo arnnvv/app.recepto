@@ -1,0 +1,125 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.playHypothesisBanner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  padding: 0.75rem 3rem 0.75rem 1.5rem;
+
+  @media (min-width: 640px) {
+    flex-direction: row;
+    align-items: center;
+    padding: 0.75rem 3rem 0.75rem 1.5rem;
+    gap: 0.5rem;
+  }
+
+  &Grid {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    color: rgba(0, 0, 0, 0.08);
+    mix-blend-mode: overlay;
+    opacity: 0.6;
+    mask-image: linear-gradient(to right, black, transparent);
+
+    @media (min-width: 768px) {
+      mask-image: linear-gradient(to right, black 60%, transparent);
+    }
+  }
+
+  &Content {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  &Icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+
+    @media (min-width: 640px) {
+      display: flex;
+    }
+
+    svg {
+      display: block;
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+  }
+
+  &Text {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: rgb(23, 23, 23);
+    font-weight: 500;
+
+    &Bold {
+      font-weight: 700;
+    }
+  }
+
+  &Cursor {
+    display: inline-block;
+    margin-left: 2px;
+    animation: blink 1s infinite;
+    color: rgb(23, 23, 23);
+  }
+
+  &Link {
+    color: rgb(64, 64, 64);
+    text-decoration: underline;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: rgb(0, 0, 0);
+    }
+  }
+
+  &Close {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0.625rem;
+    padding: 0.25rem;
+    font-size: 0.875rem;
+    text-decoration: underline;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.7;
+    }
+
+    svg {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+  }
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}

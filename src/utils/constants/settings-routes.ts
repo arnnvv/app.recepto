@@ -1,0 +1,20 @@
+const SETTINGS_ROOT_ROUTE = "/settings" as const;
+const OUTREACH_ACCOUNTS_ROUTE = `${SETTINGS_ROOT_ROUTE}/outreach-accounts` as const;
+
+export const SETTINGS_ROUTES = {
+  ROOT: SETTINGS_ROOT_ROUTE,
+  OVERVIEW: `${SETTINGS_ROOT_ROUTE}/overview`,
+  PERSONAL: `${SETTINGS_ROOT_ROUTE}/personal`,
+  NOTIFICATIONS: `${SETTINGS_ROOT_ROUTE}/notifications`,
+  SOURCES: `${SETTINGS_ROOT_ROUTE}/sources`,
+  EMAIL_ACCOUNTS: `${SETTINGS_ROOT_ROUTE}/email-accounts`,
+  LINKEDIN_ACCOUNTS: `${SETTINGS_ROOT_ROUTE}/linkedin-accounts`,
+  OUTREACH_ACCOUNTS: OUTREACH_ACCOUNTS_ROUTE,
+  TEMPLATE_CONFIG: `${SETTINGS_ROOT_ROUTE}/template-config`,
+  BILLING: `${SETTINGS_ROOT_ROUTE}/billing`,
+  TEAM: `${SETTINGS_ROOT_ROUTE}/team`,
+  HUBSPOT: `${SETTINGS_ROOT_ROUTE}/hubspot`,
+  USAGE: `${SETTINGS_ROOT_ROUTE}/usage`,
+  BLACKLIST: `${SETTINGS_ROOT_ROUTE}/blacklist`,
+  OUTREACH_ACCOUNT_PROFILE: (profileSlug: string) => `${OUTREACH_ACCOUNTS_ROUTE}/${profileSlug}`,
+} as const;

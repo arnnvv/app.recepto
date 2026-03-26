@@ -1,0 +1,124 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@mixin shimmer-effect {
+  background: linear-gradient(90deg, #e7eefe 0%, #f5f8ff 50%, #e7eefe 100%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+.shimmerContainer {
+  display: flex;
+  gap: 1rem;
+  max-width: 65vw;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  box-shadow:
+    0px 7px 4px 0px rgba(0, 0, 0, 0.02),
+    0px 3px 3px 0px rgba(0, 0, 0, 0.03),
+    0px 1px 2px 0px rgba(0, 0, 0, 0.03),
+    0px 0px 0px 0px rgba(0, 0, 0, 0.03);
+  border-radius: 8px;
+  background-color: white;
+
+  &Profile {
+    width: 2.5rem;
+    height: 2.5rem;
+    @include shimmer-effect;
+    border-radius: 4px;
+  }
+}
+
+.shimmerContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.shimmerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 1.5rem;
+  width: 100%;
+}
+
+.shimmerInfo {
+  display: flex;
+  gap: 1rem;
+  height: 100%;
+
+  .shimmerName {
+    width: 12rem;
+    @include shimmer-effect;
+    border-radius: 4px;
+  }
+
+  .shimmerNetwork {
+    width: 8rem;
+    @include shimmer-effect;
+    border-radius: 4px;
+  }
+}
+
+.shimmerActions {
+  display: flex;
+  gap: 0.5rem;
+
+  .contact {
+    width: 5rem;
+    height: 1.5rem;
+    @include shimmer-effect;
+    border-radius: 4px;
+  }
+
+  .like {
+    width: 2rem;
+    height: 1.5rem;
+    @include shimmer-effect;
+    border-radius: 4px;
+  }
+}
+
+.shimmerBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  .line {
+    width: 100%;
+    height: 1rem;
+    @include shimmer-effect;
+    border-radius: 4px;
+  }
+}
+
+.shimmerMeta {
+  display: flex;
+  gap: 1rem;
+
+  .time {
+    height: 1.5rem;
+    width: 3rem;
+    @include shimmer-effect;
+    border-radius: 4px;
+  }
+
+  .receptoNet {
+    height: 1.5rem;
+    width: 5rem;
+    @include shimmer-effect;
+    border-radius: 4px;
+  }
+}

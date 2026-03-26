@@ -1,0 +1,40 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.contactTag {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.4rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: theme.$Recepto-Grey-Light-50;
+
+  &Icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &Type {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+
+  &Value {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-700;
+    font-weight: 500;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &Count {
+    padding: 0.25rem 0.35rem;
+    background-color: theme.$Recepto-Brand-100;
+    border-radius: 3px;
+    @include typography.Body-XS;
+    color: theme.$Recepto-Brand-600;
+  }
+}

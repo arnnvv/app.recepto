@@ -1,0 +1,71 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.validationList {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  &Item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s ease;
+    min-width: 48%;
+
+    &.stateInitial {
+      color: #9ca3af;
+    }
+
+    &.stateValid {
+      color: #059669;
+    }
+
+    &.stateInvalid {
+      color: #dc2626;
+    }
+
+    &Icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &Dot {
+        width: 14px;
+        height: 14px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        li {
+          padding: 0;
+          margin: 0;
+        }
+
+        li::marker {
+          content: "•";
+          color: currentColor;
+        }
+      }
+
+      &Check,
+      &Cross {
+        width: 14px;
+        height: 14px;
+      }
+    }
+
+    &Text {
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+}
+
+.allValidStatus {
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 16px;
+}

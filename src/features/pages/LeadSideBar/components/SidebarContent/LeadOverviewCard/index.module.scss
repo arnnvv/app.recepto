@@ -1,0 +1,206 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.companyCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: theme.$Recepto-White;
+  border-radius: 12px;
+
+  &Header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background-color: theme.$Recepto-Grey-Dark-50;
+
+    &CampaignType {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      max-width: 80%;
+
+      &Icon {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+
+      &Text {
+        @include typography.Body-S;
+        color: theme.$Recepto-Grey-Light-700;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+      }
+    }
+
+    &AddedBy {
+      @include typography.Body-XS;
+      color: theme.$Recepto-Grey-Light-500;
+    }
+  }
+
+  &Main {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &Company {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+
+    &Info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    &Avatar {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+
+      &Image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    &Details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    &Name {
+      @include typography.Heading-Title-L($font-weight: 700);
+      color: theme.$Recepto-Grey-Light-900;
+    }
+
+    &Type {
+      @include typography.Body-S;
+      color: theme.$Recepto-Grey-Light-500;
+    }
+
+    &Contacts {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    &ContactsWrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    &ContactDomain {
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+      border: 1px solid theme.$Recepto-Grey-Light-200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      cursor: pointer;
+
+      &Icon {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+
+      &:hover {
+        background-color: theme.$Recepto-Grey-Dark-50;
+      }
+    }
+
+    &ContactLinkedin {
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+      border: 1px solid theme.$Recepto-Grey-Light-200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      cursor: pointer;
+
+      &Icon {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+
+      &:hover {
+        background-color: theme.$Recepto-Grey-Dark-50;
+      }
+    }
+  }
+
+  &Description {
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    background-color: theme.$Recepto-Grey-Light-25;
+
+    &Text {
+      @include typography.Body-S;
+      color: theme.$Recepto-Grey-Light-700;
+      line-height: 1.5;
+      margin: 0;
+      display: inline;
+    }
+
+    &ReadMore {
+      @include typography.Body-XS;
+      color: theme.$Recepto-Grey-Light-500;
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      display: inline;
+      transition: color 0.2s ease;
+      vertical-align: baseline;
+
+      &:hover {
+        color: theme.$Recepto-Grey-Light-700;
+      }
+    }
+  }
+
+  &Tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &Status {
+    display: flex;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid theme.$Recepto-Grey-Dark-200;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    background-color: theme.$Recepto-Grey-Light-25;
+    cursor: pointer;
+
+    &Text {
+      @include typography.Body-S;
+      color: theme.$Recepto-Grey-Dark-700;
+    }
+  }
+}

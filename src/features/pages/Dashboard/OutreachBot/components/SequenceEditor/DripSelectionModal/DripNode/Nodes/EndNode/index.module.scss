@@ -1,0 +1,69 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.actionNode {
+  background-color: theme.$Recepto-Base-White;
+  position: relative;
+
+  // Selected state driven by component (no nodes array change)
+  &.actionNodeSelected {
+    box-shadow: 0 0 0 2px theme.$Recepto-Brand-400;
+    border-color: theme.$Recepto-Brand-300;
+  }
+}
+
+.actionNodeIconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.actionNodeIcon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.actionNodeTitle {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editTemplateButton {
+  padding: 0.5rem 1rem;
+}
+
+.addButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: theme.$Recepto-Brand-500;
+  color: theme.$Recepto-Base-White;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.2s ease;
+  pointer-events: auto;
+  position: relative;
+  z-index: 10;
+
+  &:hover {
+    background-color: theme.$Recepto-Brand-600;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &.nodrag.nopan {
+    pointer-events: auto;
+  }
+}

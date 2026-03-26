@@ -1,0 +1,173 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.leadTag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  gap: 0.375rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  color: theme.$Recepto-Grey-Light-600;
+  height: fit-content;
+  background-color: theme.$Recepto-Grey-Light-50;
+  @include typography.Tag-M;
+  max-width: 90%;
+
+  &Text {
+    font-family: "Plus Jakarta Sans";
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &OtherText {
+    font-family: "Plus Jakarta Sans";
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
+    direction: ltr;
+  }
+
+  &ColorDot {
+    width: 0.825rem;
+    height: 0.825rem;
+    border-radius: 0.25rem;
+    flex-shrink: 0;
+  }
+
+  &PlayIconBadge {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 1.5px solid theme.$Recepto-Base-White;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+  }
+
+  &PlayIcon {
+    width: 12px;
+    height: 12px;
+    color: theme.$Recepto-Base-White;
+    flex-shrink: 0;
+
+    // Ensure Lucide SVG icons are white and properly sized
+    svg {
+      width: 12px !important;
+      height: 12px !important;
+      color: theme.$Recepto-Base-White !important;
+      stroke: theme.$Recepto-Base-White !important;
+    }
+  }
+
+  &Icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &StatusIcon {
+    width: 0.95rem;
+    height: 0.95rem;
+    flex-shrink: 0;
+  }
+
+  &Flag {
+    width: 0.8rem !important;
+    height: 0.8rem !important;
+    font-size: 1rem !important;
+    flex-shrink: 0;
+    display: inline-block;
+    transform: scale(1.5);
+  }
+
+  &.time {
+    width: fit-content;
+    color: theme.$Recepto-Secondary;
+    @include typography.Tag-S;
+    background-color: #eff8ff;
+    padding: 0.2rem 0.4rem;
+    background-color: theme.$Recepto-White;
+  }
+
+  &.employeeCount {
+    width: fit-content;
+    color: theme.$Recepto-Grey-Light-600 !important;
+    @include typography.Tag-M;
+    background-color: theme.$Recepto-Grey-Light-50 !important;
+  }
+
+  &.fundingRound {
+    width: fit-content;
+    color: theme.$Recepto-Grey-Light-600 !important;
+    @include typography.Tag-M;
+    background-color: theme.$Recepto-Grey-Light-50 !important;
+  }
+
+  &.location {
+    width: fit-content;
+    color: theme.$Recepto-Grey-Light-600 !important;
+    @include typography.Tag-M;
+    background-color: theme.$Recepto-Grey-Light-50 !important;
+  }
+
+  &.network {
+    width: fit-content;
+    background-color: #fff8ef !important;
+    color: theme.$Recepto-Error-400 !important;
+  }
+
+  &.other {
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.5rem;
+    background-color: var(--lead-tag-background-color, theme.$Recepto-Grey-Light-50);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--lead-tag-text-color, theme.$Recepto-Grey-Dark-700);
+  }
+
+  &.deal {
+    width: fit-content;
+    background-color: #f2fbfb;
+    color: #03b8b8;
+  }
+
+  &.industry {
+    width: fit-content;
+    background-color: theme.$Recepto-Grey-Light-50 !important;
+    color: theme.$Recepto-Grey-Light-600 !important;
+    @include typography.Tag-M;
+  }
+
+  &.outreachStatus {
+    width: fit-content;
+    min-width: max-content;
+    max-width: none;
+    flex-shrink: 0;
+    overflow: visible;
+    background-color: var(--lead-tag-status-bg, theme.$Recepto-Warning-50);
+    border: none;
+    color: var(--lead-tag-status-text, theme.$Recepto-Warning-700);
+    @include typography.Tag-M;
+
+    p {
+      overflow: visible;
+      text-overflow: clip;
+      white-space: nowrap;
+    }
+  }
+}

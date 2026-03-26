@@ -1,0 +1,338 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.outgoingMessages {
+  &ProspectCell {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 200px;
+  }
+
+  &AvatarContainer {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  &ProfileImage {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &AvatarFallback {
+    width: 100%;
+    height: 100%;
+  }
+
+  &ProspectMeta {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &ProspectName {
+    @include typography.Heading-Title-XS;
+    color: theme.$Recepto-Grey-Light-900;
+    margin: 0;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 150px;
+  }
+
+  &CompanyCell {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &CompanyName {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-700;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &GeneralContainer {
+    padding: 0rem 0.25rem;
+  }
+
+  &NoContacts {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-500;
+    font-style: italic;
+  }
+
+  &PersonInfo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 200px;
+
+    > div:first-child {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    &Name {
+      @include typography.Heading-Title-XS;
+      color: theme.$Recepto-Grey-Light-900;
+      margin: 0;
+      text-overflow: ellipsis;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      overflow: hidden;
+      max-width: 150px;
+    }
+  }
+
+  &CompanyInfo {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-700;
+
+    &Container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 150px;
+    }
+  }
+
+  &CountryFlag {
+    width: 20px;
+    height: 15px;
+    border-radius: 2px;
+
+    &Tooltip {
+      @include typography.Tag-S;
+      color: theme.$Recepto-Grey-Light-600;
+      background-color: theme.$Recepto-Base-White;
+      border-radius: 0.5rem;
+      padding: 0.25rem 0.5rem;
+      box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    }
+  }
+
+  &ChannelMix {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &ChannelChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 999px;
+    background-color: theme.$Recepto-Grey-Light-100;
+    color: theme.$Recepto-Grey-Light-700;
+    @include typography.Body-XS;
+
+    svg {
+      color: theme.$Recepto-Grey-Light-600;
+    }
+  }
+
+  &ChannelLabel {
+    color: theme.$Recepto-Grey-Light-500;
+  }
+
+  &StatusBadge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    @include typography.Tag-L;
+    font-weight: 600;
+    width: fit-content;
+
+    &Success {
+      background-color: theme.$Recepto-Success-50;
+      color: theme.$Recepto-Success-700;
+    }
+
+    &Pending {
+      background-color: theme.$Recepto-Warning-50;
+      color: theme.$Recepto-Warning-700;
+    }
+
+    &Failed {
+      background-color: theme.$Recepto-Error-50;
+      color: theme.$Recepto-Error-700;
+    }
+  }
+
+  &SequenceStatus {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 180px;
+  }
+
+  &SequenceStack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &SequenceProgressBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 220px;
+  }
+
+  &SequenceProgressHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &SequenceProgress {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &Text {
+      @include typography.Body-XS;
+      color: theme.$Recepto-Grey-Light-700;
+      font-weight: 600;
+      min-width: fit-content;
+    }
+
+    &Bar {
+      flex: 1;
+      height: 6px;
+      background-color: theme.$Recepto-Grey-Light-200;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    &Fill {
+      height: 100%;
+      background-color: theme.$Recepto-Primary;
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+  }
+
+  &SequenceStatusStuck {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    &Text {
+      @include typography.Tag-M;
+      color: theme.$Recepto-Warning-700;
+      background-color: theme.$Recepto-Warning-50;
+      padding: 0.125rem 0.25rem;
+      border-radius: 0.25rem;
+      font-weight: 600;
+    }
+  }
+
+  &SequenceStatusNoSequence {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-500;
+    font-style: italic;
+  }
+
+  &SequenceStatusReplied {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    &Text {
+      @include typography.Body-XS;
+      color: theme.$Recepto-Success-700;
+      font-weight: 600;
+    }
+
+    &Button {
+      @include typography.Tag-M;
+      color: theme.$Recepto-Primary;
+      background-color: theme.$Recepto-Brand-50;
+      border: none;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: theme.$Recepto-Brand-100;
+      }
+    }
+  }
+
+  &SequenceStatusCompleted {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+
+    &Text {
+      @include typography.Body-XS;
+      color: theme.$Recepto-Grey-Light-700;
+      font-weight: 600;
+    }
+
+    &Action {
+      @include typography.Tag-S;
+      color: theme.$Recepto-Grey-Light-500;
+      font-style: italic;
+    }
+  }
+
+  &EmptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    text-align: center;
+    min-height: 350px;
+    background-color: theme.$Recepto-Base-White;
+
+    &Title {
+      @include typography.Heading-Title-L($font-weight: 700, $line-height: 100%);
+      color: theme.$Recepto-Grey-Light-700;
+      margin-bottom: 0.5rem;
+    }
+
+    &Description {
+      @include typography.Body-M;
+      color: theme.$Recepto-Grey-Light-500;
+      max-width: 320px;
+      line-height: 1.5;
+    }
+  }
+
+  &LoadMore {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    margin-top: 1rem;
+
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+
+  &EndMessage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-500;
+    font-style: italic;
+  }
+}

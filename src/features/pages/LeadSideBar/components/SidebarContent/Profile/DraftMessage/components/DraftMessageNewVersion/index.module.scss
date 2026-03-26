@@ -1,0 +1,1308 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 0%;
+  }
+  25% {
+    background-position: 100% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  75% {
+    background-position: 0% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-top-color: #2859df;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  flex-shrink: 0;
+}
+
+.draftMessageNewVersion {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  padding: 7.25px;
+  background: white;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0px 1px 2px rgba(0, 0, 0, 0.03),
+    0px 3px 3px rgba(0, 0, 0, 0.03),
+    0px 7px 4px rgba(0, 0, 0, 0.02);
+  border-radius: 14.5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+
+  &WizardOpen {
+    overflow: visible;
+  }
+
+  &Container {
+    align-self: stretch;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 14.5px;
+    height: 100%;
+    min-height: 0;
+    width: 100%;
+  }
+
+  &LeftPanel {
+    width: 366px;
+    flex-shrink: 0;
+    padding: 12.7px;
+    background: #fbfbfb;
+    border-radius: 9.06px;
+    border: 1px solid #ececed;
+    display: flex;
+    flex-direction: column;
+    gap: 14.5px;
+    min-height: 0;
+    max-height: 100%;
+    height: 100%;
+    overflow-y: auto;
+  }
+
+  &LeftTitle {
+    color: #101828;
+    font-size: 16px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 600;
+    line-height: 25px;
+    margin-bottom: 4px;
+  }
+
+  &SectionTitle {
+    color: #475467;
+    font-size: 12px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 500;
+    line-height: 16.8px;
+    margin-bottom: 7.25px;
+  }
+
+  &ContactList {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  &ContactItem {
+    padding: 12.7px 14.5px;
+    background: white;
+    border-radius: 7.25px;
+    border: 1px solid #ececed;
+    display: flex;
+    align-items: center;
+    gap: 7.3px;
+    cursor: pointer;
+    transition: all 0.15s;
+
+    &Active {
+      border-color: #2859df;
+      box-shadow: 0 0 0 1px #2859df inset;
+    }
+  }
+
+  &ContactAvatar {
+    width: 36.25px;
+    height: 36.25px;
+    border-radius: 18.1px;
+    object-fit: cover;
+  }
+
+  &ContactInitials {
+    width: 36.25px;
+    height: 36.25px;
+    background: #4299e1;
+    border-radius: 18.1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+  }
+
+  &ContactDetails {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &ContactNameRow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  &ContactName {
+    color: #344054;
+    font-size: 12px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 700;
+    line-height: 16.8px;
+  }
+
+  &ContactStatusTag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    &Icon {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+    }
+
+    &Text {
+      line-height: 1;
+    }
+
+    &Brand {
+      background: #f0f5ff;
+      color: #1e47c7;
+      border: 1px solid #c2d7ff;
+    }
+
+    &Warning {
+      background: #fffaeb;
+      color: #b54708;
+      border: 1px solid #fedf89;
+    }
+
+    &Success {
+      background: #ecfdf3;
+      color: #067647;
+      border: 1px solid #abefc6;
+    }
+
+    &Neutral {
+      background: #f2f4f7;
+      color: #475467;
+      border: 1px solid #d0d5dd;
+    }
+
+    &Error {
+      background: #fef3f2;
+      color: #b42318;
+      border: 1px solid #fecdca;
+    }
+  }
+
+  &ContactRole {
+    color: #475569;
+    font-size: 12px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 500;
+    line-height: 16.8px;
+  }
+
+  &RadioEmpty {
+    width: 18.13px;
+    height: 18.13px;
+    background: white;
+    border-radius: 9px;
+    border: 1px solid #d0d5dd;
+  }
+
+  &RadioChecked {
+    width: 18.13px;
+    height: 18.13px;
+    background: white;
+    border-radius: 9px;
+    border: 1px solid #2859df;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &Inner {
+      width: 9.06px;
+      height: 9.06px;
+      background: #2859df;
+      border-radius: 4.5px;
+    }
+  }
+
+  &MethodList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7.25px;
+  }
+
+  &MethodItem {
+    padding: 9px 12.7px;
+    background: white;
+    border-radius: 7.25px;
+    border: 1px solid #e4e7ec;
+    display: flex;
+    align-items: center;
+    gap: 7.3px;
+    cursor: pointer;
+
+    &Active {
+      border-color: #2859df;
+      box-shadow: 0 0 0 1px #2859df inset;
+    }
+  }
+
+  &MethodLabel {
+    color: #344054;
+    font-size: 12px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 500;
+    line-height: 16.8px;
+  }
+
+  &RightPanel {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    width: 620px;
+    max-width: 100%;
+    padding: 12.7px;
+    border-radius: 9px;
+    border: 1px solid #ececed;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background: white;
+  }
+
+  &RightPanelScroll {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-right: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: #c1c7d0 transparent;
+
+    &::-webkit-scrollbar {
+      display: block;
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: #c1c7d0;
+      border-radius: 3px;
+    }
+  }
+
+  &Header {
+    flex-shrink: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14.5px;
+  }
+
+  &HeaderTitle {
+    color: #101828;
+    font-size: 16px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 600;
+    line-height: 25px;
+  }
+
+  &CloseBtn {
+    padding: 6px;
+    background: transparent;
+    border-radius: 6px;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: #667085;
+    transition: all 0.2s ease;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.05);
+      color: #101828;
+    }
+  }
+
+  &SentSuccess {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    text-align: center;
+    padding: 32px;
+    background: #fcfcfd;
+    border: 1px solid #eaecf0;
+    border-radius: 12px;
+    margin: 16px;
+  }
+
+  &SentSuccessIconWrap {
+    width: 56px;
+    height: 56px;
+    background: #ecfdf3;
+    border: 8px solid #f6fef9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    color: #027a48;
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  &SentSuccessTitle {
+    color: #101828;
+    font-size: 20px;
+    font-weight: 600;
+    font-family: "Inter", sans-serif;
+    margin: 0 0 8px;
+  }
+
+  &SentSuccessSubtitle {
+    color: #475467;
+    font-size: 14px;
+    font-family: "Inter", sans-serif;
+    margin: 0 0 24px;
+  }
+
+  &SentSuccessCloseBtn {
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: white;
+    border: 1px solid #d0d5dd;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: "Inter", sans-serif;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+
+    &:hover {
+      background: #f9fafb;
+    }
+  }
+
+  &AccountBox {
+    width: 100%;
+    height: 64px;
+    padding: 14.5px;
+    background: #fcfcfc;
+    border-radius: 6px;
+    border: 1px solid rgba(99, 102, 241, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 21px;
+  }
+
+  &AccountBoxLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &AccountBoxTitle {
+    color: #373a41;
+    font-size: 14px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 600;
+    line-height: 18.2px;
+  }
+
+  &AccountBoxSub {
+    color: #85888e;
+    font-size: 10px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 500;
+    line-height: 14px;
+  }
+
+  &AccountBoxRight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 10;
+  }
+
+  &AccountSelector {
+    height: 40px;
+    width: 256px;
+    padding: 8px 12px;
+    background: linear-gradient(0deg, white 0%, #e9f3ff 100%);
+    box-shadow:
+      0 0 0 1px #e6e6e6 inset,
+      0 1px 3px rgba(0, 0, 0, 0.04);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    border: none;
+  }
+
+  &AccountSelectorContent {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  &AccountAvatar {
+    width: 25px;
+    height: 25px;
+    background: #5f3e3d;
+    border-radius: 12.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+  }
+
+  &AccountName {
+    color: #213856;
+    font-size: 14px;
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+  }
+
+  &AccountSelectorMeta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &AccountSelectorIcons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  &CreateAccountBtn {
+    height: 40px;
+    width: 40px;
+    padding: 8px;
+    background: linear-gradient(0deg, white 0%, #e9f3ff 100%);
+    box-shadow:
+      0 0 0 1px #e6e6e6 inset,
+      0 1px 3px rgba(0, 0, 0, 0.04);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #2859df;
+    border: none;
+    flex-shrink: 0;
+  }
+
+  &MessageCard {
+    width: 100%;
+    background: white;
+    border-radius: 11px;
+    border: 1px solid #ececed;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 21px;
+  }
+
+  &MessageCardHeader {
+    height: 56px;
+    padding: 14.5px;
+    background: #fcfcfc;
+    border-bottom: 1px solid #e4e7ec;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 11px 11px 0 0;
+  }
+
+  &MessageContactInfo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  &MessageContactAvatarWrap {
+    position: relative;
+    width: 37.4px;
+    height: 37.4px;
+  }
+
+  &MessageContactAvatarImg {
+    width: 100%;
+    height: 100%;
+    border-radius: 18.7px;
+    border: 0.8px solid #e4e7ec;
+    object-fit: cover;
+  }
+
+  &MessageContactStatus {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 12.5px;
+    height: 12.5px;
+    background: #057642;
+    border-radius: 50%;
+    border: 1.6px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &Inner {
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 1.5px;
+    }
+  }
+
+  &MessageContactNameWrap {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &MessageContactNameRow {
+    display: flex;
+    align-items: center;
+    gap: 3.6px;
+    padding-bottom: 0.7px;
+  }
+
+  &MessageContactName {
+    color: #131618;
+    font-size: 14px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 500;
+    line-height: 18.2px;
+  }
+
+  &MessageContactDegree {
+    color: #667085;
+    font-size: 11px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 400;
+  }
+
+  &MessageContactRole {
+    color: #475467;
+    font-size: 11px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 600;
+  }
+
+  &ToBadge {
+    padding: 4px 10px;
+    background: #f1f5f9;
+    border-radius: 99px;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 12px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 600;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &LinkedInActionRow {
+    padding: 0 14px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &LinkedInActionContent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  &InmailCreditsBadge {
+    @include typography.Body-S($font-size: 12px, $font-weight: 400);
+    color: theme.$Recepto-Grey-Light-600;
+  }
+
+  &SubjectRow {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &SubjectLabel {
+    color: #344054;
+    font-size: 12px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 500;
+    line-height: 16.8px;
+  }
+
+  &CharLimit {
+    color: #98a2b3;
+    font-weight: 400;
+  }
+
+  &SubjectInput {
+    padding: 9px 12px;
+    border-radius: 7px;
+    border: 1px solid #e6e6e6;
+    color: #22262f;
+    font-size: 13px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    outline: none;
+    transition: border-color 0.2s ease;
+
+    &:focus {
+      border-color: #2859df;
+    }
+
+    &::placeholder {
+      color: #98a2b3;
+    }
+  }
+
+  &MessageBody {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &MessageTextAreaWrap {
+    position: relative;
+    background: white;
+    border-radius: 7px;
+    border: 1px solid #e6e6e6;
+    height: 192px;
+    padding: 14.5px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &MessageTextArea {
+    width: 100%;
+    flex: 1;
+    border: none;
+    outline: none;
+    resize: none;
+    color: #22262f;
+    font-size: 13px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 600;
+    line-height: 20.8px;
+  }
+
+  &MessageLength {
+    position: absolute;
+    right: 14.5px;
+    bottom: 14.5px;
+    color: #667085;
+    font-size: 10px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+
+    &Generating {
+      color: #667085;
+    }
+
+    &Exceeded {
+      color: #d92d20;
+    }
+  }
+
+  &AiFooter {
+    height: 64px;
+    padding: 14.5px;
+    background: #fcfcfc;
+    border-top: 1px solid #e4e7ec;
+    border-radius: 0 0 11px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  &AiBgImage {
+    position: absolute;
+    left: -18px;
+    top: -2px;
+    width: 606px;
+    height: 69px;
+    pointer-events: none;
+    opacity: 1;
+  }
+
+  &AiTitles {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 1;
+  }
+
+  &AiTitleMain {
+    color: #373a41;
+    font-size: 14px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 600;
+    line-height: 18.2px;
+  }
+
+  &AiTitleSub {
+    color: #85888e;
+    font-size: 10px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 500;
+    line-height: 14px;
+  }
+
+  &ToneButtons {
+    display: flex;
+    gap: 6px;
+    z-index: 1;
+    align-items: flex-end;
+    height: 36px;
+  }
+
+  &ToneBtn {
+    position: relative;
+    height: 36px;
+    padding: 0 8px;
+    background: white;
+    border-radius: 99px;
+    border: 1px solid rgba(0, 0, 29, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    color: #0f0f10;
+    font-size: 13px;
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    transition: all 0.15s;
+    overflow: hidden;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+
+    &:focus {
+      outline: none;
+    }
+
+    &:disabled {
+      opacity: 0.8;
+      cursor: not-allowed;
+    }
+
+    &Generating {
+      border-color: #2859df;
+      background: #f0f4ff;
+    }
+
+    &Selected {
+      border: 1.2px solid #2859df;
+      background: #f0f4ff;
+      box-shadow: 0 0 0 1px rgba(40, 89, 223, 0.2);
+
+      &:hover {
+        background: #e8eeff;
+      }
+    }
+
+    &Icon {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(0, 0, 29, 0.1);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+
+      img {
+        width: 16px;
+        height: 16px;
+        position: absolute;
+      }
+    }
+
+    &:hover {
+      background: #f9fafb;
+    }
+  }
+
+  &SequenceCheckbox {
+    width: 100%;
+    margin: 8px 0;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.95);
+    background-image: radial-gradient(circle at 0% 0%, rgba(40, 89, 223, 0.08) 0%, transparent 80%);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    box-sizing: border-box;
+    backdrop-filter: blur(12px);
+  }
+
+  &SequenceCheckboxLabel {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    font-family: "Inter", sans-serif;
+  }
+
+  &SequenceCheckboxInput {
+    margin-top: 2px;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    accent-color: #2859df;
+    border-radius: 4px;
+    border: 1px solid #d0d5dd;
+    cursor: pointer;
+  }
+
+  &SequenceCheckboxText {
+    flex: 1;
+    display: inline;
+    color: #344054;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  &Actions {
+    flex-shrink: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      width: 596px;
+      height: 49px;
+      left: 0.44px;
+      top: 0.06px;
+      background: white;
+      box-shadow: 41.9px 41.9px 41.9px rgba(0, 0, 0, 0.1); /* Approximate */
+      filter: blur(20.95px);
+      z-index: -1;
+    }
+  }
+
+  &CopyBtn {
+    height: 36px;
+    padding: 0 12px;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 29, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #0f0f10;
+    font-size: 14px;
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    width: 163px;
+    justify-content: center;
+  }
+
+  &SendBtn {
+    height: 36px;
+    padding: 0 12px;
+    background: #2859df;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: white;
+    font-size: 14px;
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    min-width: 120px;
+    justify-content: center;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  // Dropdown
+  &CreateProfileDropdown {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 304px;
+    background: white;
+    box-shadow:
+      0 8px 16px rgba(0, 0, 0, 0.08),
+      0 0 4px rgba(0, 0, 0, 0.04);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 100;
+  }
+
+  &DropdownTitle {
+    color: #0f0f10;
+    font-size: 14px;
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+  }
+
+  &DropdownInputWrap {
+    display: flex;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 29, 0.08);
+    overflow: hidden;
+  }
+
+  &DropdownInput {
+    flex: 1;
+    height: 38px;
+    padding: 0 14px;
+    background: rgba(0, 0, 0, 0.02);
+    border: none;
+    outline: none;
+    color: #101828;
+    font-size: 14px;
+    font-family: "Inter", sans-serif;
+
+    &::placeholder {
+      color: #98a1ac;
+    }
+  }
+
+  &DropdownAddBtn {
+    width: 64px;
+    height: 38px;
+    background: #eef6ff;
+    border-left: 1px solid rgba(0, 0, 29, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #2859df;
+    border: none;
+    border-top: none;
+    border-bottom: none;
+    border-right: none;
+  }
+
+  // Sender Dropdown from previous iterations
+  &SenderDropdownMenu {
+    position: absolute;
+    top: 50px;
+    left: 0;
+    width: 256px;
+    background: white;
+    box-shadow:
+      0 8px 16px rgba(0, 0, 0, 0.08),
+      0 0 4px rgba(0, 0, 0, 0.04);
+    border-radius: 10px;
+    padding: 7px 0 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+  }
+
+  &SenderDropdownSearch {
+    height: 42px;
+    margin: 0 16px 8px;
+    padding: 8px 16px;
+    background: #fbfbfb;
+    border-radius: 10px;
+    outline: 1px solid #e6e6e6;
+    outline-offset: -1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      color: #98a1ac;
+      font-size: 14px;
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+
+      &::placeholder {
+        color: #98a1ac;
+      }
+    }
+  }
+
+  &SenderDropdownList {
+    display: flex;
+    flex-direction: column;
+    max-height: 320px;
+    overflow-y: auto;
+  }
+
+  &SenderDropdownItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    background: white;
+    border-top: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+
+    &:not(:first-child) {
+      border-top-color: #efefef;
+    }
+
+    &:hover {
+      background: #f5f5f5;
+    }
+
+    &Active {
+      background: #f5f5f5;
+    }
+  }
+
+  &SenderDropdownItemLeft {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &SenderDropdownItemRight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &SenderDropdownNameWrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &SenderDropdownName {
+    color: #213856;
+    font-size: 14px;
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    line-height: 19.6px;
+  }
+
+  &SenderActiveTick {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &SenderDropdownItemMeta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &SenderDropdownEmail {
+    color: #667085;
+    font-size: 12px;
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    line-height: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &SenderDropdownBadges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &SenderBadgeIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &SenderIconWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+  }
+
+  &SenderIconBadgeReconnect {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    width: 12px;
+    height: 12px;
+    background: #f04438;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid white;
+    box-sizing: content-box;
+    z-index: 2;
+    cursor: pointer;
+    padding: 0;
+    outline: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+
+    &:hover {
+      background: #d92d20;
+    }
+
+    svg {
+      width: 8px;
+      height: 8px;
+    }
+  }
+
+  &SenderIconBadgePlus {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    width: 10px;
+    height: 10px;
+    background: #f9fafb;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid white;
+    box-sizing: content-box;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    z-index: 2;
+
+    svg {
+      width: 8px;
+      height: 8px;
+    }
+  }
+
+  &SenderIcon {
+    width: 16px;
+    height: 16px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &Inactive {
+      opacity: 0.4;
+    }
+
+    img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}

@@ -1,0 +1,139 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.platformBannerContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  background-color: theme.$Recepto-Alert;
+  border: 1px solid theme.$Recepto-Error-200;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  color: theme.$Recepto-Error-400;
+  align-items: center;
+  margin: 0 15px;
+  // margin-bottom: 0.5rem;
+  margin-top: 1rem;
+  position: relative;
+  max-width: 100%;
+  // width: 100%;
+
+  @media (max-width: 850px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+  }
+
+  &Content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 80%;
+
+    @media (max-width: 1024px) {
+      width: 75%;
+    }
+
+    @media (max-width: 850px) {
+      width: 100%;
+    }
+
+    &Message {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+
+      &Title {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: theme.$Recepto-Error-400;
+
+        @media (max-width: 850px) {
+          font-size: 0.85rem;
+        }
+      }
+
+      &Description {
+        font-size: 0.8rem;
+        font-weight: 500;
+        opacity: 0.8;
+
+        @media (max-width: 850px) {
+          font-size: 0.75rem;
+        }
+      }
+    }
+  }
+
+  &Actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+
+    @media (max-width: 850px) {
+      width: 100%;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+  }
+
+  &ActionBtn {
+    outline: none;
+    border: none;
+    background-color: inherit;
+    text-decoration: underline;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: theme.$Recepto-Error-800;
+
+    @media (max-width: 850px) {
+      font-size: 0.85rem;
+    }
+
+    &:hover {
+      cursor: pointer;
+    }
+  }
+
+  &SecondaryBtn {
+    outline: none;
+    border: none;
+    background-color: inherit;
+    text-decoration: underline;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: theme.$Recepto-Error-800;
+
+    @media (max-width: 850px) {
+      font-size: 0.85rem;
+    }
+
+    &:hover {
+      cursor: pointer;
+    }
+  }
+
+  &CancelBtn {
+    outline: none;
+    border: none;
+    background-color: inherit;
+    display: flex;
+    height: fit-content;
+    text-decoration: underline;
+    font-weight: 600;
+    color: theme.$Recepto-Error-800;
+    border-radius: 6px;
+    cursor: pointer;
+
+    @media (max-width: 850px) {
+      position: absolute;
+      top: 0.75rem;
+      right: 1rem;
+    }
+
+    &:hover {
+      background-color: theme.$Recepto-Error-50;
+    }
+  }
+}

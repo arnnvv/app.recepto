@@ -1,0 +1,794 @@
+﻿@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.tasksPage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 1rem;
+  background: #f8fafc;
+  width: 100%;
+  margin: 0 auto;
+  height: calc(100vh - 80px);
+  overflow: hidden;
+
+  @media (min-width: 1440px) {
+    max-width: 75vw;
+  }
+
+  &Card {
+    background-color: theme.$Recepto-Base-White;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 80rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  &Header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    background-color: theme.$Recepto-Base-White;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    flex-shrink: 0;
+  }
+
+  &HeaderLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &HeaderTitle {
+    @include typography.Heading-Title-L;
+    color: theme.$Recepto-Grey-Light-700;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  &HeaderSubtitle {
+    @include typography.Body-M;
+    color: theme.$Recepto-Grey-Light-500;
+    margin: 0;
+  }
+
+  &Title {
+    @include typography.Heading-Title-XS;
+    color: theme.$Recepto-Grey-Light-900;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  &HeaderActions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+  }
+
+  &ExecuteButton {
+    padding: 0.625rem 1.25rem;
+    background-color: theme.$Recepto-Brand-400;
+    color: theme.$Recepto-White;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+
+    &:hover:not(:disabled) {
+      background-color: theme.$Recepto-Brand-600;
+    }
+
+    &:disabled,
+    &Disabled {
+      background-color: theme.$Recepto-Grey-Light-200;
+      color: theme.$Recepto-Grey-Light-400;
+      cursor: not-allowed;
+    }
+  }
+
+  &ChannelFilterContainer {
+    position: relative;
+  }
+
+  &ChannelFilterButton {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: theme.$Recepto-Grey-Light-700;
+    min-width: 200px;
+    justify-content: space-between;
+
+    &:hover {
+      background: #f8f9fa;
+    }
+  }
+
+  &FilterChevron {
+    font-size: 10px;
+    color: #6b7280;
+    transition: transform 0.2s ease;
+  }
+
+  &ChannelFilterDropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 4px;
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    max-height: 300px;
+    overflow-y: auto;
+    min-width: 250px;
+  }
+
+  &ChannelOption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-700;
+
+    &:hover {
+      background: #f8f9fa;
+    }
+
+    &Active {
+      background: theme.$Recepto-Brand-50;
+      color: theme.$Recepto-Brand-600;
+      font-weight: 600;
+
+      &:hover {
+        background: theme.$Recepto-Brand-100;
+      }
+    }
+  }
+
+  &ChannelLabel {
+    flex: 1;
+  }
+
+  &ChannelCount {
+    color: theme.$Recepto-Grey-Light-500;
+    font-size: 13px;
+  }
+
+  &ChannelFilter {
+    position: relative;
+    min-width: 200px;
+
+    select {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      background-color: theme.$Recepto-White;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 8px;
+      color: theme.$Recepto-Grey-Light-700;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+
+      &:focus {
+        border-color: theme.$Recepto-Brand-400;
+      }
+
+      &:hover {
+        background: #f8f9fa;
+      }
+    }
+  }
+
+  &TableWrapper {
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-radius: 0 0 12px 12px;
+  }
+
+  &Table {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  &TableHeader {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: theme.$Recepto-Grey-Dark-50;
+    flex-shrink: 0;
+    min-width: max-content;
+    width: 100%;
+  }
+
+  &HeaderRow {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    min-width: max-content;
+
+    .cellCheckbox,
+    .cellTask,
+    .cellPriority,
+    .cellLeads,
+    .cellPlay,
+    .cellDueSince,
+    .cellOwner {
+      @include typography.Body-S;
+      font-weight: 600;
+      color: theme.$Recepto-Grey-Light-700;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+
+    .cellTask {
+      padding-left: 1.5rem;
+    }
+  }
+
+  &TableBody {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: max-content;
+    width: 100%;
+    background-color: theme.$Recepto-Base-White;
+  }
+
+  &Row {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    background-color: white;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    flex-shrink: 0;
+    min-height: 64px;
+    min-width: max-content;
+
+    &:hover {
+      background: #f4f6f8;
+    }
+  }
+
+  &Footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    background-color: theme.$Recepto-Base-White;
+    color: theme.$Recepto-Grey-Light-600;
+    font-size: 14px;
+    flex-shrink: 0;
+
+    .pagination {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+
+      button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        background: theme.$Recepto-White;
+        color: theme.$Recepto-Grey-Light-600;
+        border: 1px solid theme.$Recepto-Grey-Light-300;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover:not(:disabled) {
+          background: theme.$Recepto-Grey-Light-50;
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+
+      select {
+        padding: 6px 10px;
+        background: theme.$Recepto-White;
+        color: theme.$Recepto-Grey-Light-700;
+        border: 1px solid theme.$Recepto-Grey-Light-300;
+        border-radius: 6px;
+        cursor: pointer;
+        outline: none;
+
+        &:hover {
+          background: theme.$Recepto-Grey-Light-50;
+        }
+      }
+    }
+  }
+}
+
+.checkboxLabel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 16px;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+
+    &:checked + span {
+      background-color: theme.$Recepto-Brand-400;
+      border-color: theme.$Recepto-Brand-400;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 2px;
+        width: 4px;
+        height: 8px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+    }
+  }
+
+  span {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid theme.$Recepto-Grey-Light-400;
+    border-radius: 4px;
+    background-color: theme.$Recepto-White;
+    display: inline-block;
+    position: relative;
+    transition: all 0.2s ease;
+  }
+}
+
+.cellCheckbox {
+  width: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 0.5rem;
+}
+
+.cellTask {
+  width: 360px;
+  flex-shrink: 0;
+  padding: 0.75rem 1rem 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.cellPriority {
+  width: 150px;
+  flex-shrink: 0;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cellLeads {
+  width: 150px;
+  flex-shrink: 0;
+  padding: 0.75rem 1rem;
+  margin-right: 2.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.cellPlay {
+  width: 280px;
+  flex-shrink: 0;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  min-width: 0; // Allow child elements to shrink
+}
+
+.cellDueSince {
+  width: 150px;
+  flex-shrink: 0;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Dark-600;
+}
+
+.cellOwner {
+  width: 80px;
+  flex-shrink: 0;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.taskCell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.taskContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.taskType {
+  @include typography.Heading-Title-XS;
+  font-weight: 500;
+  color: theme.$Recepto-Grey-Light-700;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.taskIcon {
+  width: 28x;
+  height: 28px;
+  // border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  // border: 1px solid #e5e7eb;
+  // box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.ownerBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: theme.$Recepto-Grey-Light-200;
+  font-size: 13px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Light-700;
+}
+
+.priorityIndicator {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+}
+
+.priorityBar {
+  width: 4px;
+  height: 8px;
+  background-color: theme.$Recepto-Grey-Light-200;
+  border-radius: 1px;
+  transition: all 0.2s ease;
+
+  &1 {
+    height: 8px;
+  }
+
+  &2 {
+    height: 14px;
+  }
+
+  &3 {
+    height: 20px;
+  }
+
+  &Active {
+    background-color: theme.$Recepto-Brand-400;
+  }
+}
+
+.leadsProgress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.leadsProgressBar {
+  display: flex;
+  flex: 1;
+  height: 8px;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid rgba(21, 37, 67, 0.24);
+  overflow: hidden;
+}
+
+.leadsProgressFill {
+  background-color: rgb(13, 172, 101);
+  height: 7px;
+  min-width: 1px;
+  border-radius: 6px 0px 0px 6px;
+  transition: width 0.3s cubic-bezier(0, 0, 0.2, 1);
+}
+
+.leadsProgressRemaining {
+  background-image: linear-gradient(
+    135deg,
+    rgb(160, 240, 204) 20%,
+    rgba(0, 0, 0, 0) 50%,
+    rgb(160, 240, 204) 70%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  background-size: 5px 5px;
+  height: 7px;
+  min-width: 1px;
+  border-radius: 0px 6px 6px 0px;
+  transition: width 0.3s cubic-bezier(0, 0, 0.2, 1);
+}
+
+.leadsCount {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Grey-Light-600;
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 40px;
+  text-align: right;
+}
+
+.dueSinceText {
+  @include typography.Body-S;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 0.25rem 0.75rem;
+  border-radius: 8px;
+  font-size: 12px;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  position: relative;
+
+  // Default state (upcoming)
+  color: theme.$Recepto-Grey-Light-500;
+  background-color: #f8fafc;
+
+  // Overdue state (high urgency)
+  &.urgent {
+    color: #dc2626;
+    background-color: #fef2f2;
+    border-color: #fecaca;
+    font-weight: 600;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 60%;
+      background-color: #dc2626;
+      border-radius: 0 2px 2px 0;
+    }
+  }
+
+  // Due soon state (medium urgency)
+  &.warning {
+    color: #d97706;
+    background-color: #fffbeb;
+    border-color: #fed7aa;
+    font-weight: 600;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 60%;
+      background-color: #d97706;
+      border-radius: 0 2px 2px 0;
+    }
+  }
+
+  // On time state (low urgency)
+  &.onTime {
+    color: #059669;
+    background-color: #ecfdf5;
+    border-color: #a7f3d0;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 60%;
+      background-color: #059669;
+      border-radius: 0 2px 2px 0;
+    }
+  }
+
+  // Future state (very low urgency)
+  &.future {
+    color: theme.$Recepto-Grey-Light-500;
+    background-color: #f8fafc;
+    border-color: #e2e8f0;
+  }
+}
+
+.sequenceContent {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.taskMeta {
+  margin-top: 2px;
+}
+
+.sequenceText {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Dark-600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stepBadge {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Brand-600;
+  font-weight: 700;
+}
+
+.playLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 12px;
+  @include typography.Body-S;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  max-width: 100%;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+
+  // Subtle inner shadow for depth
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  // Text truncation
+  > span:last-child {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  // &:hover {
+  //   background-color: rgba(255, 255, 255, 0.8);
+  //   // border-color: rgba(255, 255, 255, 0.3);
+  //   transform: translateY(-1px);
+  //   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  //   // border: 1.5px solid transparent;
+
+  //   .goToIcon {
+  //     opacity: 1;
+  //     transform: translateX(0);
+  //   }
+  // }
+
+  .goToIcon {
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: all 0.2s ease;
+    margin-left: 0.375rem;
+    font-size: 14px;
+    color: inherit;
+    font-weight: 600;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+  }
+}
+
+.playColorDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+  z-index: 1;
+
+  // Add a subtle inner glow
+  &::before {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    right: 1px;
+    bottom: 1px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 100%);
+    pointer-events: none;
+  }
+}
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  min-height: 300px;
+
+  p {
+    @include typography.Body-M;
+    color: theme.$Recepto-Grey-Light-500;
+    margin: 0;
+  }
+}

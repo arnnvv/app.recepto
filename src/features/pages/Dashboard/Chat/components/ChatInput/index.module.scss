@@ -1,0 +1,82 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.chatInput {
+  padding: 1rem 1.5rem;
+  background-color: theme.$Recepto-Base-White;
+  border-top: 1px solid theme.$Recepto-Brand-200;
+  box-shadow:
+    0px -191px 54px 0px rgba(40, 89, 223, 0),
+    0px -122px 49px 0px rgba(40, 89, 223, 0.01);
+
+  &Container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: theme.$Recepto-Base-White;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    transition: all 0.2s ease-in-out;
+
+    &:focus-within {
+      border-color: theme.$Recepto-Brand-300;
+      box-shadow: 0 0 0 1px theme.$Recepto-Brand-300;
+    }
+  }
+
+  &Input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    @include typography.Body-S($font-size: 14px);
+    color: theme.$Recepto-Grey-Light-500;
+
+    &::placeholder {
+      @include typography.Body-S;
+      color: theme.$Recepto-Grey-Light-500;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  &Button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    border: none;
+    background-color: theme.$Recepto-Brand-500;
+    color: theme.$Recepto-Base-White;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    flex-shrink: 0;
+
+    &Icon {
+      width: 1rem;
+      height: 1rem;
+      color: theme.$Recepto-Base-White;
+    }
+
+    &:hover:not(:disabled) {
+      background-color: theme.$Recepto-Brand-600;
+      border: 1px solid theme.$Recepto-Brand-300;
+      transform: scale(1.05);
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    &:disabled {
+      background-color: theme.$Recepto-Grey-Light-300;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+}

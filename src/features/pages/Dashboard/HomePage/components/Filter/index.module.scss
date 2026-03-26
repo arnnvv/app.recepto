@@ -1,0 +1,8 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.homePageFilter {
+  display: flex;
+  flex-direction: column;
+  max-height: 52vh;
+}

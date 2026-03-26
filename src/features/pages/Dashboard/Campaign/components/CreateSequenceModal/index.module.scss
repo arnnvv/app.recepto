@@ -1,0 +1,246 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+// Light theme modal styling
+.createSequenceModal {
+  max-width: 1200px;
+  min-width: 1000px;
+  width: 95vw;
+
+  @media screen and (max-width: 1280px) {
+    max-width: 1000px;
+    min-width: 800px;
+  }
+
+  @media screen and (max-width: 1024px) {
+    max-width: 90vw;
+    min-width: 80vw;
+  }
+
+  @media screen and (max-width: 768px) {
+    min-width: 90vw;
+    max-width: 90vw;
+  }
+}
+
+.modalContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+}
+
+.description {
+  color: rgb(184, 182, 185);
+  font-family:
+    "abc diatype",
+    "abc diatype fallback",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Ubuntu,
+    Cantarell,
+    "Noto Sans",
+    sans-serif,
+    Helvetica,
+    Arial,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0;
+}
+
+.optionsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+
+  @media screen and (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.optionCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid rgb(229, 231, 235);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family:
+    "abc diatype",
+    "abc diatype fallback",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Ubuntu,
+    Cantarell,
+    "Noto Sans",
+    sans-serif,
+    Helvetica,
+    Arial,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  gap: 20px;
+  min-height: 180px;
+  padding: 24px 16px;
+  text-align: center;
+  transition: all 0.15s ease-in-out;
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.06);
+
+  &:hover {
+    border-color: rgb(156, 163, 175);
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.1),
+      0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow:
+      0 1px 3px 0 rgba(0, 0, 0, 0.1),
+      0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  }
+
+  &:focus {
+    outline: 2px solid rgb(59, 130, 246);
+    outline-offset: 2px;
+  }
+}
+
+.iconContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+}
+
+.optionIcon {
+  width: 60px;
+  height: 60px;
+  color: rgb(107, 114, 128);
+}
+
+.optionContent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.optionTitle {
+  color: rgb(31, 41, 55);
+  font-family:
+    "abc diatype",
+    "abc diatype fallback",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Ubuntu,
+    Cantarell,
+    "Noto Sans",
+    sans-serif,
+    Helvetica,
+    Arial,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  margin: 0;
+}
+
+.optionDescription {
+  color: rgb(107, 114, 128);
+  font-family:
+    "abc diatype",
+    "abc diatype fallback",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Ubuntu,
+    Cantarell,
+    "Noto Sans",
+    sans-serif,
+    Helvetica,
+    Arial,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0;
+}
+
+// Light theme specific overrides
+:global(.modalWrapper) {
+  .createSequenceModal {
+    background-color: #ffffff;
+    border: 1px solid rgb(229, 231, 235);
+
+    :global(.modalWrapperContentHeader) {
+      color: rgb(31, 41, 55);
+      border-bottom: 1px solid rgb(243, 244, 246);
+      padding-bottom: 1rem;
+      margin-bottom: 0;
+    }
+
+    :global(.modalWrapperContentBody) {
+      background-color: #ffffff;
+    }
+  }
+}
+
+// Disabled card styles
+.disabledCard {
+  opacity: 0.6;
+  cursor: not-allowed !important;
+  pointer-events: none;
+
+  &:hover {
+    transform: none !important;
+    border-color: rgb(229, 231, 235) !important;
+    box-shadow:
+      0 1px 3px 0 rgba(0, 0, 0, 0.1),
+      0 1px 2px 0 rgba(0, 0, 0, 0.06) !important;
+  }
+
+  .optionIcon {
+    opacity: 0.5;
+  }
+
+  .optionTitle,
+  .optionDescription {
+    color: rgb(156, 163, 175) !important;
+  }
+}
+
+// Coming soon indicator
+.comingSoon {
+  display: inline-block;
+  background-color: rgb(254, 202, 202);
+  color: rgb(153, 27, 27);
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}

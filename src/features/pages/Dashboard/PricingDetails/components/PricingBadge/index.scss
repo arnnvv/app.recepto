@@ -1,0 +1,24 @@
+.pricing-badge {
+  position: absolute;
+
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5rem 1.5rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  &--current {
+    background: linear-gradient(135deg, #2859df 0%, #1e3fa1 100%);
+    color: white;
+    top: -12px;
+  }
+
+  &--trial {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: white;
+    top: -18px;
+  }
+}

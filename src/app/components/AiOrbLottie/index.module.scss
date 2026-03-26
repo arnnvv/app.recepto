@@ -1,0 +1,15 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.ai-orb-lottie {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+
+  &Animation {
+    width: 100%;
+    height: 100%;
+  }
+}

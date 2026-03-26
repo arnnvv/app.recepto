@@ -1,0 +1,180 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.loading {
+  @include typography.Body-M;
+  color: theme.$Recepto-Grey-Light-600;
+  text-align: center;
+  padding: 2rem;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 2rem;
+  background: theme.$Recepto-Grey-Light-25;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+}
+
+.emptyIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: theme.$Recepto-Grey-Light-100;
+  border-radius: 12px;
+  color: theme.$Recepto-Grey-Light-500;
+  margin-bottom: 1rem;
+}
+
+.emptyTitle {
+  @include typography.Heading-Title-S;
+  color: theme.$Recepto-Grey-Light-900;
+  margin-bottom: 0.5rem;
+}
+
+.emptyDescription {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-600;
+  line-height: 1.5;
+  max-width: 400px;
+}
+
+// Payment card styles (inherited from Billing settings)
+.paymentCard {
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.paymentCardContent {
+  padding: 2rem;
+  text-align: center;
+}
+
+.noPaymentMethods {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.noPaymentIcon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: theme.$Recepto-Grey-Light-400;
+
+  p {
+    @include typography.Body-M;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+}
+
+.paymentCardFooter {
+  background: theme.$Recepto-Grey-Light-50;
+  border-top: 1px solid theme.$Recepto-Grey-Light-200;
+  padding: 1rem;
+}
+
+.paymentCardActions {
+  display: flex;
+  justify-content: center;
+}
+
+.addCardBtn {
+  @include typography.Body-S;
+  background: theme.$Recepto-Brand-600;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: theme.$Recepto-White;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 36px;
+  padding: 8px 16px;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: theme.$Recepto-Brand-700;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.paymentMethodsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.methodsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: theme.$Recepto-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  background: theme.$Recepto-Grey-Light-50;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+}
+
+.addButton {
+  @include typography.Body-S;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: theme.$Recepto-Brand-500;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: theme.$Recepto-White;
+  cursor: pointer;
+  height: 36px;
+  padding: 8px 16px;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: theme.$Recepto-Brand-600;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+// Mobile responsiveness
+@media (max-width: 768px) {
+  .paymentMethodsContainer {
+    gap: 1rem;
+  }
+
+  .emptyState {
+    padding: 2rem 1rem;
+  }
+
+  .methodsList {
+    padding: 0.75rem;
+  }
+
+  .actions {
+    padding: 0.75rem;
+  }
+}

@@ -1,0 +1,62 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.buttonHandle {
+  &Wrapper {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+
+    &Top {
+      flex-direction: column-reverse;
+      left: 50%;
+      transform: translate(-50%, -100%);
+    }
+
+    &Bottom {
+      flex-direction: column;
+      left: 50%;
+      transform: translate(-50%, 10px);
+    }
+
+    &Left {
+      flex-direction: row-reverse;
+      top: 50%;
+      transform: translate(-100%, -50%);
+    }
+
+    &Right {
+      top: 50%;
+      transform: translate(10px, -50%);
+    }
+  }
+
+  &Line {
+    background-color: #cccccc;
+
+    &Vertical {
+      height: 2rem;
+      width: 1px;
+    }
+
+    &Horizontal {
+      height: 1px;
+      width: 2rem;
+    }
+  }
+
+  &Button {
+    pointer-events: auto;
+    position: relative;
+    z-index: 10;
+
+    &.nodrag.nopan {
+      pointer-events: auto;
+    }
+
+    * {
+      pointer-events: auto;
+    }
+  }
+}

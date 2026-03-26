@@ -1,0 +1,21 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.watchlistPage {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.5rem;
+  gap: 1.5rem;
+  overflow: hidden;
+  margin: 0 auto;
+
+  &Filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  @media (min-width: 1440px) {
+    max-width: 90rem;
+  }
+}

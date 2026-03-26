@@ -1,0 +1,28 @@
+---
+description: Route agent work through stable ownership lanes to reduce merge conflicts and semantic drift
+alwaysApply: true
+---
+# Agent Ownership Lanes
+
+Use this rule when planning or executing multi-agent work in this repo.
+
+## Assign work by owned path
+
+- `Core Contracts Lane`: `src/app/types/**`, shared hooks, and cross-feature slice semantics.
+- `Settings and Navigation Lane`: `src/app/routes.tsx`, `src/features/layouts/SettingsLayout/**`, `src/features/pages/Settings/**`, and settings route constants.
+- `Persona and Configuration Lane`: `src/features/pages/Dashboard/Configuration/**`.
+- `Outreach and Wizard Lane`: `src/features/pages/Dashboard/OutreachBot/**`.
+- `Messaging and Unibox Lane`: `src/features/pages/Dashboard/Unibox/**`.
+- `Analytics and Qualified Lead Lane`: `src/features/pages/Dashboard/Analytics/**` and `src/features/pages/Dashboard/QualifiedLead/**`.
+
+## Escalation rules
+
+- Shared contract changes escalate to the `Core Contracts Lane`.
+- Avoid cross-lane edits unless unavoidable for imports or clearly coordinated follow-ups.
+- Treat `src/app/routes.tsx`, `src/app/store/slices/leads.ts`, `src/app/types/model/base.ts`, and `src/app/types/model/plays.ts` as single-owner hot files.
+
+## Sequencing
+
+- Stabilize the `Core Contracts Lane` and `Settings and Navigation Lane` before broad migrations.
+- After shared contracts land, run feature-local typing cleanups and monolith decomposition inside the owning lane.
+- Prefer assigning future work by owned path instead of whichever agent is currently free.

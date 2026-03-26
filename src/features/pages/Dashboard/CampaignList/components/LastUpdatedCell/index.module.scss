@@ -1,0 +1,23 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.lastUpdatedCell {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  min-width: 0;
+
+  &Avatar {
+    flex-shrink: 0;
+  }
+
+  &Time {
+    min-width: 0; /* allow flex shrink so ellipsis works; prevents clipping by avatar */
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

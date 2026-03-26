@@ -1,0 +1,398 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.trackListPersonaModal {
+  &Overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+  }
+
+  &Container {
+    background: theme.$Recepto-Base-White;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 1400px;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  &Header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 2rem 2rem 1.5rem;
+    border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+  }
+
+  &HeaderTitleRow {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  &HeaderTitle {
+    @include typography.Heading-Title-L($font-weight: 600);
+    color: theme.$Recepto-Grey-Dark-900;
+    margin: 0;
+  }
+
+  &HeaderHelpIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: theme.$Recepto-Grey-Light-200;
+    color: theme.$Recepto-Grey-Light-600;
+    flex-shrink: 0;
+    cursor: help;
+    transition: all 0.15s ease;
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-300;
+      color: theme.$Recepto-Grey-Dark-600;
+    }
+  }
+
+  &HeaderSubtitle {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-600;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  &HeaderLeft {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  &HeaderRight {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &CloseButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: none;
+    background-color: transparent;
+    color: theme.$Recepto-Grey-Light-600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-100;
+      color: theme.$Recepto-Grey-Dark-800;
+    }
+  }
+
+  &Body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &BodyContent {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 2rem;
+    align-items: flex-start;
+
+    @media (max-width: 1024px) {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+
+  &LeftColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: sticky;
+    top: 0;
+    max-height: calc(90vh - 120px);
+    overflow-y: auto;
+
+    @media (max-width: 1024px) {
+      position: static;
+      max-height: none;
+    }
+  }
+
+  &RightColumn {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &FiltersHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0;
+  }
+
+  &FiltersHeaderLeft {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &FiltersTitle {
+    @include typography.Body-S($font-weight: 600);
+    color: theme.$Recepto-Grey-Dark-900;
+  }
+
+  &FiltersDescription {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-600;
+    margin-top: 0.5rem;
+    line-height: 1.5;
+  }
+
+  &FiltersBadge {
+    @include typography.Tag-M($font-weight: 500);
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background-color: theme.$Recepto-Brand-50;
+    color: theme.$Recepto-Brand-700;
+    border: 1px solid theme.$Recepto-Brand-100;
+  }
+
+  &FiltersGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    width: 100%;
+
+    @media (max-width: 1200px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &FilterCard {
+    border-radius: 0.75rem;
+    background-color: theme.$Recepto-Base-White;
+    padding: 1.5rem;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    min-width: 0; // Critical for flex items to respect container width
+    overflow: hidden; // Prevent content from overflowing
+
+    &:hover {
+      border-color: theme.$Recepto-Grey-Light-300;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+  }
+
+  &FilterCardTitle {
+    @include typography.Body-M($font-weight: 600);
+    color: theme.$Recepto-Grey-Dark-900;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &FilterCardTitleRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  &FilterCardBadge {
+    @include typography.Tag-M($font-weight: 500);
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background-color: theme.$Recepto-Brand-50;
+    color: theme.$Recepto-Brand-700;
+    border: 1px solid theme.$Recepto-Brand-200;
+  }
+
+  &IconBox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 0.5rem;
+    flex-shrink: 0;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    &Blue {
+      background-color: #dbeafe;
+      color: #3b82f6;
+
+      svg {
+        color: #3b82f6;
+        fill: #3b82f6;
+      }
+    }
+
+    &Green {
+      background-color: #d1fae5;
+      color: #10b981;
+
+      svg {
+        color: #10b981;
+        fill: #10b981;
+      }
+    }
+  }
+
+  &FilterCardSubtitle {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-600;
+    margin-bottom: 0;
+    line-height: 1.5;
+  }
+
+  &FilterCardWidget {
+    margin-top: 0.5rem;
+  }
+
+  &CompanionInput {
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px dashed theme.$Recepto-Grey-Light-200;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  &CompanionHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  &CompanionTitleRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  &CompanionTitle {
+    @include typography.Body-S($font-weight: 600);
+    color: theme.$Recepto-Grey-Dark-900;
+  }
+
+  &CompanionBadge {
+    @include typography.Tag-M($font-weight: 500);
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background-color: theme.$Recepto-Success-50;
+    color: theme.$Recepto-Success-500;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+  }
+
+  &CompanionBadgeFallback {
+    background-color: theme.$Recepto-Grey-Light-100;
+    color: theme.$Recepto-Grey-Dark-700;
+    border-color: theme.$Recepto-Grey-Light-200;
+  }
+
+  &CompanionDescription {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-600;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  &Footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1.5rem 2rem;
+    border-top: 1px solid theme.$Recepto-Grey-Light-200;
+    background-color: theme.$Recepto-Base-White;
+  }
+
+  &SecondaryButton {
+    padding: 0.55rem 1.1rem;
+    border-radius: 0.5rem;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    background-color: theme.$Recepto-Base-White;
+    color: theme.$Recepto-Grey-Dark-800;
+    cursor: pointer;
+    @include typography.Body-S($font-weight: 500);
+    transition: all 0.15s ease;
+
+    &:hover:not(:disabled) {
+      background-color: theme.$Recepto-Grey-Light-50;
+      border-color: theme.$Recepto-Grey-Light-400;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  &PrimaryButton {
+    padding: 0.55rem 1.2rem;
+    border-radius: 0.5rem;
+    border: none;
+    background-color: theme.$Recepto-Brand-500;
+    color: theme.$Recepto-Base-White;
+    cursor: pointer;
+    @include typography.Body-S($font-weight: 600);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.15s ease;
+
+    &:hover:not(:disabled) {
+      background-color: theme.$Recepto-Brand-600;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  &HelperText {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+
+  &ErrorText {
+    @include typography.Body-XS($font-weight: 500);
+    color: theme.$Recepto-Error-600;
+    margin-top: 0.25rem;
+  }
+}

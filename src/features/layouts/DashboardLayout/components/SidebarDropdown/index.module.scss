@@ -1,0 +1,214 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+  color: theme.$Recepto-Grey-Light-600;
+  width: 100%;
+
+  &Trigger {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: transparent;
+    border: none;
+    // border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+    cursor: pointer;
+
+    // &:hover:not(.isDisabled) {
+    //    background-color: rgba(99, 102, 241, 0.04);
+    // }
+
+    // &.isOpen {
+    //   background-color: rgba(99, 102, 241, 0.12);
+    // }
+
+    &.isDisabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      background-color: #f3f4f6;
+    }
+  }
+
+  &TriggerText {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &Menu {
+    position: absolute;
+    z-index: 1000;
+    left: 100%;
+    top: 0;
+    margin-left: 8px;
+    min-width: 240px;
+    background-color: #ffffff;
+    border: 1px solid rgba(99, 102, 241, 0.08);
+    border-radius: 8px;
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.1),
+      0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: all 0.15s ease;
+    max-height: 0;
+    opacity: 0;
+    transform: translateX(-8px) scale(0.95);
+    overflow: hidden;
+    pointer-events: none;
+
+    &.isOpen {
+      max-height: 400px;
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+
+      &.upwardRight {
+        transform: translateX(0) translateY(0) scale(1);
+      }
+    }
+
+    &.isScrollable {
+      .dropdownMenuContent {
+        max-height: 300px;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #cbd5e1 #f1f5f9;
+
+        &::-webkit-scrollbar {
+          width: 6px;
+        }
+
+        &::-webkit-scrollbar-track {
+          background: #f1f5f9;
+          border-radius: 3px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background: #cbd5e1;
+          border-radius: 3px;
+        }
+
+        &::-webkit-scrollbar-thumb:hover {
+          background: #94a3b8;
+        }
+      }
+    }
+
+    // Add arrow pointing to the left (default position)
+    &::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 20px;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 6px 6px 6px 0;
+      border-color: transparent #ffffff transparent transparent;
+      filter: drop-shadow(-1px 0 1px rgba(0, 0, 0, 0.05));
+    }
+
+    // Upward-right positioning for profile dropdown
+    &.upwardRight {
+      left: 100%;
+      top: auto;
+      bottom: 0;
+      margin-left: 8px;
+      margin-bottom: 0px;
+      transform: translateX(-8px) translateY(8px) scale(0.95);
+
+      &.isOpen {
+        transform: translateX(0) translateY(0) scale(1);
+      }
+
+      // Arrow pointing down-left for upward-right position
+      &::before {
+        left: -6px;
+        top: auto;
+        bottom: -6px;
+        border-width: 0 6px 6px 0;
+        border-color: transparent #ffffff transparent transparent;
+        filter: drop-shadow(-1px 1px 1px rgba(0, 0, 0, 0.05));
+      }
+    }
+  }
+
+  &MenuContent {
+    padding: 8px 0;
+  }
+
+  &Item {
+    width: 100%;
+    padding: 8px 16px;
+    color: #374151;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.15s ease;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 18px;
+    min-height: 32px;
+    border-radius: 2px;
+
+    &:hover:not(.isDisabled):not(.isDestructive) {
+      background-color: rgba(99, 102, 241, 0.04);
+    }
+
+    &:hover.isDestructive:not(.isDisabled) {
+      background-color: rgba(239, 68, 68, 0.04);
+    }
+
+    &:active:not(.isDisabled) {
+      background-color: rgba(99, 102, 241, 0.08);
+    }
+
+    &.isDisabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      color: #9ca3af;
+    }
+
+    &.isDestructive {
+      color: #dc2626;
+
+      .dropdownItemIcon {
+        color: #dc2626;
+      }
+    }
+  }
+
+  &ItemIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-left: 8px;
+    color: #6b7280;
+  }
+
+  &ItemLabel {
+    color: inherit;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+    flex: 1;
+  }
+
+  &Separator {
+    height: 1px;
+    background-color: rgba(103, 108, 127, 0.278431);
+    margin: 8px 0;
+  }
+}

@@ -1,0 +1,267 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.activePlaysSidebar {
+  width: 260px;
+  flex-shrink: 0;
+  height: 100%;
+  background-color: theme.$Recepto-Base-White;
+  border-right: 1px solid theme.$Recepto-Grey-Light-200;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  position: relative;
+  transition: width 0.2s ease;
+
+  &Collapsed {
+    width: 64px;
+    align-items: center;
+    padding: 1rem 0;
+    cursor: pointer;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateX(4px);
+      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.06);
+    }
+  }
+
+  &Compact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+    width: 100%;
+  }
+
+  &CompactButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    border-left: 3px solid transparent;
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-100;
+    }
+
+    &Inactive {
+      cursor: default;
+      pointer-events: none;
+
+      &:hover {
+        background-color: transparent;
+      }
+    }
+
+    &Active {
+      background-color: var(--play-active-bg, theme.$Recepto-Brand-50);
+      border-left: 3px solid var(--play-active-border, theme.$Recepto-Brand-500);
+
+      &:hover {
+        background-color: var(--play-active-bg-hover, theme.$Recepto-Brand-200);
+      }
+
+      .activePlaysSidebarCompactIconBadge {
+        box-shadow: 0 0 0 3px var(--play-active-bg, theme.$Recepto-Brand-50);
+      }
+    }
+  }
+
+  &CompactIconBadge {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1.5px solid theme.$Recepto-Base-White;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    background-color: theme.$Recepto-Grey-Light-200;
+
+    &Active {
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  &CompactIcon {
+    width: 14px;
+    height: 14px;
+    color: theme.$Recepto-Grey-Light-600;
+    flex-shrink: 0;
+
+    svg {
+      width: 14px !important;
+      height: 14px !important;
+      color: theme.$Recepto-Grey-Light-600 !important;
+      stroke: theme.$Recepto-Grey-Light-600 !important;
+    }
+
+    .activePlaysSidebarCompactButtonActive &,
+    .activePlaysSidebarCompactIconBadgeActive & {
+      color: theme.$Recepto-Base-White !important;
+
+      svg {
+        color: theme.$Recepto-Base-White !important;
+        stroke: theme.$Recepto-Base-White !important;
+      }
+    }
+  }
+
+  &Nav {
+    display: flex;
+    flex-direction: column;
+    padding: 2.75rem 0 24px 12px;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  &ListHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0;
+    flex-shrink: 0;
+  }
+
+  &ListTitle {
+    @include typography.Body-M;
+    color: theme.$Recepto-Grey-Light-900;
+  }
+
+  &ListCount {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-600;
+    background-color: theme.$Recepto-Grey-Dark-200;
+    padding: 0.125rem 0.35rem;
+    border-radius: 0.35rem;
+  }
+
+  &List {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow-y: overlay;
+    overflow-x: hidden;
+    min-height: 0;
+    margin-top: 0.25rem;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+
+    @supports not (overflow: overlay) {
+      overflow-y: auto;
+    }
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: transparent;
+      border-radius: 3px;
+    }
+
+    &:hover {
+      scrollbar-color: theme.$Recepto-Grey-Light-300 transparent;
+
+      &::-webkit-scrollbar-thumb {
+        background: theme.$Recepto-Grey-Light-300;
+
+        &:hover {
+          background: theme.$Recepto-Grey-Light-400;
+        }
+      }
+    }
+  }
+
+  &Item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: transparent;
+    border-left: 3px solid transparent;
+    border-radius: 0.5rem;
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-100;
+    }
+
+    &Active {
+      background-color: var(--play-active-bg, theme.$Recepto-Brand-50);
+      border-left: 3px solid var(--play-active-border, theme.$Recepto-Brand-500);
+
+      &:hover {
+        background-color: var(--play-active-bg-hover, theme.$Recepto-Brand-200);
+      }
+
+      .activePlaysSidebarItemText {
+        color: var(--play-active-text, theme.$Recepto-Brand-600);
+        font-weight: 600;
+      }
+
+      .activePlaysSidebarItemIconBadge {
+        box-shadow: 0 0 0 3px var(--play-active-bg, theme.$Recepto-Brand-50);
+      }
+    }
+  }
+
+  &ItemIconBadge {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1.5px solid theme.$Recepto-Base-White;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+  }
+
+  &ItemIcon {
+    width: 14px;
+    height: 14px;
+    color: theme.$Recepto-Base-White;
+    flex-shrink: 0;
+
+    svg {
+      width: 14px !important;
+      height: 14px !important;
+      color: theme.$Recepto-Base-White !important;
+      stroke: theme.$Recepto-Base-White !important;
+    }
+  }
+
+  &ItemText {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Dark-900;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
+  }
+}

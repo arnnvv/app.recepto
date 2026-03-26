@@ -1,0 +1,365 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.pricing-plan-widget {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid theme.$Recepto-Grey-Light-100;
+  padding: 24px;
+  // box-shadow: 0 1px 3px rgba(16, 24, 40, 0.1);
+  max-width: 80rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+
+  .pricing-plan-widget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+
+    .current-plan-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .plan-icon {
+        width: 32px;
+        height: 32px;
+        padding: 8px;
+        background: #f9fafb;
+        border: 1px solid #e4e7ec;
+        border-radius: 8px;
+        color: #667085;
+      }
+
+      .current-plan-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+
+        .current-plan-label {
+          font-size: 12px;
+          color: #667085;
+          font-weight: 500;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+
+        .current-plan-name {
+          font-size: 16px;
+          font-weight: 600;
+          color: #101828;
+        }
+
+        .plan-expiry {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          color: #f59e0b;
+          font-size: 11px;
+          font-weight: 500;
+          margin-top: 2px;
+
+          svg {
+            flex-shrink: 0;
+          }
+        }
+
+        .popular-badge {
+          background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+          color: white;
+          font-size: 10px;
+          font-weight: 600;
+          padding: 2px 8px;
+          border-radius: 12px;
+          text-transform: uppercase;
+          letter-spacing: 0.3px;
+          width: fit-content;
+        }
+      }
+    }
+
+    .current-plan-price {
+      text-align: right;
+
+      .price {
+        @include typography.Body-S($font-weight: 700);
+        color: theme.$Recepto-Grey-Light-700;
+        font-size: 24px;
+      }
+
+      .period {
+        font-size: 14px;
+        color: #667085;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .plan-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 16px;
+    background: #f9fafb;
+    border-radius: 8px;
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+
+      .stat-number {
+        @include typography.Heading-Title-L;
+        color: theme.$Recepto-Grey-Light-900;
+        margin-bottom: 4px;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: #667085;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .plan-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+
+    .view-benefits-btn {
+      flex: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: #f9fafb;
+      border: 1px solid #e4e7ec;
+      border-radius: 8px;
+      color: #344054;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #f2f4f7;
+        border-color: #d0d5dd;
+      }
+
+      .arrow-icon {
+        width: 16px;
+        height: 16px;
+        transition: transform 0.2s ease;
+
+        &.rotated {
+          transform: rotate(90deg);
+        }
+      }
+    }
+
+    .view-plans-btn {
+      flex: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: linear-gradient(135deg, theme.$Recepto-Brand-500 20%, #855cf6 100%);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: linear-gradient(135deg, #5856eb 0%, #7c3aed 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+      }
+    }
+  }
+
+  .plan-benefits {
+    margin-bottom: 20px;
+    padding: 16px;
+    background: #fafbfc;
+    border-radius: 8px;
+    border: 1px solid #e4e7ec;
+
+    h4 {
+      margin: 0 0 12px 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #101828;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+
+      .benefit-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 12px;
+        background: white;
+        border-radius: 6px;
+        border: 1px solid #e4e7ec;
+
+        .benefit-label {
+          font-size: 12px;
+          color: #667085;
+          font-weight: 500;
+        }
+
+        .benefit-value {
+          font-size: 14px;
+          color: #101828;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  .widget-footer {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    padding-top: 20px;
+    border-top: 1px solid #e4e7ec;
+
+    .contact-sales-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.8rem 1.2rem;
+      background: #f9fafb;
+      border: 1px solid #e4e7ec;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: 100%;
+
+      &:hover {
+        background: #f2f4f7;
+        border-color: #d0d5dd;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(16, 24, 40, 0.1);
+      }
+
+      .mail-icon {
+        color: #6366f1;
+        flex-shrink: 0;
+      }
+
+      .contact-text {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+
+        .contact-title {
+          font-size: 14px;
+          font-weight: 600;
+          color: theme.$Recepto-Grey-Light-700;
+          margin-bottom: 2px;
+        }
+
+        .contact-description {
+          font-size: 12px;
+          color: #667085;
+        }
+      }
+    }
+    .view-history-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.8rem 1.2rem;
+      background: #f9fafb;
+      border: 1px solid #e4e7ec;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: 100%;
+
+      &:hover {
+        background: #f2f4f7;
+        border-color: #d0d5dd;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(16, 24, 40, 0.1);
+      }
+      .coin-icon {
+        color: theme.$Recepto-Grey-Light-700;
+        flex-shrink: 0;
+      }
+      .history-text {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+
+        .history-title {
+          font-size: 14px;
+          font-weight: 600;
+          color: theme.$Recepto-Grey-Light-700;
+          margin-bottom: 2px;
+        }
+
+        .history-description {
+          font-size: 12px;
+          color: #667085;
+        }
+      }
+    }
+  }
+
+  // Responsive design
+  @media (max-width: 80rem) {
+    padding: 1.05rem;
+
+    .pricing-plan-widget-header {
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+
+      .current-plan-price {
+        text-align: left;
+      }
+    }
+
+    .plan-stats {
+      grid-template-columns: 1fr;
+      gap: 12px;
+
+      .stat-item {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .plan-benefits {
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .plan-actions {
+      flex-direction: column;
+    }
+
+    .widget-footer {
+      .contact-sales-btn {
+        padding: 14px 16px;
+      }
+    }
+  }
+}

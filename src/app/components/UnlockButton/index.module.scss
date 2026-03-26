@@ -1,0 +1,218 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.unlockButtonContainer {
+  position: relative;
+  width: 100%;
+}
+
+.unlockButtonMain {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  justify-content: center;
+  border-right: 1px solid theme.$Recepto-Brand-200;
+
+  &Container {
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &Free {
+      background-color: theme.$Recepto-Success-100;
+      border: 1px solid theme.$Recepto-Success-200;
+
+      &:hover {
+        background-color: theme.$Recepto-Success-100;
+        border-color: theme.$Recepto-Success-500;
+      }
+    }
+    &Paid {
+      background-color: theme.$Recepto-Brand-50;
+      border: 1px solid theme.$Recepto-Brand-200;
+
+      &:hover {
+        background-color: theme.$Recepto-Brand-100;
+        border-color: theme.$Recepto-Brand-400;
+      }
+    }
+  }
+
+  &Text {
+    display: flex;
+    gap: 0.2rem;
+    @include typography.Tag-L;
+    color: theme.$Recepto-Brand-600;
+    white-space: nowrap;
+
+    &Free {
+      color: theme.$Recepto-Success-600;
+    }
+
+    &CampaignName {
+      @include typography.Tag-L;
+      color: theme.$Recepto-Brand-500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 8.75rem;
+
+      &Free {
+        color: theme.$Recepto-Success-600;
+      }
+    }
+  }
+
+  &Icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  &IconContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem;
+  }
+
+  &IconChevron {
+    color: theme.$Recepto-Brand-500;
+    width: 20px;
+    height: 20px;
+
+    &Free {
+      color: theme.$Recepto-Success-600;
+    }
+  }
+}
+
+.unlockButtonDropdown {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 250px;
+  overflow-y: auto;
+  background-color: theme.$Recepto-Base-White;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  transition: all 0.3s ease;
+
+  &Bottom {
+    bottom: auto;
+    top: calc(100% + 4px);
+  }
+}
+
+.unlockButtonDropdownItem {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+
+  &CreateText {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &Text {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-800;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 80%;
+  }
+
+  &Content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  &Radio {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &RadioInput {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  &RadioCustom {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid theme.$Recepto-Grey-Light-300;
+    background-color: white;
+    position: relative;
+    transition: all 0.2s ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: theme.$Recepto-Brand-500;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+  }
+
+  &RadioChecked {
+    .unlockButtonDropdownItemRadioCustom {
+      border-color: theme.$Recepto-Brand-500;
+
+      &::after {
+        opacity: 1;
+      }
+    }
+  }
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+  }
+
+  &:first-child {
+    .unlockButtonDropdownItemText {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      color: theme.$Recepto-Grey-Light-600;
+    }
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-50;
+    }
+  }
+
+  &:first-child {
+    border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+  }
+}

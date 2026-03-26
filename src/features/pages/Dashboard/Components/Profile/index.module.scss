@@ -1,0 +1,78 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.cardProfile {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 80%;
+
+  &AvatarWrapper {
+    position: relative;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border-radius: 50%;
+
+    &Locked > :first-child {
+      filter: blur(2px);
+      opacity: 0.7;
+    }
+  }
+
+  &AvatarLockOverlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(1px);
+  }
+
+  &AvatarLockIcon {
+    width: 32px;
+    height: 32px;
+    opacity: 0.9;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.15));
+  }
+
+  &Img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+
+  &Details {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    &Name {
+      @include typography.Body-M;
+      color: theme.$Recepto-Grey-Light-600;
+    }
+
+    &Tags {
+      display: flex;
+      align-items: center;
+      width: 90%;
+      gap: 0.25rem;
+    }
+
+    &Designation {
+      @include typography.Tag-M;
+      color: theme.$Recepto-Grey-Light-500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &Campaign {
+      @include typography.Heading-Title-S;
+      color: theme.$Recepto-Grey-Light-800;
+    }
+  }
+}

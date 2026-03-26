@@ -1,0 +1,7 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="feather-icon / alert-circle">
+<path id="Oval" fill-rule="evenodd" clip-rule="evenodd" d="M15.9996 29.3334C23.3634 29.3334 29.3329 23.3639 29.3329 16.0001C29.3329 8.63628 23.3634 2.66675 15.9996 2.66675C8.6358 2.66675 2.66626 8.63628 2.66626 16.0001C2.66626 23.3639 8.6358 29.3334 15.9996 29.3334Z" stroke="#11263C" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Shape" d="M16 10.6667V16.0001" stroke="#11263C" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="Ellipse" cx="15.9996" cy="21.3333" r="1.33333" fill="#11263C"/>
+</g>
+</svg>

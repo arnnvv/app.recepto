@@ -1,0 +1,21 @@
+@use "@theme" as theme;
+.buy-credit-button {
+  background-color: theme.$Recepto-Primary;
+  border: none;
+  //   max-width: fit-content;
+  padding: 1rem;
+  border-radius: 8px;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease-in-out;
+  &:hover {
+    background-color: theme.$Recepto-Brand-500;
+  }
+}

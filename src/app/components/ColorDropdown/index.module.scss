@@ -1,0 +1,48 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.colorDropdown {
+  position: relative;
+  width: fit-content;
+
+  &Selected {
+    display: flex;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+    align-items: center;
+  }
+
+  &Tag {
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.25rem;
+    display: flex;
+    align-items: center;
+    @include typography.Body-XS;
+    gap: 0.275rem;
+    white-space: nowrap;
+  }
+
+  &TagIcon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &Options {
+    position: absolute;
+    z-index: 1;
+    margin-top: 0.25rem;
+    background-color: theme.$Recepto-White;
+    border-radius: 0.25rem;
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    padding: 0.25rem 0.5rem;
+    min-width: 170px;
+
+    &Above {
+      bottom: 100%;
+      margin-top: 0;
+      margin-bottom: 0.25rem;
+    }
+  }
+}

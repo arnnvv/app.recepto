@@ -1,0 +1,31 @@
+@use "sass:map";
+$mobile-landscape: 568px;
+$tablet: 768px;
+$laptop: 992px;
+$desktop: 1200px;
+
+/*
+* Map for breakpoints
+*/
+$breakpoints: (
+  "mobile": (
+    min-width: $mobile-landscape,
+  ),
+  "tablet": (
+    min-width: $tablet,
+  ),
+  "laptop": (
+    min-width: $laptop,
+  ),
+  "desktop": (
+    min-width: $desktop,
+  ),
+);
+
+@mixin responsive($size) {
+  $query: map.get($breakpoints, $size);
+
+  @media #{$query} {
+    @content;
+  }
+}

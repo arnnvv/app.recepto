@@ -1,0 +1,8 @@
+@use "@theme" as theme;
+@use "@typography" as typography;
+
+.mails {
+  padding: 0.5rem 1rem;
+  @include typography.Body-M;
+  color: theme.$Recepto-Grey-Light-500;
+}

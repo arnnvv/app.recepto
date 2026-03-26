@@ -1,0 +1,365 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.sourceWarningModal {
+  &Wrapper {
+    max-width: 800px;
+    width: 100%;
+    gap: 0.5rem;
+    padding: 1.5rem 0rem;
+  }
+
+  &Header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem 0rem;
+    width: 100%;
+
+    &Top {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      position: relative;
+    }
+
+    &Content {
+      padding-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: center;
+    }
+  }
+
+  &StepIndicator {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: end;
+    padding-right: 1rem;
+    align-items: center;
+
+    &Wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+
+  &StepIconBox {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.5rem;
+    background-color: theme.$Recepto-Base-White;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  &StepIcon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: theme.$Recepto-Brand-500;
+  }
+
+  &StepIconRed {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: #ef4444;
+  }
+
+  &StepIconBlue {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: theme.$Recepto-Brand-500;
+  }
+
+  &StepDots {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  &StepDot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: theme.$Recepto-Brand-500;
+    opacity: 0.3;
+
+    &Active {
+      opacity: 1;
+    }
+  }
+
+  &Line {
+    width: 100%;
+    height: 1px;
+    background-color: theme.$Recepto-Grey-Dark-100;
+  }
+
+  &Logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+
+  &LogoImage {
+    height: 2rem;
+    width: auto;
+  }
+
+  &CloseButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: theme.$Recepto-Grey-Light-50;
+    border: none;
+    padding: 0.45rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    color: theme.$Recepto-Grey-Dark-600;
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-100;
+      color: theme.$Recepto-Grey-Dark-700;
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  &Title {
+    @include typography.Heading-Title-L($font-weight: 700, $font-size: 1.45rem);
+    color: theme.$Recepto-Text-Dark;
+  }
+
+  &Subtitle {
+    text-align: center;
+    @include typography.Body-M;
+    color: theme.$Recepto-Grey-Dark-600;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  &Content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  &TwoColumn {
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  &Section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  &SectionHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &SectionIcon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: theme.$Recepto-Brand-500;
+  }
+
+  &SectionTitle {
+    @include typography.Heading-Title-S;
+    color: theme.$Recepto-Text-Dark;
+    margin: 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+  }
+
+  &SectionItems {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  &SectionItem {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  &SectionItemIconWrapper {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    background-color: theme.$Recepto-Grey-Light-50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &SectionItemIcon {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: theme.$Recepto-Brand-500;
+  }
+
+  &SectionItemContent {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    flex: 1;
+  }
+
+  &SectionItemTitle {
+    @include typography.Heading-Title-S;
+    color: theme.$Recepto-Text-Dark;
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  &SectionItemDescription {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Dark-600;
+    margin: 0;
+    line-height: 1.5;
+    font-size: 0.875rem;
+  }
+
+  &Consent {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0 2rem;
+  }
+
+  &ConsentLabel {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+  }
+
+  &ConsentCheckbox {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.125rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    accent-color: theme.$Recepto-Brand-500;
+  }
+
+  &ConsentText {
+    @include typography.Body-M;
+    color: theme.$Recepto-Grey-Dark-700;
+    line-height: 1.5;
+    flex: 1;
+
+    strong {
+      font-weight: 600;
+      color: theme.$Recepto-Text-Dark;
+    }
+  }
+
+  &PrivacyLink {
+    color: theme.$Recepto-Brand-500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: theme.$Recepto-Brand-600;
+      text-decoration: underline;
+    }
+
+    strong {
+      color: theme.$Recepto-Brand-500;
+    }
+  }
+
+  &Actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    padding: 0 2rem;
+  }
+
+  &CancelButton {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    background-color: transparent;
+    color: theme.$Recepto-Grey-Dark-700;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    @include typography.Body-M;
+
+    &:hover:not(:disabled) {
+      background-color: theme.$Recepto-Grey-Light-50;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  &AgreeButton {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    background-color: theme.$Recepto-Grey-Light-400;
+    color: theme.$Recepto-Base-White;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    @include typography.Body-M;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background-color: theme.$Recepto-Grey-Light-400;
+    }
+
+    &:not(:disabled) {
+      background-color: theme.$Recepto-Brand-500;
+
+      &:hover {
+        background-color: theme.$Recepto-Brand-600;
+      }
+    }
+
+    &Loader {
+      flex-shrink: 0;
+    }
+
+    &Arrow {
+      margin-left: 0.25rem;
+    }
+  }
+}

@@ -1,0 +1,248 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.sequenceStepsGrid {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 1.5rem;
+  padding: 0;
+
+  &Sequence {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  &Title {
+    @include typography.Heading-Title-S;
+    color: theme.$Recepto-Grey-Light-900;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  &BranchSelector {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: theme.$Recepto-Base-White;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    border-radius: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    width: fit-content;
+    max-width: 100%;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  }
+
+  &BranchIcon {
+    color: theme.$Recepto-Grey-Light-500;
+    flex-shrink: 0;
+  }
+
+  &BranchLabel {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-500;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  &BranchDropdownWrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &BranchDropdown {
+    width: 100%;
+    padding: 0 1.5rem 0 0;
+    border: none;
+    background-color: transparent;
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-900;
+    font-weight: 500;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &Timeline {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.5rem;
+  }
+
+  &Step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    position: relative;
+    padding-bottom: 1.5rem;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &Border {
+      position: absolute;
+      left: 15px; /* 32px / 2 - 1px */
+      top: 42px; /* icon height (32) + margin-top (8) + 2 */
+      bottom: -0.5rem; /* connect to next circle */
+      width: 2px;
+      background-color: theme.$Recepto-Grey-Light-200;
+      z-index: 0;
+    }
+
+    &IconCircle {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      min-height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 1;
+      margin-top: 0.5rem; /* Align with the card center or slightly down */
+      background-color: theme.$Recepto-Base-White;
+      border: 1px solid theme.$Recepto-Grey-Light-200;
+
+      &[data-badge="email"] {
+        border-color: #fecdd3; /* Rose 200 */
+        background-color: #fff1f2; /* Rose 50 */
+      }
+
+      &[data-badge="callTask"] {
+        border-color: #fde68a; /* Amber 200 */
+        background-color: #fffbeb; /* Amber 50 */
+      }
+
+      &[data-badge="linkedinMessage"],
+      &[data-badge="linkedinViewProfile"],
+      &[data-badge="linkedinConnectionRequest"] {
+        border-color: #bfdbfe; /* Blue 200 */
+        background-color: #eff6ff; /* Blue 50 */
+      }
+
+      &[data-badge="end"],
+      &[data-badge="default"] {
+        border-color: theme.$Recepto-Grey-Light-200;
+        background-color: theme.$Recepto-Grey-Light-50;
+      }
+    }
+
+    &ChannelIcon {
+      width: 14px;
+      height: 14px;
+      object-fit: contain;
+    }
+
+    &Content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+      background: theme.$Recepto-Base-White;
+      border: 1px solid theme.$Recepto-Grey-Light-200;
+      border-radius: 0.5rem;
+      padding: 0.75rem 1rem;
+      flex: 1;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.02);
+      transition:
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+
+      &:hover {
+        box-shadow:
+          0 4px 6px -1px rgba(16, 24, 40, 0.05),
+          0 2px 4px -2px rgba(16, 24, 40, 0.02);
+        border-color: theme.$Recepto-Grey-Light-300;
+      }
+    }
+
+    &Header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    &Number {
+      @include typography.Caption(12px, 140%, 500);
+      color: theme.$Recepto-Grey-Light-500;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      font-weight: 500;
+    }
+
+    &Title {
+      @include typography.Body-M(14px, 140%, 600);
+      color: theme.$Recepto-Grey-Light-900;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    &Channel {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      @include typography.Caption(11px, 140%, 600);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: 1px solid transparent;
+
+      &[data-badge="email"] {
+        color: #e11d48; /* Rose 600 */
+        background-color: #fff1f2;
+        border-color: #ffe4e6;
+      }
+
+      &[data-badge="callTask"] {
+        color: #d97706; /* Amber 600 */
+        background-color: #fffbeb;
+        border-color: #fef3c7;
+      }
+
+      &[data-badge="linkedinMessage"],
+      &[data-badge="linkedinViewProfile"],
+      &[data-badge="linkedinConnectionRequest"] {
+        color: #2563eb; /* Blue 600 */
+        background-color: #eff6ff;
+        border-color: #dbeafe;
+      }
+
+      &[data-badge="end"],
+      &[data-badge="default"] {
+        color: theme.$Recepto-Grey-Light-600;
+        background-color: theme.$Recepto-Grey-Light-50;
+        border-color: theme.$Recepto-Grey-Light-200;
+      }
+    }
+  }
+
+  &Empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    background: theme.$Recepto-Base-White;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    border-radius: 0.5rem;
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-500;
+    text-align: center;
+    margin: 0;
+  }
+}

@@ -1,0 +1,45 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.integrationTabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+  margin-bottom: 3.5rem;
+}
+
+.tab {
+  @include typography.Body-M($font-weight: 500);
+  background: none;
+  border: none;
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+  color: theme.$Recepto-Grey-Light-600;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  bottom: -1px;
+
+  &:hover {
+    color: theme.$Recepto-Grey-Light-900;
+  }
+
+  &Active {
+    color: theme.$Recepto-Brand-600;
+    border-bottom-color: theme.$Recepto-Brand-600;
+    font-weight: 600;
+  }
+}
+
+.tabLabel {
+  font-weight: inherit;
+}
+
+.tabCount {
+  @include typography.Tag-M($font-weight: 500);
+  color: inherit;
+  opacity: 0.8;
+}

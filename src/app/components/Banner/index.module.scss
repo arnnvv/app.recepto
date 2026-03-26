@@ -1,0 +1,153 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+$banner-padding: 0.5rem;
+$banner-border-width: 0.75rem;
+$banner-icon-size: 1.25rem;
+$banner-close-icon-size: 16px;
+$banner-gap: 12px;
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: $banner-gap;
+  padding: $banner-padding;
+  padding-left: 1rem;
+  border-left-width: $banner-border-width;
+  border-left-style: solid;
+  border-left-color: transparent;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+
+  &Icon {
+    width: $banner-icon-size;
+    height: $banner-icon-size;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  &Content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  &Title {
+    font-weight: 600;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.25rem;
+    font-size: 1.1rem;
+    margin: 0;
+    min-width: 0;
+    flex: 1;
+  }
+
+  &TitleText {
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+
+  &Description {
+    margin-top: 4px;
+    font-size: 0.95rem;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+
+  &Close {
+    flex-shrink: 0;
+    padding: 4px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s ease;
+
+    svg {
+      width: $banner-close-icon-size;
+      height: $banner-close-icon-size;
+    }
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}
+
+.bannerInfo {
+  background-color: theme.$Recepto-Warning-25;
+  border-left-color: theme.$Recepto-Warning-500;
+
+  .bannerTitle {
+    color: theme.$Recepto-Grey-Dark-700;
+  }
+
+  .bannerDescription {
+    color: theme.$Recepto-Grey-Dark-500;
+  }
+
+  .bannerIcon,
+  .bannerClose {
+    color: theme.$Recepto-Grey-Dark-700;
+  }
+}
+
+.bannerWarning {
+  background-color: theme.$Recepto-Warning-25;
+  border-left-color: theme.$Recepto-Warning-500;
+
+  .bannerTitle {
+    color: theme.$Recepto-Grey-Dark-700;
+  }
+
+  .bannerDescription {
+    color: theme.$Recepto-Grey-Dark-500;
+  }
+
+  .bannerIcon,
+  .bannerClose {
+    color: theme.$Recepto-Grey-Dark-700;
+  }
+}
+
+.bannerError {
+  background-color: #fee;
+  border-left-color: #f44336;
+
+  .bannerTitle {
+    color: theme.$Recepto-Text-Gray;
+  }
+
+  .bannerDescription {
+    color: theme.$Recepto-Grey-Light-400;
+  }
+
+  .bannerIcon,
+  .bannerClose {
+    color: theme.$Recepto-Text-Gray;
+  }
+}
+
+.bannerSuccess {
+  background-color: #e8f5e9;
+  border-left-color: #4caf50;
+
+  .bannerTitle {
+    color: theme.$Recepto-Text-Gray;
+  }
+
+  .bannerDescription {
+    color: theme.$Recepto-Grey-Light-400;
+  }
+
+  .bannerIcon,
+  .bannerClose {
+    color: theme.$Recepto-Text-Gray;
+  }
+}

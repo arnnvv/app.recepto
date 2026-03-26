@@ -1,0 +1,166 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.toastContainer {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  min-width: 320px;
+  max-width: 420px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-left-width: 0.38rem;
+  border-left-style: solid;
+  gap: 0.75rem;
+
+  &Success {
+    background-color: #ecfdf5;
+    border-left-color: #00cc99;
+  }
+
+  &Error {
+    background-color: #fef2f2;
+    border-left-color: #eb5757;
+  }
+
+  &Warning {
+    background-color: #fffbeb;
+    border-left-color: #f2c94c;
+  }
+
+  &Info {
+    background-color: #eff6ff;
+    border-left-color: #2859df;
+  }
+}
+
+.toastIconContainer {
+  border-radius: 50%;
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 12px;
+  flex-shrink: 0;
+
+  &Success {
+    background-color: #00cc99;
+  }
+
+  &Error {
+    background-color: #eb5757;
+  }
+
+  &Warning {
+    background-color: #f2c94c;
+  }
+
+  &Info {
+    background-color: #2859df;
+  }
+}
+
+.toastContent {
+  flex-grow: 1;
+}
+
+.toastTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: theme.$Recepto-Text-Gray;
+}
+
+.toastMessage {
+  margin: 2px 0 0 0;
+  color: theme.$Recepto-Grey-Light-400;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.toastCloseButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 1rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+// .toast-close-button:hover {
+//   background-color: rgba(0, 0, 0, 0.05);
+// }
+
+@keyframes toast-enter-animation {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toast-exit-animation {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+}
+
+.feedbackSuccessToast {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  min-width: 260px;
+  max-width: 320px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background-color: #ecfdf5;
+  border-left: 0.38rem solid #00cc99;
+  gap: 0.5rem;
+}
+
+.feedbackSuccessToastLottie {
+  flex-shrink: 0;
+}
+
+.feedbackSuccessToastText {
+  flex: 1;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: theme.$Recepto-Text-Gray;
+}
+
+.toastEnter {
+  animation: toast-enter-animation 0.3s ease;
+}
+
+.toastExit {
+  animation: toast-exit-animation 0.3s ease forwards;
+}
+
+// to limit number of toast to 3 and ensure proper stacking
+.custom-toaster-wrapper {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+
+  > div {
+    display: none !important;
+  }
+
+  > div:nth-child(-n + 3) {
+    display: flex !important;
+  }
+}

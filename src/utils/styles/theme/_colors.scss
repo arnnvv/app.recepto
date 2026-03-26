@@ -1,0 +1,175 @@
+$Recepto-Gray-Text: #353535;
+$Recepto-Gray-200: #eaecf0;
+$Recepto-Gray-250: #8e97ab;
+$Recepto-Gray-300: #d0d5dd;
+$Recepto-Gray-400: #667085;
+$Recepto-Gray-500: #464646;
+$Recepto-Gray-600: #555560;
+$Recepto-Gray-700: #344054;
+$Recepto-Gray-By-600: #334054;
+$Recepto-Gray-By-80: #1e293b;
+$Recepto-Gray-900: #344054;
+$Recepto-Gray-Stroke: #dddddd;
+$Recepto-Gray-Stroke-Dark: #d0d5dd;
+$Recepto-Hover: #edeff2;
+$Recepto-Error-400: #a16207;
+$Recepto-Error-800: #895419;
+$Recepto-Alert: #fefce8;
+$Recepto-Turquoise: #03b8b8;
+$Recepto-Turquoise-500: #edfffb;
+$Recepto-Green-Light: #edfff2;
+$Recepto-Green: #05b37c;
+$Recepto-Green-600: #14ae5c;
+$Recepto-Orange-800: #e5a33d;
+$Recepto-Lead-Card-Stroke: #afb8cf;
+$Recepto-Background-Primary: #eaf0ff;
+$Recepto-White: #ffffff;
+$Recepto-Light-Secondary: #f2f2f7;
+// temporary
+$Recepto-Button-Fill: #f7f9ff;
+$Recepto-Text-Black: #1e293b;
+$Recepto-Grey-Stroke-Light: #d1d1d1;
+$Recepto-Gray-500: #475569;
+
+// Unnamed in design
+$Recepto-Tertiary: #f4f3ff;
+$Recepto-Scrollbar-Track: #f7f9fd;
+$Recepto-Seperator: #dfdfdf;
+$Recepto-Checkbox-Stroke: #326ce5;
+$Recepto-Checkbox-BG: #e2edff;
+$Recepto-Title: #0f181f;
+$Recepto-Warning-Alert: #fefce4;
+$Recepto-Warning-Alert-Text: #d37c17;
+$Recepto-Light-Gray-50: #f2fafb;
+$Recepto-Yellow-Light: #fffbea;
+$Recepto-Yellow: #f9a825;
+
+// Figma Design System Colors
+// =========================
+
+// Base Colors
+$Recepto-Base-White: #ffffff;
+$Recepto-Base-Black: #000000;
+$Recepto-Base-Transparent: #ffffff; // Note: True transparency not supported in SCSS color variables
+
+// Grey Colors - Light Mode
+$Recepto-Grey-Light-10: #eaeff3;
+$Recepto-Grey-Light-25: #fdfcfd;
+$Recepto-Grey-Light-50: #f9fafa;
+$Recepto-Grey-Light-100: #f2f4f7;
+$Recepto-Grey-Light-200: #e4e7ec;
+$Recepto-Grey-Light-300: #d0d5dd;
+$Recepto-Grey-Light-400: #98a2b3;
+$Recepto-Grey-Light-500: #667085;
+$Recepto-Grey-Light-600: #475467;
+$Recepto-Grey-Light-700: #344054;
+$Recepto-Grey-Light-800: #1d2939;
+$Recepto-Grey-Light-850: #111827;
+$Recepto-Grey-Light-900: #101828;
+$Recepto-Grey-Light-950: #0c111d;
+
+// Grey Colors - Dark Mode
+$Recepto-Grey-Dark-25: #fafafa;
+$Recepto-Grey-Dark-50: #f5f5f6;
+$Recepto-Grey-Dark-100: #f0f0f1;
+$Recepto-Grey-Dark-200: #ececed;
+$Recepto-Grey-Dark-300: #cecfd2;
+$Recepto-Grey-Dark-400: #94979c;
+$Recepto-Grey-Dark-500: #85888e;
+$Recepto-Grey-Dark-600: #61656c;
+$Recepto-Grey-Dark-700: #373a41;
+$Recepto-Grey-Dark-800: #22262f;
+$Recepto-Grey-Dark-900: #131618;
+$Recepto-Grey-Dark-950: #0c0e12;
+
+// Brand Colors
+$Recepto-Brand-25: #f8faff;
+$Recepto-Brand-50: #f0f5ff;
+$Recepto-Brand-100: #e0ebff;
+$Recepto-Brand-200: #c2d7ff;
+$Recepto-Brand-300: #8bb5ff;
+$Recepto-Brand-400: #5490ff;
+$Recepto-Brand-500: #2859df;
+$Recepto-Brand-600: #1e47c7;
+$Recepto-Brand-700: #1938a3;
+$Recepto-Brand-800: #152d82;
+$Recepto-Brand-900: #122461;
+$Recepto-Brand-950: #0b1640;
+
+// Error Colors
+$Recepto-Error-25: #fffbfa;
+$Recepto-Error-50: #fef3f2;
+$Recepto-Error-100: #fee4e2;
+$Recepto-Error-200: #fecdca;
+$Recepto-Error-300: #fda29b;
+// $Recepto-Error-400: #f97066;
+$Recepto-Error-500: #f04438;
+$Recepto-Error-600: #d92d20;
+$Recepto-Error-700: #b42318;
+// $Recepto-Error-800: #912018;
+$Recepto-Error-900: #7a271a;
+$Recepto-Error-950: #55160c;
+
+// Warning Colors
+$Recepto-Warning-25: #fffcf5;
+$Recepto-Warning-50: #fffaeb;
+$Recepto-Warning-100: #fef0c7;
+$Recepto-Warning-200: #fedf89;
+$Recepto-Warning-300: #fec84b;
+$Recepto-Warning-400: #fdb022;
+$Recepto-Warning-500: #f79009;
+$Recepto-Warning-600: #dc6803;
+$Recepto-Warning-700: #b54708;
+$Recepto-Warning-800: #93370d;
+$Recepto-Warning-900: #7a2e0e;
+$Recepto-Warning-950: #4e1d09;
+
+// Success Colors
+$Recepto-Success-25: #f6fef9;
+$Recepto-Success-50: #ecfdf3;
+$Recepto-Success-100: #dcfae6;
+$Recepto-Success-200: #abefc6;
+$Recepto-Success-300: #75e0a7;
+$Recepto-Success-400: #47cd89;
+$Recepto-Success-500: #17b26a;
+$Recepto-Success-600: #079455;
+$Recepto-Success-700: #067647;
+$Recepto-Success-800: #085d3a;
+$Recepto-Success-900: #074d31;
+$Recepto-Success-950: #053321;
+
+// Interaction styles
+$Recepto-Interaction-Comment: #dcfdfd;
+$Recepto-Interaction-Like: #dce5fd;
+$Recepto-Interaction-Repost: #dce5fd;
+$Recepto-Interaction-Post: #dce5fd;
+
+// neutral colors
+$Recepto-Neutral-Black-100: #e0e2e7;
+
+// legacy colors (to be deprecated)
+$Recepto-Primary: #2859df;
+$Recepto-Primary-500: #2563eb;
+$Recepto-Secondary: #0085ff;
+$Recepto-Light-Blue-50: #f0f9ff;
+$Recepto-Dark-Blue: #026aa2;
+$Recepto-Light-Blue-700: #026aa2;
+$Recepto-Light-Blue: #e1e9fd66;
+$Recepto-Text-Dark: #11263c;
+$Recepto-Text-Gray: #353535;
+$Recepto-Gray: #344054;
+$Recepto-Gray-50: #f9fafb;
+
+$Ripple-White: #ffffff;
+$Ripple-Purple: #664bc7;
+$Ripple-Purple-Bright: #bab4ff;
+$Ripple-Dark-Purple: #49454f;
+$Ripple-Dark-Purple-50: #5d5a88;
+$Ripple-Light-Blue: #e2e2ff;
+$Ripple-Grey-Light-50: #d0d1d2;
+$Ripple-Grey: #4f4f4f;
+$Ripple-Grey-50: #aea2b4;
+$Ripple-Light-Blue-25: #fafafa;
+$Ripple-Light-Purple: #e2cdff;
+$Ripple-Black-50: #11263c;
+$Ripple-Black-25: #79747e;

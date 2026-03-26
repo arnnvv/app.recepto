@@ -1,0 +1,31 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.personalSettings {
+  padding: 3rem 4rem;
+  max-width: 800px;
+}
+
+.pageHeader {
+  margin-bottom: 2rem;
+
+  h1 {
+    @include typography.Heading-Display-S;
+    color: theme.$Recepto-Grey-Light-900;
+    margin-bottom: 0.5rem;
+    // font-family: "JetBrains Mono", monospace;
+  }
+
+  p {
+    color: rgb(71, 85, 105);
+    @include typography.Body-M;
+    // font-family: "JetBrains Mono", monospace;
+  }
+}
+
+.contentWrapper {
+  background: theme.$Recepto-Base-White;
+  border-radius: 12px;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  padding: 1.5rem;
+}

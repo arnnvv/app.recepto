@@ -1,0 +1,206 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+[class^="emailOtp"] {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  font-family: "Plus Jakarta Sans";
+}
+
+.emailOtp {
+  position: relative;
+  caret-color: transparent;
+
+  &Container {
+    display: flex;
+    max-width: 450px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem 2rem;
+    border-radius: 16px;
+    background-color: white;
+
+    &ReceptoIcon {
+      width: 8rem;
+      margin-bottom: 1rem;
+    }
+  }
+
+  &Header {
+    &Title {
+      color: #3c3c3c;
+      font-size: 2rem;
+      width: fit-content;
+      margin-top: 0.4rem;
+      margin-bottom: 0.2rem;
+      font-weight: 600;
+    }
+
+    &P {
+      color: theme.$Recepto-Grey-Light-400;
+      font-size: 1rem;
+      text-align: start;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: start;
+    }
+  }
+
+  &Content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  &Inputs {
+    display: flex;
+    gap: 0.6rem;
+    width: 100%;
+    justify-content: flex-start;
+    align-items: center;
+    margin-top: 0.8rem;
+
+    input {
+      border: 2px solid #d0d1d2;
+      border-radius: 0.4rem;
+      padding: 0.6rem;
+      width: 45px;
+      height: 55px;
+      text-align: center;
+      font-size: 1.2rem;
+
+      &:focus {
+        border: 3px solid theme.$Recepto-Primary;
+      }
+    }
+  }
+
+  &Buttons {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+
+  &Cancel {
+    display: flex;
+    background-color: theme.$Ripple-White;
+    border: 1px solid #d0d1d2;
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      background-color: theme.$Recepto-Hover;
+    }
+  }
+
+  &Verify {
+    background-color: theme.$Recepto-Primary;
+    color: white;
+    border: none;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: "Plus Jakarta Sans";
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  &LoginOptions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  &CreateAccount {
+    color: #4d4d4d;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 0.4rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+
+  &Google {
+    display: flex;
+    border: 1px solid theme.$Recepto-Primary;
+    color: theme.$Recepto-Primary;
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 1rem;
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      background-color: theme.$Recepto-Hover;
+    }
+
+    &Image {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    &Text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+  }
+}
+
+.emailOtpResendSection {
+  margin: 1rem 0;
+  width: 100%;
+}
+
+.emailOtpResendText {
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Light-600;
+}
+
+.emailOtpResendButton {
+  background: none;
+  border: none;
+  color: theme.$Recepto-Primary;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &.disabled {
+    color: theme.$Recepto-Grey-Light-400;
+    cursor: not-allowed;
+    text-decoration: none;
+  }
+}

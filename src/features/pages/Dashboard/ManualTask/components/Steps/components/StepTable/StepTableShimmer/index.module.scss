@@ -1,0 +1,164 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+@mixin shimmer-base {
+  animation: shimmer 1.5s infinite linear;
+  background: linear-gradient(to right, #f0f0f0 8%, #e0e0e0 18%, #f0f0f0 33%);
+  background-size: 800px 104px;
+  border-radius: 4px;
+}
+
+.stepTableShimmer {
+  background-color: theme.$Recepto-White;
+  border-radius: 8px;
+  max-height: 50vh;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  overflow: hidden;
+}
+
+.stepTableShimmerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+
+  &Left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &TitleShimmer {
+    @include shimmer-base;
+    height: 24px;
+    width: 80px;
+  }
+
+  &Stats {
+    display: flex;
+    gap: 8px;
+  }
+
+  &StatsBadgeShimmer {
+    @include shimmer-base;
+    height: 28px;
+    width: 70px;
+    border-radius: 6px;
+  }
+}
+
+.stepTableShimmerTable {
+  width: 100%;
+}
+
+.stepTableShimmerTableHeader {
+  display: flex;
+  background-color: theme.$Recepto-Grey-Light-50;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+  padding: 12px 24px;
+  gap: 16px;
+}
+
+.stepTableShimmerTableHeaderCell {
+  flex: 1;
+
+  &:first-child {
+    flex: 2;
+  }
+}
+
+.stepTableShimmerTableHeaderTextShimmer {
+  @include shimmer-base;
+  height: 16px;
+  width: 80px;
+}
+
+.stepTableShimmerTableBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.stepTableShimmerTableBodyRow {
+  display: flex;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+  padding: 16px 24px;
+  gap: 16px;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.stepTableShimmerTableBodyCell {
+  flex: 1;
+  display: flex;
+  align-items: center;
+
+  &:first-child {
+    flex: 2;
+  }
+}
+
+.stepTableShimmerTableBodyCellProspect {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+
+  &Avatar {
+    @include shimmer-base;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  &Info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+
+  &InfoName {
+    @include shimmer-base;
+    height: 16px;
+    width: 120px;
+  }
+
+  &InfoCompany {
+    @include shimmer-base;
+    height: 14px;
+    width: 100px;
+  }
+}
+
+.stepTableShimmerTableBodyCellTask {
+  @include shimmer-base;
+  height: 20px;
+  width: 150px;
+}
+
+.stepTableShimmerTableBodyCellDue {
+  @include shimmer-base;
+  height: 24px;
+  width: 80px;
+  border-radius: 12px;
+}
+
+.stepTableShimmerTableBodyCellAction {
+  @include shimmer-base;
+  height: 32px;
+  width: 60px;
+  border-radius: 6px;
+}

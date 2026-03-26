@@ -1,0 +1,147 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.horizontalTabsSkeleton {
+  width: 100%;
+  overflow: hidden;
+
+  .tabsHeaderSkeleton {
+    display: flex;
+    overflow-x: hidden;
+    background: white;
+    padding: 2px;
+    margin-left: 10px;
+    overflow-x: hidden;
+    border-bottom: 1px solid #eee;
+
+    .tabButtonSkeleton {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-right: 40px;
+      padding-bottom: 8px;
+
+      .skeletonName {
+        width: 80px;
+        height: 16px;
+        background: linear-gradient(to right, #f5f5f5 8%, #e0e0e0 18%, #f5f5f5 33%);
+        background-size: 2000px 100%;
+        animation: shimmer 2s infinite linear;
+        border-radius: 4px;
+      }
+
+      .skeletonRole {
+        width: 120px;
+        height: 16px;
+        background: linear-gradient(to right, #f5f5f5 8%, #e0e0e0 18%, #f5f5f5 33%);
+        background-size: 2000px 100%;
+        animation: shimmer 2s infinite linear;
+        border-radius: 4px;
+      }
+    }
+  }
+
+  .tabsContentWrapperSkeleton {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .tabsContentSliderSkeleton {
+    display: flex;
+    padding: 10px;
+  }
+
+  .tabCardSkeleton {
+    flex: 0 0 80%;
+    margin-right: 20px;
+    padding: 16px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    .skeletonProfileHeader {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+
+      .skeletonAvatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: linear-gradient(to right, #f5f5f5 8%, #e0e0e0 18%, #f5f5f5 33%);
+        background-size: 2000px 100%;
+        animation: shimmer 2s infinite linear;
+      }
+
+      .skeletonProfileInfo {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        .skeletonFullName {
+          width: 150px;
+          height: 20px;
+          background: linear-gradient(to right, #f5f5f5 8%, #e0e0e0 18%, #f5f5f5 33%);
+          background-size: 2000px 100%;
+          animation: shimmer 2s infinite linear;
+          border-radius: 4px;
+        }
+
+        .skeletonDesignation {
+          width: 200px;
+          height: 16px;
+          background: linear-gradient(to right, #f5f5f5 8%, #e0e0e0 18%, #f5f5f5 33%);
+          background-size: 2000px 100%;
+          animation: shimmer 2s infinite linear;
+          border-radius: 4px;
+        }
+      }
+    }
+
+    .skeletonContactDetails {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+
+      .skeletonContactItem {
+        width: 100%;
+        height: 40px;
+        background: linear-gradient(to right, #f5f5f5 8%, #e0e0e0 18%, #f5f5f5 33%);
+        background-size: 2000px 100%;
+        animation: shimmer 2s infinite linear;
+        border-radius: 8px;
+      }
+    }
+
+    .skeletonNotes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      .skeletonNoteLine {
+        width: 100%;
+        height: 16px;
+        background: linear-gradient(to right, #f5f5f5 8%, #e0e0e0 18%, #f5f5f5 33%);
+        background-size: 2000px 100%;
+        animation: shimmer 2s infinite linear;
+        border-radius: 4px;
+
+        &:last-child {
+          width: 80%;
+        }
+      }
+    }
+  }
+}

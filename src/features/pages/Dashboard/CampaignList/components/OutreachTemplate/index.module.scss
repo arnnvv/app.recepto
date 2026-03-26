@@ -1,0 +1,81 @@
+@use "@theme" as theme;
+@use "@typography" as typography;
+
+.outreachTemplate {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.templateInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.templateName {
+  display: flex;
+  align-items: center;
+  gap: 0px;
+  @include typography.Body-S;
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.4;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.outreachTypeIcons {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+  line-height: 0;
+  width: 56px;
+  min-width: 56px;
+}
+
+.outreachTypeIcon {
+  flex-shrink: 0;
+  color: theme.$Recepto-Grey-Dark-500;
+  vertical-align: middle;
+  display: inline-block;
+  // max-height: 2em;
+  width: auto;
+  height: auto;
+  line-height: 0;
+}
+
+.activeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #16a34a;
+  flex-shrink: 0;
+}
+
+.templateIcon {
+  flex-shrink: 0;
+  color: theme.$Recepto-Grey-Dark-500;
+}
+
+.templateCategory {
+  font-size: 12px;
+  font-weight: 400;
+  color: #6b7280;
+  line-height: 1.3;
+}
+
+.noTemplate {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.noTemplateText {
+  font-size: 14px;
+  font-weight: 400;
+  color: #9ca3af;
+  font-style: italic;
+}

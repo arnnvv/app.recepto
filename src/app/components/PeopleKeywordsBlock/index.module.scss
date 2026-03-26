@@ -1,0 +1,101 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.peopleKeywordsBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.peopleKeywordsBlockHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.peopleKeywordsBlockTitle {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Dark-700;
+  font-weight: 600;
+}
+
+.actionLink {
+  @include typography.Tag-S;
+  color: theme.$Recepto-Brand-500;
+  cursor: pointer;
+  text-decoration: underline;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.peopleKeywordsBlockContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.keywordsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.keywordInputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.keywordLabel {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Dark-700;
+  font-weight: 600;
+}
+
+.matchTypeSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.matchTypeLabel {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Dark-700;
+  font-weight: 600;
+}
+
+.radioGroup {
+  display: flex;
+  gap: 16px;
+}
+
+.radioLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Dark-700;
+}
+
+.radioInput {
+  width: 14px;
+  height: 14px;
+  border: 1px solid theme.$Recepto-Grey-Dark-200;
+  border-radius: 50%;
+  cursor: pointer;
+
+  &:checked {
+    background-color: theme.$Recepto-Brand-500;
+    border-color: theme.$Recepto-Brand-500;
+  }
+}
+
+.radioText {
+  font-size: 13px;
+  line-height: 1.2;
+  user-select: none;
+}

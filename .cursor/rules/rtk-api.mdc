@@ -1,0 +1,73 @@
+---
+alwaysApply: false
+globs: src/app/services/api/backend/**
+---
+# RTK Query API creation rules
+
+**Apply this rule when creating or editing files in `src/app/services/api/backend/`.**
+
+When creating or modifying RTK Query APIs in this project, follow these rules.
+
+## Always update the cache; avoid invalidation
+
+- **Default: update the cache.** Use `onQueryStarted` + `api.util.updateQueryData` so the UI reflects the change immediately. Do **not** rely on `invalidatesTags` alone when you can update the cache.
+- **For POST, PUT, PATCH, DELETE:** If the mutation affects data that is (or could be) in the cache, **always implement a cache update** in `onQueryStarted`. Store the new or updated data in the cache; do not use mutation + invalidation when you have the data to patch.
+- **Use invalidation only when you cannot update the cache:** e.g. server returns a minimal response, or updating every affected cache entry is not feasible. When in doubt, **update the cache first**; add `invalidatesTags` only if you also need a refetch (e.g. for consistency with other tabs).
+
+## 1. Where APIs live
+
+- **Backend APIs:** `src/app/services/api/backend/` — one file per domain (e.g. `leads.ts`, `campaign.ts`, `analytics.ts`).
+- **Base API:** Use `backendApi` from `@app/store/api/backend` (or `cmsApi` from `@store/api/cms` for CMS). Do not create a new `createApi` unless adding a new base (e.g. new backend).
+- **Exports:** Re-export new API modules from `src/app/services/api/backend/index.ts`.
+
+## 2. Types used by the API
+
+- **Domain / entity types** (Lead, Campaign, User, etc.): Define in `src/app/types/` (e.g. `src/app/types/model/`) and export from `src/app/types/index.ts`. Use them in API files via `@app/types`.
+- **API-only types** (request params, request body, response wrappers):
+  - If the type is **shared** across features or represents a **domain concept**, add it to `src/app/types/` (e.g. a new file under `model/` or an existing one) and export from `src/app/types/index.ts`.
+  - If the type is **only used inside one API file** (e.g. a single endpoint’s query arg or body), it may stay in that API file; prefer exporting it (e.g. `export type FetchLeadsParams = { ... }`) so callers can use it.
+- **Response wrapping:** Use `transformResponse` to unwrap `{ data: T }` and return `T` so hooks get the typed data. Type the raw response explicitly (e.g. `response: { data: Lead[] }`).
+
+## 3. API structure
+
+- **Queries:** Use `build.query<Result, Params>()` for GET, or for **POST when the goal is to fetch/cache the response** (see below).
+- **Mutations:** Use `build.mutation<Result, Body>()` for POST/PUT/PATCH/DELETE that **change** server state (create/update/delete). For every such mutation that affects data in the cache, **always update the cache** in `onQueryStarted` (see section 4). Do not rely only on `invalidatesTags` when you can patch the cache.
+- **POST that returns data to cache — use a query:** If the backend expects POST but the main purpose is to **retrieve** data that should be cached (e.g. search, submit filters and get a list), define it as a **query** with `method: 'POST'` instead of a mutation. The response will be cached by RTK Query automatically. Use mutations only when the POST actually creates/updates/deletes and you need to patch the cache in `onQueryStarted`.
+
+  **Example — POST as query (cached):**
+
+  ```ts
+  searchLeads: build.query<Lead[], SearchBody>({
+    query: (body) => ({ url: '/v1/leads/search', method: 'POST', body }),
+    transformResponse: (response: { data: Lead[] }) => response.data,
+    providesTags: [LEADS_TAG],
+  }),
+  ```
+  Components use `useSearchLeadsQuery(body)` or `useLazySearchLeadsQuery`; the result is cached by the query key (e.g. `searchLeads(body)`).
+
+- **Tag types:** Define tag constants in `src/utils/constants/api-tags.ts`. Pass them to `enhanceEndpoints({ addTagTypes: [...] })`. Use the same tags in `providesTags` (queries) and, when needed, in `invalidatesTags` (mutations).
+
+## 4. Mutations (POST / PATCH / PUT / DELETE) — always update the cache
+
+For every mutation that changes data that might be shown in the UI (lists, detail views, etc.), **always update the cache** in `onQueryStarted`. Do not rely on invalidation when you can store or patch the cache.
+
+1. **Update the cache in place** using `onQueryStarted` and `api.util.updateQueryData`:
+   - In `onQueryStarted`, use `getState()` to find relevant cache entries (e.g. `state[leadsApi.reducerPath]?.queries`). Use the project’s `parseQueryString` helper (from `../utils/cache-parser`) to get cache keys for the endpoints you need to patch.
+   - For each relevant cache key, `dispatch(api.util.updateQueryData("endpointName", cacheArg, (draft) => { ... }))` and mutate `draft` to reflect the mutation (add/update/remove items, update fields).
+   - Store the patch results (return value of `dispatch(...)`) so you can undo on error.
+
+2. **Error handling:** In `onQueryStarted`, `await queryFulfilled` in a try block. In the catch block, call `.undo()` on every patch result you stored, and if you also dispatched Redux slice actions (e.g. `updateLead`), call `dispatch(ActionCreators.undo())` so the UI state is reverted.
+
+3. **Cross-API cache updates:** If the mutation affects data owned by another API (e.g. leads mutation updating campaign accounts cache), import that API and dispatch `otherApi.util.updateQueryData(...)` with the correct cache args, and undo those patches on error as well.
+
+Reference implementation: `src/app/services/api/backend/leads.ts` (e.g. `requestContact`, `updateLead`, `updateSalesLead`) for:
+- Getting cache keys and parsing them with `parseQueryString`.
+- Patching multiple endpoints (same API and other APIs).
+- Storing patch results and undoing them on `queryFulfilled` rejection.
+- Preferring cache updates over `invalidatesTags`.
+
+## 5. Naming and exports
+
+- **Endpoints:** Use camelCase and a verb prefix: `fetchLeads`, `leadLink`, `requestContact`, `updateLead`, `getCampaignAnalytics`.
+- **Hooks:** Export the generated hooks (e.g. `useFetchLeadsQuery`, `useRequestContactMutation`) from the API file so components import from the service layer (e.g. `from "@app/services/api/backend/leads"` or re-exported from `backend/index`).
+- **Types:** Export request/response/params types that are used by callers; keep entity types in `@app/types`.

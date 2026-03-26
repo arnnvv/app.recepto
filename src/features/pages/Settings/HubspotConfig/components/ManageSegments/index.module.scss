@@ -1,0 +1,515 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+@use "sass:color";
+
+$card-bg: #ffffff;
+$border-color: #e5e7eb;
+$primary-color: #3b82f6;
+$text-primary: #111827;
+$text-secondary: #6b7280;
+$radius-md: 12px;
+$radius-sm: 8px;
+$shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$shadow-md:
+  0 4px 6px -1px rgba(0, 0, 0, 0.1),
+  0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+.manageSegments {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1000px;
+  padding: 20px;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  color: $text-primary;
+
+  h3 {
+    @include typography.Heading-Title-L($font-size: 16px, $font-weight: 600);
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+.sectionDescription {
+  font-size: 14px;
+  color: $text-secondary;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.segmentsList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.segmentCard {
+  background: $card-bg;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+
+  &:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
+  }
+
+  &.selected {
+    border-color: #10b981;
+    background: #f0fdf4;
+  }
+
+  &.expanded {
+    box-shadow: $shadow-md;
+    border-color: $primary-color;
+  }
+
+  .segmentHeaderRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: inherit;
+    min-height: 72px;
+
+    .segmentMain {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+
+      .dragHandle {
+        color: #d1d5db;
+        cursor: grab;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: -2px;
+        opacity: 0.5;
+        transition: opacity 0.2s;
+        padding: 4px;
+
+        &:hover {
+          opacity: 1;
+        }
+      }
+
+      .segmentInfo {
+        .nameRow {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+
+          h4 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: $text-primary;
+          }
+
+          .conditionCount {
+            font-size: 12px;
+            color: $text-secondary;
+            background: #f3f4f6;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+          }
+        }
+      }
+    }
+  }
+
+  &.selected {
+    .segmentInfo {
+      .nameRow {
+        .checkIcon {
+          color: #10b981;
+        }
+        .conditionCount {
+          background: #dcfce7;
+          color: #15803d;
+        }
+      }
+    }
+  }
+
+  .segmentControls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .pushToggleWrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-right: 12px;
+
+      .toggleLabel {
+        font-size: 13px;
+        font-weight: 500;
+        color: $text-secondary;
+      }
+    }
+
+    .divider {
+      width: 1px;
+      height: 24px;
+      background: $border-color;
+    }
+
+    .iconButton {
+      background: transparent;
+      border: none;
+      color: $text-secondary;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      display: flex;
+      transition: all 0.2s;
+
+      &:hover {
+        background: #f1f5f9;
+        color: $text-primary;
+      }
+    }
+  }
+
+  .segmentBody {
+    background: #f8fafc;
+    border-top: 1px solid $border-color;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
+.logicGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.groupConnector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: -12px 0 -12px 24px;
+  position: relative;
+  z-index: 10;
+
+  .connectorLabel {
+    background: #fff;
+    border: 1px solid $border-color;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+  }
+
+  .connectorLine {
+    flex: 1;
+    height: 1px;
+    background: $border-color;
+  }
+}
+
+.groupContainer {
+  background: white;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  padding: 20px;
+  box-shadow: $shadow-sm;
+
+  .groupHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 12px;
+
+    .groupTitle {
+      font-size: 12px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .logicBadge {
+      background: #eff6ff;
+      color: #2563eb;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+  }
+}
+
+.conditionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.conditionOrDivider {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: #cbd5e1;
+  margin: -6px 0 6px 0;
+  position: relative;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 42%;
+    height: 1px;
+    background: #f1f5f9;
+  }
+  &::before {
+    left: 0;
+  }
+  &::after {
+    right: 0;
+  }
+}
+
+.conditionCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: $radius-sm;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: #e2e8f0;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+  }
+
+  .propertySection {
+    flex: 1;
+    .value {
+      font-weight: 600;
+      font-size: 14px;
+      color: $text-primary;
+    }
+  }
+
+  .operatorSection {
+    .operatorPill {
+      font-size: 12px;
+      background: #fff;
+      border: 1px solid $border-color;
+      padding: 4px 12px;
+      border-radius: 20px;
+      color: $text-secondary;
+      font-weight: 500;
+    }
+  }
+
+  .valuesSection {
+    flex: 1;
+    .valueTags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      .valueTag {
+        background: #eef2ff;
+        color: #4f46e5;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 6px;
+      }
+    }
+  }
+
+  .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #94a3b8;
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: block;
+  }
+}
+
+.addButtonRow {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
+  border: 2px dashed #e2e8f0;
+  border-radius: $radius-md;
+  background: #f8fafc;
+  transition: all 0.2s;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #3b82f6;
+    background: #eff6ff;
+    .addSegmentBtn {
+      color: #2563eb;
+    }
+  }
+
+  .addSegmentBtn {
+    background: transparent;
+    border: none;
+    font-weight: 600;
+    color: $text-secondary;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.contactsSection {
+  width: 100%;
+
+  .contactsSectionTitle {
+    @include typography.Body-M($font-size: 14px, $font-weight: 600);
+    color: $text-primary;
+    margin: 0 0 16px 0;
+  }
+}
+
+.contactsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid $border-color;
+  background: white;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #f8fafc;
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.contactIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #2563eb;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.contactInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.contactName {
+  @include typography.Body-M($font-size: 14px, $font-weight: 500);
+  color: $text-primary;
+  margin-bottom: 6px;
+}
+
+.contactDetails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.contactDetailItem {
+  @include typography.Body-S($font-size: 12px);
+  color: $text-secondary;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  svg {
+    width: 12px;
+    height: 12px;
+    color: #94a3b8;
+  }
+}
+
+.contactMeta {
+  @include typography.Body-XS($font-size: 11px);
+  color: #94a3b8;
+}
+
+.contactsLoading,
+.contactsError,
+.contactsEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  @include typography.Body-S;
+  color: $text-secondary;
+  gap: 12px;
+}
+
+.contactsLoading {
+  flex-direction: row;
+  gap: 12px;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loadMoreContainer {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
+  border-top: 1px solid $border-color;
+  margin-top: 8px;
+}
+
+.loadMoreButton {
+  min-width: 120px;
+}

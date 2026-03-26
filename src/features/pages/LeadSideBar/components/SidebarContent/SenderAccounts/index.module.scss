@@ -1,0 +1,287 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.senderAccounts {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 1rem;
+  padding: 0.25rem 0;
+}
+
+.senderAccountsCard {
+  background: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: theme.$Recepto-Grey-Light-300;
+    box-shadow: 0 2px 8px rgba(30, 41, 59, 0.06);
+  }
+
+  &:focus-within {
+    outline: 2px solid theme.$Recepto-Brand-500;
+    outline-offset: 2px;
+  }
+
+  &.senderAccountsCardExpanded {
+    border-color: theme.$Recepto-Grey-Light-300;
+  }
+}
+
+.senderAccountsCardHeader {
+  height: 56px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 12px;
+  overflow: hidden;
+}
+
+.senderAccountsCardHeaderDropdown {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: theme.$Recepto-Grey-Light-700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.5);
+    color: theme.$Recepto-Grey-Light-900;
+  }
+}
+
+.senderAccountsCardBody {
+  padding: 0 1rem 1rem;
+  margin-top: -24px;
+  position: relative;
+}
+
+.senderAccountsCardAvatarWrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid theme.$Recepto-Base-White;
+  box-shadow: 0 0 0 1px theme.$Recepto-Grey-Light-200;
+  flex-shrink: 0;
+  background: theme.$Recepto-Grey-Light-100;
+
+  > div {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+}
+
+.senderAccountsCardNameRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.senderAccountsCardName {
+  @include typography.Heading-Title-S;
+  color: theme.$Recepto-Grey-Light-900;
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.senderAccountsCardChannelTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: theme.$Recepto-Grey-Light-100;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  @include typography.Tag-S;
+  color: theme.$Recepto-Grey-Light-800;
+  font-weight: 500;
+  font-size: 0.6875rem;
+}
+
+.senderAccountsCardChannelTagIcon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.senderAccountsCardChannelTagCount {
+  white-space: nowrap;
+}
+
+.senderAccountsCardEmailSignatureBtn {
+  @include typography.Body-S;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 6px;
+  background: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Light-800;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-100;
+    border-color: theme.$Recepto-Grey-Light-400;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px theme.$Recepto-Brand-500;
+  }
+}
+
+.senderAccountsCardDetail {
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.senderAccountsCardDetailSection {
+  margin-bottom: 12px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.senderAccountsCardDetailSectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.senderAccountsCardDetailSectionIcon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.senderAccountsCardDetailSectionLabel {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-600;
+  font-weight: 600;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.senderAccountsCardDetailList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.senderAccountsCardDetailEmailRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: theme.$Recepto-Grey-Light-50;
+  border-radius: 6px;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+}
+
+.senderAccountsCardDetailEmail {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-800;
+  font-size: 0.8125rem;
+  word-break: break-all;
+  flex: 1;
+  min-width: 0;
+}
+
+.senderAccountsCardDetailEmailSignatureBtn {
+  @include typography.Body-S;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 6px;
+  background: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Light-800;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-100;
+    border-color: theme.$Recepto-Grey-Light-400;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px theme.$Recepto-Brand-500;
+  }
+}
+
+.senderAccountsCardDetailLinkedIn {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-800;
+  font-size: 0.8125rem;
+  padding: 6px 10px;
+  background: theme.$Recepto-Grey-Light-50;
+  border-radius: 6px;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+}
+
+.senderAccountsCardDetailEmpty {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-500;
+  font-size: 0.8125rem;
+  padding: 4px 0;
+}
+
+.senderAccountsEmpty {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-500;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.senderAccountsLoading {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: theme.$Recepto-Grey-Light-500;
+}

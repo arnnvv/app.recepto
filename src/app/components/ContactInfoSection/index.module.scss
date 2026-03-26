@@ -1,0 +1,27 @@
+@use "@theme" as theme;
+
+.contactInfoSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  &ProfileItem {
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &ProfileItemHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  &ProfileItemContentTitle {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #8e97ab;
+  }
+}

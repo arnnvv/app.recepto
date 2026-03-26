@@ -1,0 +1,27 @@
+@use "@theme" as theme;
+
+.infused-contact-details {
+  padding: 1rem;
+  background: #f9fafb;
+  border-radius: 8px;
+
+  &Body {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 1rem 1rem;
+
+    &.loader {
+      gap: 0rem;
+    }
+  }
+
+  &ContactInfo {
+    width: 100%;
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

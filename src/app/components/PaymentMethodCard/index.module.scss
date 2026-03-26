@@ -1,0 +1,157 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.paymentMethodCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: theme.$Recepto-Brand-200;
+  }
+}
+
+.cardInfo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: theme.$Recepto-Grey-Light-50;
+  border-radius: 8px;
+  color: theme.$Recepto-Grey-Light-600;
+}
+
+.cardDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cardBrand {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-900;
+  font-weight: 600;
+}
+
+.cardExpiry {
+  @include typography.Tag-M;
+  color: theme.$Recepto-Grey-Light-600;
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.defaultBadge {
+  @include typography.Tag-M;
+  background: theme.$Recepto-Brand-100;
+  color: theme.$Recepto-Brand-700;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.deleteBtn {
+  background: none;
+  border: none;
+  color: theme.$Recepto-Grey-Light-400;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: theme.$Recepto-Error-50;
+    color: theme.$Recepto-Error-500;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+// Menu styles
+.menuContainer {
+  position: relative;
+}
+
+.menuButton {
+  background: none;
+  border: none;
+  color: theme.$Recepto-Grey-Light-400;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: theme.$Recepto-Grey-Light-50;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.menuDropdown {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: theme.$Recepto-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 0.5rem 0;
+  min-width: 150px;
+  z-index: 10;
+}
+
+.menuItem {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  cursor: pointer;
+  color: theme.$Recepto-Grey-Light-700;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: theme.$Recepto-Grey-Light-50;
+    color: theme.$Recepto-Grey-Light-900;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &.menuItemDanger {
+    color: theme.$Recepto-Error-600;
+
+    &:hover:not(:disabled) {
+      background: theme.$Recepto-Error-50;
+      color: theme.$Recepto-Error-700;
+    }
+  }
+}

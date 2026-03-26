@@ -1,0 +1,546 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+// Clean business-focused design
+.leadsPopulationPending {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 80vh;
+  padding: 48px 24px;
+  margin-top: 1rem;
+  border: 0.67px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+  gap: 40px;
+  background: theme.$Recepto-Base-White;
+
+  // Header with Progress (Horizontal Layout)
+  &Header {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    width: 100%;
+    max-width: 900px;
+    background: theme.$Recepto-Base-White;
+    border-radius: 12px;
+    padding: 32px;
+    border: 1px solid theme.$Recepto-Grey-Dark-100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+    &Content {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex: 1;
+    }
+
+    &Icon {
+      flex-shrink: 0;
+      img {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+      }
+    }
+
+    &Text {
+      flex: 1;
+    }
+
+    &Title {
+      @include typography.Heading-Title-L;
+      color: theme.$Recepto-Grey-Dark-800;
+      margin: 0 0 8px 0;
+      font-weight: 600;
+    }
+
+    &Description {
+      @include typography.Body-S;
+      color: theme.$Recepto-Grey-Dark-600;
+      margin: 0;
+      line-height: 1.5;
+    }
+  }
+
+  // Progress Bar (Compact)
+  &Progress {
+    flex-shrink: 0;
+    width: 300px;
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid theme.$Recepto-Grey-Dark-100;
+
+    &Header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    &Label {
+      @include typography.Tag-M;
+      color: theme.$Recepto-Grey-Dark-700;
+      font-weight: 600;
+    }
+
+    &Percent {
+      @include typography.Heading-Title-XS;
+      color: theme.$Recepto-Brand-600;
+      font-weight: 700;
+    }
+
+    &Bar {
+      height: 6px;
+      background: theme.$Recepto-Grey-Dark-100;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    &Fill {
+      height: 100%;
+      background: theme.$Recepto-Brand-500;
+      border-radius: 3px;
+      transition: width 0.8s ease;
+    }
+
+    &Status {
+      @include typography.Tag-S;
+      color: theme.$Recepto-Grey-Dark-600;
+      text-align: center;
+      font-style: italic;
+    }
+  }
+
+  // Process Steps
+  &Steps {
+    width: 100%;
+    max-width: 800px;
+
+    &Title {
+      @include typography.Heading-Title-XS;
+      color: theme.$Recepto-Grey-Dark-800;
+      margin: 0 0 24px 0;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    &List {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+  }
+
+  &Step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    background: theme.$Recepto-Base-White;
+    border-radius: 8px;
+    border: 1px solid theme.$Recepto-Grey-Dark-100;
+    transition: all 0.3s ease;
+
+    &Completed {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    &Active {
+      border-color: theme.$Recepto-Brand-500;
+      background: #eff6ff;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+    }
+
+    &Icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+
+      .leadsPopulationPendingStepCompleted & {
+        background: #10b981;
+        color: white;
+      }
+
+      .leadsPopulationPendingStepActive & {
+        background: theme.$Recepto-Brand-500;
+        color: white;
+      }
+
+      .leadsPopulationPendingStep:not(.leadsPopulationPendingStepCompleted):not(.leadsPopulationPendingStepActive) & {
+        background: theme.$Recepto-Grey-Dark-100;
+        color: theme.$Recepto-Grey-Dark-400;
+      }
+    }
+
+    &IconPulse {
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    &Content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    &Title {
+      @include typography.Body-M;
+      color: theme.$Recepto-Grey-Dark-800;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    &Description {
+      @include typography.Body-S;
+      color: theme.$Recepto-Grey-Dark-600;
+      margin: 0;
+      line-height: 1.4;
+    }
+  }
+
+  // Live Lead Discovery
+  &Leads {
+    width: 100%;
+    max-width: 800px;
+
+    &Header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    &Title {
+      @include typography.Heading-Title-XS;
+      color: theme.$Recepto-Grey-Dark-800;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    &Tags {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    &Tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: theme.$Recepto-Brand-50;
+      border: 1px solid theme.$Recepto-Brand-200;
+      border-radius: 20px;
+      color: theme.$Recepto-Brand-700;
+    }
+
+    &IconBox {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 0.5rem;
+      flex-shrink: 0;
+
+      &Blue {
+        background-color: #dbeafe;
+        color: #3b82f6;
+      }
+    }
+
+    &TagNumber {
+      @include typography.Body-M;
+      font-weight: 700;
+      color: theme.$Recepto-Brand-700;
+    }
+
+    &TagLabel {
+      @include typography.Tag-S;
+      color: theme.$Recepto-Brand-600;
+    }
+
+    &Scroll {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      mask: linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%);
+      -webkit-mask: linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%);
+    }
+
+    &Track {
+      display: flex;
+      gap: 16px;
+      animation: scrollLeads 30s linear infinite;
+      width: max-content;
+    }
+  }
+
+  &LeadCard {
+    background: theme.$Recepto-Base-White;
+    border: 1px solid theme.$Recepto-Grey-Dark-100;
+    border-radius: 8px;
+    padding: 16px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    flex-shrink: 0;
+    width: 280px;
+    min-height: 120px;
+
+    &Visible {
+      opacity: 1;
+      transform: translateY(0);
+      animation: cardAppear 0.6s ease-out;
+    }
+
+    &Header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    &Avatar {
+      position: relative;
+      flex-shrink: 0;
+
+      &Blurred {
+        filter: blur(2px);
+        opacity: 0.7;
+      }
+    }
+
+    &AvatarPlaceholder {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: theme.$Recepto-Brand-500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    &AvatarInitials {
+      @include typography.Tag-M;
+      color: white;
+      font-weight: 600;
+    }
+
+    &AvatarImage {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      position: relative;
+      z-index: 2;
+    }
+
+    &Info {
+      flex: 1;
+    }
+
+    &Company {
+      @include typography.Body-S;
+      color: theme.$Recepto-Grey-Dark-800;
+      font-weight: 600;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+    }
+
+    &CompanyFirst {
+      color: theme.$Recepto-Grey-Dark-800;
+      font-weight: 600;
+    }
+
+    &CompanyBlurred {
+      color: theme.$Recepto-Grey-Dark-800;
+      font-weight: 600;
+      filter: blur(2px);
+      opacity: 0.6;
+      background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.1) 50%, transparent 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    &Industry {
+      @include typography.Tag-S;
+      color: theme.$Recepto-Grey-Dark-600;
+      margin: 0;
+    }
+
+    &Match {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid theme.$Recepto-Grey-Dark-100;
+    }
+
+    &MatchLabel {
+      @include typography.Tag-S;
+      color: theme.$Recepto-Grey-Dark-600;
+    }
+
+    &MatchValue {
+      @include typography.Body-S;
+      color: theme.$Recepto-Brand-600;
+      font-weight: 600;
+    }
+  }
+
+  // Compact Notification (Top)
+  &Notification {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: theme.$Recepto-Warning-100;
+    border-radius: 6px;
+    max-width: 800px;
+    width: 100%;
+
+    &Icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f59e0b;
+      border-radius: 4px;
+      color: white;
+    }
+
+    &Content {
+      flex: 1;
+    }
+
+    &Text {
+      @include typography.Tag-M;
+      color: #92400e;
+      margin: 0;
+      font-weight: 500;
+    }
+  }
+}
+
+// Minimal variant
+.leadsPopulationPendingMinimal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 400px;
+  padding: 40px 24px;
+  gap: 20px;
+  background: theme.$Recepto-Base-White;
+
+  &Icon {
+    img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+    }
+  }
+
+  &Title {
+    @include typography.Heading-Title-S;
+    color: theme.$Recepto-Grey-Dark-800;
+    margin: 0;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  &Description {
+    @include typography.Body-M;
+    color: theme.$Recepto-Grey-Dark-600;
+    margin: 0;
+    text-align: center;
+    max-width: 400px;
+    line-height: 1.5;
+  }
+
+  &Progress {
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    &Bar {
+      height: 4px;
+      background: theme.$Recepto-Grey-Dark-100;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    &Fill {
+      height: 100%;
+      background: theme.$Recepto-Brand-500;
+      border-radius: 2px;
+      transition: width 0.6s ease;
+    }
+
+    &Text {
+      @include typography.Tag-M;
+      color: theme.$Recepto-Brand-600;
+      font-weight: 600;
+      text-align: center;
+    }
+  }
+}
+
+// Business-focused animations
+
+@keyframes cardAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes scrollLeads {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

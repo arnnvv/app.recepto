@@ -1,0 +1,100 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+@keyframes defaultEdgeRevealKeyframes {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.defaultEdgeReveal {
+  animation: defaultEdgeRevealKeyframes 0.22s ease-out backwards;
+}
+
+.defaultEdgeLabelReveal {
+  animation: defaultEdgeRevealKeyframes 0.22s ease-out backwards;
+}
+
+.defaultEdgeLabelContainer {
+  position: absolute;
+  pointer-events: all;
+}
+
+.defaultEdgeLabel {
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  background-color: #e5e5e5;
+  border: none;
+  @include typography.Tag-L;
+  color: #555555;
+  white-space: nowrap;
+}
+
+.defaultEdgeAddButtonContainer {
+  position: absolute;
+  pointer-events: all;
+}
+
+.defaultEdgeAddButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: theme.$Recepto-Grey-Light-100;
+  border: none;
+  cursor: pointer;
+  color: theme.$Recepto-Grey-Dark-900;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-200;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.defaultEdgeDeleteButtonContainer {
+  position: absolute;
+  pointer-events: all;
+}
+
+.defaultEdgeDeleteButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-400;
+  cursor: pointer;
+  color: theme.$Recepto-Error-500;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+    background-color: theme.$Recepto-Error-50;
+    border-color: theme.$Recepto-Error-200;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}

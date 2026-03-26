@@ -1,0 +1,41 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.emailCell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon {
+  flex-shrink: 0;
+  color: theme.$Recepto-Grey-Light-600;
+
+  &.gmail {
+    color: #ea4335;
+  }
+
+  &.outlook {
+    color: #0078d4;
+  }
+
+  &.generic {
+    color: theme.$Recepto-Brand-600;
+  }
+}
+
+.email {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-800;
+}
+
+.externalIcon {
+  flex-shrink: 0;
+  color: theme.$Recepto-Grey-Light-400;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  .emailCell:hover & {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,52 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.previewCell {
+  min-width: 280px;
+  max-width: 320px;
+  position: relative;
+
+  .link {
+    @include typography.Body-S;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: theme.$Recepto-Brand-600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: theme.$Recepto-Brand-700;
+    }
+  }
+
+  .fallbackLink {
+    @include typography.Body-S;
+    display: none;
+    align-items: center;
+    gap: 0.25rem;
+    color: theme.$Recepto-Brand-600;
+    text-decoration: none;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    opacity: 0.7;
+
+    &:hover {
+      color: theme.$Recepto-Brand-700;
+    }
+  }
+
+  .errorHint {
+    @include typography.Tag-M;
+    display: block;
+    color: theme.$Recepto-Grey-Light-500;
+    margin-top: 0.25rem;
+    font-style: italic;
+  }
+
+  // Show fallback if badge is not visible or failed
+  &:has(.LI-profile-badge:empty) .fallbackLink,
+  &:has(.LI-profile-badge:not(:has(*))) .fallbackLink {
+    display: inline-flex;
+  }
+}

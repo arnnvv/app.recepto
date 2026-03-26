@@ -1,0 +1,87 @@
+.orbContainer {
+  position: relative;
+  display: inline-block;
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: transparent;
+  min-width: 24px;
+  min-height: 24px;
+  /* Make sure container doesn't collapse if size isn't strictly set */
+  aspect-ratio: 1 / 1;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  transform: translateZ(0); /* Force stacking context and clipping on safari */
+}
+
+.orbRing {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+
+  // Sleek linear-gradient halo, masked to ring only
+  background: linear-gradient(
+    135deg,
+    rgba(var(--c1-rgb), 1) 0%,
+    rgba(var(--c2-rgb), 1) 35%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(var(--c3-rgb), 1) 70%,
+    rgba(var(--c1-rgb), 1) 100%
+  );
+
+  // Mask to show only a thin ring
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+
+  // Soft bloom + crisp edge
+  filter: drop-shadow(0 0 10px rgba(var(--c2-rgb), 0.28));
+  opacity: 0.95;
+  animation: orbRingRotate 2s linear infinite;
+}
+
+.orbSpinner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  animation: orbRotate 2s linear infinite;
+
+  // Keep a faint glass edge so the orb reads well on light backgrounds
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.25) inset,
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+@keyframes orbRingRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbRotate {
+  0% {
+    transform: rotate(90deg);
+    box-shadow:
+      0 10px 20px 0 rgba(255, 255, 255, 1) inset,
+      0 20px 30px 0 rgba(var(--c1-rgb), 1) inset,
+      0 60px 60px 0 rgba(var(--c2-rgb), 1) inset;
+  }
+  50% {
+    transform: rotate(270deg);
+    box-shadow:
+      0 10px 20px 0 rgba(255, 255, 255, 1) inset,
+      0 20px 10px 0 rgba(var(--c2-rgb), 1) inset,
+      0 40px 60px 0 rgba(var(--c3-rgb), 1) inset;
+  }
+  100% {
+    transform: rotate(450deg);
+    box-shadow:
+      0 10px 20px 0 rgba(255, 255, 255, 1) inset,
+      0 20px 30px 0 rgba(var(--c1-rgb), 1) inset,
+      0 60px 60px 0 rgba(var(--c2-rgb), 1) inset;
+  }
+}

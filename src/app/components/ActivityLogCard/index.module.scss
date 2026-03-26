@@ -1,0 +1,342 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+// === Modern Elegant ActivityLogCard Styles ===
+
+.logCard {
+  display: flex;
+  gap: 1.5rem;
+  position: relative;
+  margin-bottom: 1rem;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+
+  &.isLast {
+    margin-bottom: 0;
+  }
+
+  &.isExpandable {
+    cursor: pointer;
+
+    &:hover .expandIcon {
+      color: theme.$Recepto-Brand-600;
+    }
+  }
+
+  &.isExpanded .expandIcon {
+    transform: rotate(180deg);
+    color: theme.$Recepto-Brand-600;
+  }
+}
+
+// Timeline (Simplified to just be a container for the icon, or removed if handled by parent)
+// The parent CreditHistory already handles the main timeline line, so this might be redundant
+// or it might be a visual connector within the card itself.
+// Given the context of "Activity Details", this is likely INSIDE the expanded view.
+// In the expanded view, we don't strictly need a vertical timeline line unless it connects sub-items.
+// Let's keep it simple.
+.timeline {
+  display: none; // Hiding it for now as this card usually sits inside the expanded view which is already "inside" a timeline item
+}
+
+// Card Content - The main container
+.cardContent {
+  flex: 1;
+  background: theme.$Recepto-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  position: relative;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: theme.$Recepto-Grey-Light-300;
+  }
+
+  .logCard.isExpandable & {
+    padding: 0.875rem 1.25rem;
+  }
+
+  .logCard.isExpandable.isExpanded & {
+    padding: 1rem 1.25rem;
+  }
+}
+
+// Header
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-100;
+
+  .logCard.isExpandable:not(.isExpanded) & {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .logCard.isExpandable.isExpanded & {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.expandIcon {
+  color: theme.$Recepto-Grey-Light-400;
+  transition: transform 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+.titleGroup {
+  flex: 1;
+}
+
+.title {
+  @include typography.Heading-Title-XS;
+  font-size: 1rem;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Light-900;
+  margin: 0 0 0.25rem 0;
+}
+
+.subtitle {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Grey-Light-500;
+  margin: 0;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+// Badges
+.creditsBadge {
+  @include typography.Tag-M;
+  font-family: "JetBrains Mono", monospace;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.75rem;
+
+  &.positive {
+    background: theme.$Recepto-Success-50;
+    color: theme.$Recepto-Success-700;
+    border: 1px solid theme.$Recepto-Success-200;
+  }
+
+  &.negative {
+    background: theme.$Recepto-Grey-Light-50;
+    color: theme.$Recepto-Grey-Light-700;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+  }
+}
+
+// Description
+.description {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-700;
+  line-height: 1.5;
+  margin: 0 0 0.75rem 0;
+  font-size: 0.875rem;
+}
+
+// Action Pills
+.actionBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-weight: 500;
+  font-size: 0.75rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0.02em;
+
+  // Modern subtle variations
+  &.badge-success {
+    background: theme.$Recepto-Success-50;
+    color: theme.$Recepto-Success-700;
+    border: 1px solid theme.$Recepto-Success-200;
+  }
+
+  &.badge-info {
+    background: theme.$Recepto-Brand-50;
+    color: theme.$Recepto-Brand-700;
+    border: 1px solid theme.$Recepto-Brand-200;
+  }
+
+  &.badge-secondary {
+    background: theme.$Recepto-Grey-Light-50;
+    color: theme.$Recepto-Grey-Light-600;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+  }
+}
+
+// Metadata / Details
+.metadataSection {
+  background: theme.$Recepto-Grey-Light-25;
+  border: 1px solid theme.$Recepto-Grey-Light-100;
+  border-radius: 8px;
+  overflow: hidden; // Keep corners clean
+}
+
+.metadataTitle {
+  @include typography.Heading-Title-XS;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: theme.$Recepto-Grey-Light-500;
+  padding: 0.75rem 1rem;
+  margin: 0;
+  background: theme.$Recepto-Grey-Light-50;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-100;
+}
+
+.metadataGrid {
+  padding: 0.5rem 0;
+}
+
+.metadataItem {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+
+  &:not(:last-child) {
+    border-bottom: 1px dashed theme.$Recepto-Grey-Light-100;
+  }
+}
+
+.metadataKey {
+  color: theme.$Recepto-Grey-Light-500;
+  font-weight: 500;
+}
+
+.metadataValue {
+  color: theme.$Recepto-Grey-Light-900;
+  font-family: "JetBrains Mono", monospace; // Data looks good in mono
+  font-size: 0.8rem;
+}
+
+.valueContent {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+// Visual metadata: CTA Overview (email, phone, linkedin chips)
+.ctaOverview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ctaOverviewChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  background: theme.$Recepto-Grey-Light-50;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  @include typography.Body-XS;
+}
+
+.ctaOverviewIcon {
+  color: theme.$Recepto-Grey-Light-500;
+  flex-shrink: 0;
+}
+
+.ctaOverviewLabel {
+  color: theme.$Recepto-Grey-Light-600;
+}
+
+.ctaOverviewCount {
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Light-800;
+}
+
+// Visual metadata: Credits Overview (used, saved, discount stats)
+.creditsOverview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.creditsOverviewStat {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.creditsOverviewStatLabel {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Grey-Light-500;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.creditsOverviewStatValue {
+  @include typography.Heading-Title-XS($font-weight: 600);
+  color: theme.$Recepto-Grey-Light-800;
+}
+
+.creditsOverviewDiscount {
+  color: theme.$Recepto-Success-600;
+}
+
+// CTA Button - Outline style for elegance
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 0.5rem 1rem;
+  background: white;
+  color: theme.$Recepto-Brand-600;
+  border: 1px solid theme.$Recepto-Brand-200;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: theme.$Recepto-Brand-50;
+    border-color: theme.$Recepto-Brand-300;
+    color: theme.$Recepto-Brand-700;
+  }
+}
+
+// Mobile check
+@media (max-width: 640px) {
+  .header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .metadataItem {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .metadataKey {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+  }
+}

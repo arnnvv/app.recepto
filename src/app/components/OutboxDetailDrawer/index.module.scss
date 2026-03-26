@@ -1,0 +1,2133 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+// Shimmer animation keyframes
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@mixin shimmer-base {
+  background: linear-gradient(
+    90deg,
+    theme.$Recepto-Grey-Light-50 0%,
+    theme.$Recepto-Grey-Light-100 50%,
+    theme.$Recepto-Grey-Light-50 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+.outboxDetailDrawerOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.outboxDetailDrawer {
+  width: 70%;
+  max-width: 70%;
+  height: 100%;
+  background: theme.$Recepto-Base-White;
+  display: flex;
+  flex-direction: row;
+  animation: slideIn 0.3s ease-out;
+  overflow: hidden;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.15);
+
+  &ViewLeadButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: theme.$Recepto-Brand-700;
+    cursor: pointer;
+    line-height: 1;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: 1px solid theme.$Recepto-Brand-300;
+    background: theme.$Recepto-Brand-50;
+    padding: 5px 9px;
+    border-radius: 999px;
+
+    &:hover {
+      background: theme.$Recepto-Brand-100;
+      border-color: theme.$Recepto-Brand-400;
+      color: theme.$Recepto-Brand-800;
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid theme.$Recepto-Brand-400;
+      outline-offset: 2px;
+    }
+  }
+
+  &ViewLeadButtonText {
+    @include typography.Body-XS($font-size: 11px, $font-weight: 700);
+    letter-spacing: 0.01em;
+  }
+
+  &CompanyNameValueWrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &CompanyNameValueText {
+    @include typography.Body-S($font-size: 12px, $font-weight: 500);
+    color: #111827;
+    min-width: 0;
+    flex: 1;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    padding-top: 1px;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+// Left Panel - Profile Card
+.outboxDetailDrawerLeftPanel {
+  width: 420px;
+  min-width: 420px;
+  height: 100%;
+  background: theme.$Recepto-Base-White;
+  border-right: 1px solid theme.$Recepto-Grey-Light-200;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: theme.$Recepto-Grey-Light-300;
+    border-radius: 3px;
+  }
+}
+
+.outboxDetailDrawerProfileCard {
+  display: flex;
+  flex-direction: column;
+  background: theme.$Recepto-Base-White;
+  width: 100%;
+  padding: 20px;
+}
+
+.outboxDetailDrawerHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.outboxDetailDrawerHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.outboxDetailDrawerProfilePicture {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.outboxDetailDrawerAvatarImage {
+  width: 48px !important;
+  height: 48px !important;
+  font-size: 1.125rem !important;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.outboxDetailDrawerProfileCheckmark {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  background: theme.$Recepto-Base-White;
+  border-radius: 50%;
+  border: 2px solid theme.$Recepto-Base-White;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.outboxDetailDrawerHeaderInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.outboxDetailDrawerName {
+  @include typography.Heading-Title-L($font-size: 14px, $line-height: 20px, $font-weight: 500);
+  color: #111827;
+  margin: 0;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.outboxDetailDrawerCompany {
+  @include typography.Body-S($font-size: 10px, $font-weight: 500);
+  color: #9ca3af;
+  margin: 0;
+  text-align: left;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.outboxDetailDrawerDesignation {
+  @include typography.Body-XS($font-size: 11px);
+  color: #6b7280;
+  margin: 0;
+  text-align: left;
+}
+
+.outboxDetailDrawerContactButtons {
+  display: flex;
+  flex-shrink: 0;
+  margin-right: -6px;
+}
+
+.outboxDetailDrawerContactIconButton {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f4f6;
+  border: 2px solid theme.$Recepto-Base-White;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-left: -6px;
+  position: relative;
+
+  svg,
+  img {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+
+  svg {
+    color: #6366f1;
+  }
+
+  &:first-child {
+    margin-left: 0;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  &:hover {
+    background: #e5e7eb;
+    transform: scale(1.08);
+    z-index: 10;
+  }
+
+  &:active {
+    transform: scale(1.02);
+  }
+}
+
+.outboxDetailDrawerOverview {
+  padding: 0 0 12px;
+}
+
+.outboxDetailDrawerFieldRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: 14px;
+  padding-top: 6px;
+
+  &:first-child {
+    margin-top: 8px;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.outboxDetailDrawerFieldLabelGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.outboxDetailDrawerFieldIcon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    color: #9ca3af;
+  }
+}
+
+.outboxDetailDrawerFieldLabel {
+  @include typography.Body-S($font-size: 11px, $font-weight: 500);
+  color: #6b7280;
+  flex: 0 0 auto;
+  min-width: 110px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-top: 1px;
+  white-space: nowrap;
+}
+
+.outboxDetailDrawerFieldValue {
+  @include typography.Body-S($font-size: 12px, $font-weight: 500);
+  color: #111827;
+  text-align: left;
+  flex: 1;
+  word-break: break-word;
+  padding-top: 1px;
+}
+
+.outboxDetailDrawerPlayValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.outboxDetailDrawerPlayIconBadge {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.outboxDetailDrawerPlayIcon {
+  color: #ffffff;
+}
+
+.outboxDetailDrawerTagsValue {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.outboxDetailDrawerTagChip {
+  display: inline-flex;
+  align-items: center;
+}
+
+.outboxDetailDrawerTagText {
+  @include typography.Body-S($font-size: 12px, $font-weight: 500);
+  color: #111827;
+}
+
+.outboxDetailDrawerTagDot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: theme.$Recepto-Grey-Light-500;
+  display: inline-block;
+  margin-left: 6px;
+  margin-right: 2px;
+}
+
+.outboxDetailDrawerFieldRowMultiline {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: 14px;
+  padding: 0 2px;
+  min-width: 0;
+  width: 100%;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.outboxDetailDrawerFieldRowHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+}
+
+.outboxDetailDrawerFieldValueMultiline {
+  @include typography.Body-S($font-size: 12px, $font-weight: 500);
+  color: #111827;
+  line-height: 1.55;
+  margin: 0;
+  padding: 0;
+  padding-top: 1px;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+  max-width: 100%;
+  min-width: 0;
+  flex: 1;
+
+  // Style for links
+  :global(.intent-summary-link) {
+    color: theme.$Recepto-Brand-500;
+    text-decoration: none;
+    border-bottom: 1px solid theme.$Recepto-Brand-200;
+    transition: all 0.2s ease;
+    font-weight: 600;
+
+    &:hover {
+      color: theme.$Recepto-Brand-600;
+      border-bottom-color: theme.$Recepto-Brand-400;
+    }
+
+    &:visited {
+      color: theme.$Recepto-Brand-600;
+    }
+  }
+
+  // Ensure all child elements respect overflow
+  * {
+    max-width: 100%;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+}
+
+.outboxDetailDrawerContactInfo,
+.outboxDetailDrawerCompanyInfo {
+  padding: 10px 0;
+}
+
+.outboxDetailDrawerCompanyInfo {
+  padding-bottom: 10px;
+}
+
+.outboxDetailDrawerSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  @include typography.Body-S($font-size: 11px, $font-weight: 500);
+  color: #111827;
+  padding: 8px 10px;
+  margin: 0 -10px 4px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s ease;
+  border-radius: 6px;
+
+  &:hover {
+    background: #f9fafb;
+  }
+
+  svg:first-child {
+    width: 13px;
+    height: 13px;
+    color: #111827;
+  }
+}
+
+.outboxDetailDrawerSectionHeaderCentered {
+  justify-content: space-between !important;
+  gap: 8px;
+  @include typography.Body-S($font-size: 11px, $font-weight: 500);
+  color: theme.$Recepto-Grey-Dark-600;
+  padding: 8px 20px;
+  margin: 0 -20px 6px;
+  border-top: 1px solid theme.$Recepto-Grey-Dark-200;
+  border-bottom: 1px solid theme.$Recepto-Grey-Dark-200;
+  border-radius: 0;
+  background: theme.$Recepto-Grey-Dark-50;
+  position: relative;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Dark-100;
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+    color: #9ca3af;
+    flex-shrink: 0;
+  }
+
+  span {
+    white-space: nowrap;
+    font-family: "JetBrains Mono", monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+}
+
+.outboxDetailDrawerSectionHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.outboxDetailDrawerSectionHeaderChevron {
+  width: 16px;
+  height: 16px;
+  color: #6b7280;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+
+  &Expanded {
+    transform: rotate(180deg);
+  }
+}
+
+.outboxDetailDrawerContactDetailsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-top: 0;
+}
+
+.outboxDetailDrawerContactRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: 14px;
+  padding: 0 2px;
+  width: 100%;
+
+  &:first-child {
+    margin-top: 8px;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.outboxDetailDrawerContactLink {
+  @include typography.Body-S($font-size: 12px, $font-weight: 500);
+  color: #111827;
+  text-align: left;
+  flex: 1;
+  word-break: break-word;
+  padding-top: 1px;
+  text-decoration: none;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: #4c7ce5;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  &:visited {
+    color: #111827;
+
+    &:hover {
+      color: #4c7ce5;
+    }
+  }
+}
+
+.outboxDetailDrawerContactRowCopy {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+  margin-left: 8px;
+  margin-top: 1px;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  img {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.outboxDetailDrawerContactEmpty {
+  padding: 8px 2px;
+  @include typography.Body-XS($font-size: 11px);
+  color: theme.$Recepto-Grey-Light-600;
+}
+
+// Right Panel - Thread/Chat
+.outboxDetailDrawerRightPanel {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: theme.$Recepto-Base-White;
+  overflow: visible;
+}
+
+.outboxDetailDrawerHeaderClose {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: theme.$Recepto-Base-White;
+  border: 1.2px solid theme.$Recepto-Grey-Dark-200;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+    color: theme.$Recepto-Grey-Dark-900;
+  }
+
+  &:hover {
+    background: theme.$Recepto-Grey-Dark-50;
+    border-color: theme.$Recepto-Grey-Dark-200;
+  }
+}
+
+.outboxDetailDrawerThreadHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+  background: theme.$Recepto-Base-White;
+}
+
+.outboxDetailDrawerThreadTitle {
+  @include typography.Heading-Title-S($font-size: 18px, $font-weight: 600);
+  color: #111827;
+  margin: 0;
+}
+
+.outboxDetailDrawerThreadActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.outboxDetailDrawerThreadNavGroup {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.outboxDetailDrawerThreadNavBtn {
+  display: flex;
+  padding: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1.2px solid theme.$Recepto-Grey-Dark-200;
+  background: theme.$Recepto-Base-White;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+
+  &:first-child {
+    border-top-left-radius: 0.5rem;
+    border-bottom-left-radius: 0.5rem;
+    border-right-width: 0.6px;
+  }
+
+  &:last-child {
+    border-top-right-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+    border-left-width: 0.6px;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: theme.$Recepto-Grey-Dark-50;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &Icon {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+}
+
+.outboxDetailDrawerThreadAction {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  background: theme.$Recepto-Base-White;
+  cursor: pointer;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    color: theme.$Recepto-Grey-Dark-600;
+  }
+
+  &:hover {
+    border-color: theme.$Recepto-Grey-Light-400;
+  }
+}
+
+.outboxDetailDrawerMessages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 24px;
+  background: theme.$Recepto-Base-White;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: theme.$Recepto-Grey-Light-300;
+    border-radius: 3px;
+  }
+}
+
+.outboxDetailDrawerActivityPlaceholder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  color: theme.$Recepto-Grey-Light-600;
+  @include typography.Body-S($font-size: 14px);
+  background: #f7f8fb;
+}
+
+.outboxDetailDrawerEmptyState {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  text-align: center;
+}
+
+.outboxDetailDrawerEmptyStateImage {
+  width: 450px;
+  height: auto;
+  max-width: 100%;
+  margin-bottom: 24px;
+  object-fit: contain;
+}
+
+.outboxDetailDrawerEmptyStateText {
+  @include typography.Body-S($font-size: 14px);
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0;
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+// Shimmer styles
+.outboxDetailDrawerShimmer {
+  @include shimmer-base;
+}
+
+.outboxDetailDrawerShimmerAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  @include shimmer-base;
+}
+
+.outboxDetailDrawerShimmerName {
+  height: 20px;
+  width: 180px;
+  border-radius: 4px;
+  @include shimmer-base;
+  margin-bottom: 8px;
+}
+
+.outboxDetailDrawerShimmerCompany {
+  height: 16px;
+  width: 140px;
+  border-radius: 4px;
+  @include shimmer-base;
+}
+
+.outboxDetailDrawerShimmerFieldRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.outboxDetailDrawerShimmerFieldIcon {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  @include shimmer-base;
+  flex-shrink: 0;
+}
+
+.outboxDetailDrawerShimmerFieldLabel {
+  height: 14px;
+  width: 100px;
+  border-radius: 4px;
+  @include shimmer-base;
+  flex-shrink: 0;
+}
+
+.outboxDetailDrawerShimmerFieldValue {
+  height: 14px;
+  width: 120px;
+  border-radius: 4px;
+  @include shimmer-base;
+  flex: 1;
+}
+
+.outboxDetailDrawerShimmerSectionHeader {
+  height: 36px;
+  width: 100%;
+  border-radius: 4px;
+  @include shimmer-base;
+  margin-bottom: 12px;
+}
+
+.outboxDetailDrawerShimmerMessage {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.outboxDetailDrawerShimmerMessageAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  @include shimmer-base;
+  flex-shrink: 0;
+}
+
+.outboxDetailDrawerShimmerMessageBubble {
+  flex: 1;
+  max-width: 520px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  @include shimmer-base;
+  min-height: 60px;
+}
+
+.outboxDetailDrawerShimmerMessageLine {
+  height: 12px;
+  border-radius: 4px;
+  @include shimmer-base;
+  margin-bottom: 8px;
+
+  &:last-child {
+    margin-bottom: 0;
+    width: 60%;
+  }
+}
+
+.outboxDetailDrawerEmailCard {
+  background: theme.$Recepto-Base-White;
+  border-radius: 12px;
+  margin: 16px 0;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  max-width: 100%;
+}
+
+.outboxDetailDrawerEmailHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.outboxDetailDrawerEmailHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.outboxDetailDrawerEmailIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.outboxDetailDrawerEmailTo {
+  @include typography.Body-S($font-size: 12px, $font-weight: 500);
+  color: #111827;
+}
+
+.outboxDetailDrawerEmailPagination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.outboxDetailDrawerEmailNavBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  transition: color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    color: #111827;
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.outboxDetailDrawerEmailPageInfo {
+  @include typography.Body-S($font-size: 13px, $font-weight: 500);
+  color: #6b7280;
+  min-width: 60px;
+  text-align: center;
+}
+
+.outboxDetailDrawerEmailSubject {
+  @include typography.Body-S($font-size: 13px, $font-weight: 600);
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.outboxDetailDrawerEmailBody {
+  @include typography.Body-S($font-size: 13px);
+  color: #111827;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  white-space: pre-wrap;
+
+  p {
+    margin: 0 0 8px 0;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.outboxDetailDrawerEmailFooter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+  @include typography.Body-XS($font-size: 11px);
+  color: #6b7280;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.outboxDetailDrawerEmailFooterIcon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.outboxDetailDrawerMessage {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.outboxDetailDrawerMessageContact {
+  justify-content: flex-start;
+}
+
+.outboxDetailDrawerMessageUser {
+  justify-content: flex-end;
+}
+
+.outboxDetailDrawerAvatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  overflow: visible;
+  position: relative;
+  flex-shrink: 0;
+
+  :global(.avatar) {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 0.7rem !important;
+  }
+
+  &:has(.outboxDetailDrawerReceptoLogo) {
+    overflow: visible;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 10px;
+      height: 10px;
+      background: #22c55e;
+      border: 2px solid theme.$Recepto-Base-White;
+      border-radius: 50%;
+      z-index: 1;
+    }
+  }
+}
+
+.outboxDetailDrawerLinkedinBadge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 16px;
+  height: 16px;
+  background: #0a66c2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid theme.$Recepto-Base-White;
+}
+
+.outboxDetailDrawerLinkedinBadgeIcon {
+  width: 10px;
+  height: 10px;
+  object-fit: contain;
+}
+
+.outboxDetailDrawerBubble {
+  max-width: 520px;
+  min-width: 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.outboxDetailDrawerBubbleContact {
+  background: theme.$Recepto-Grey-Dark-100;
+}
+
+.outboxDetailDrawerBubbleUser {
+  background: theme.$Recepto-Brand-50;
+}
+
+.outboxDetailDrawerBubbleHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.outboxDetailDrawerBubbleHeaderIcon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.outboxDetailDrawerBubbleHeaderText {
+  @include typography.Body-S($font-size: 13px);
+  color: theme.$Recepto-Grey-Light-600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.outboxDetailDrawerBubbleHeaderManuallySent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 5px 12px;
+  background-color: theme.$Recepto-White;
+  border: none;
+  border-radius: 6px;
+}
+
+.outboxDetailDrawerManuallySentTag {
+  @include typography.Body-XS($font-size: 12px, $font-weight: 500);
+  color: theme.$Recepto-Grey-Dark-600;
+  line-height: 1;
+}
+
+.outboxDetailDrawerManuallySentSendIcon {
+  color: theme.$Recepto-Grey-Dark-500;
+  flex-shrink: 0;
+}
+
+.outboxDetailDrawerManuallySentInfoIcon {
+  flex-shrink: 0;
+  color: theme.$Recepto-Grey-Dark-600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.outboxDetailDrawerBubble p {
+  margin: 0;
+  @include typography.Body-S($font-size: 13px);
+  color: #1a1d1f;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.outboxDetailDrawerEmailSubject {
+  @include typography.Body-S($font-size: 13px, $font-weight: 600);
+  color: #111827;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.outboxDetailDrawerMeta {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  @include typography.Body-S($font-size: 13px);
+  color: theme.$Recepto-Grey-Light-600;
+  margin-top: 4px;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+}
+
+.outboxDetailDrawerMetaRight {
+  margin-left: auto;
+  justify-content: flex-end;
+}
+
+.outboxDetailDrawerMetaDot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: theme.$Recepto-Grey-Light-500;
+  display: inline-block;
+  margin: 0 6px;
+}
+
+.outboxDetailDrawerReplyBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  @include typography.Body-XS($font-size: 11px);
+  color: theme.$Recepto-Grey-Light-600;
+  margin-left: auto;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: theme.$Recepto-Grey-Dark-600;
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.outboxDetailDrawerReceptoLogo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+  background: theme.$Recepto-Grey-Dark-50;
+  border-radius: 50%;
+  border: 2px solid theme.$Recepto-Grey-Dark-100;
+  display: block;
+}
+
+.outboxDetailDrawerMessageContent {
+  @include typography.Body-S($font-size: 13px);
+  color: #1a1d1f;
+  line-height: 1.6;
+  white-space: pre-wrap; // Preserve newlines and spaces from content
+  overflow-wrap: anywhere;
+  word-break: break-word;
+
+  // Ensure <br> tags create visible vertical space
+  br {
+    display: block;
+    content: "";
+    margin-bottom: 0.4em;
+  }
+
+  // Override all inline font styles
+  * {
+    font-family: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    font-style: inherit !important;
+    -ms-text-size-adjust: 100% !important;
+  }
+
+  // Remove empty divs that create white lines
+  div:empty:not(:has(table)):not(:has(img)) {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  // Remove divs that only contain a single br tag
+  div:has(> br:only-child):not(:has(table)):not(:has(img)) {
+    display: none !important;
+  }
+
+  // Override problematic inline styles but preserve layout styles
+  div[style],
+  table[style],
+  td[style],
+  th[style],
+  tr[style] {
+    font-style: inherit !important;
+    font-weight: inherit !important;
+    font-family: inherit !important;
+    color: inherit !important;
+    font-size: inherit !important;
+
+    // Only remove white backgrounds, keep colored ones
+    &[style*="background-color: rgb(255, 255, 255)"],
+    &[style*="background-color:#ffffff"],
+    &[style*="background-color: #ffffff"],
+    &[style*="background-color:#fff"],
+    &[style*="background-color: #fff"],
+    &[style*="background-color:white"] {
+      background-color: transparent !important;
+    }
+  }
+
+  // Remove br tags with zero height/line-height
+  br[style*="font-size: 0"],
+  br[style*="line-height: 0"],
+  br[style*="height: 0"] {
+    display: none !important;
+  }
+
+  // Style tables properly - override inline styles
+  table {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 12px 0 !important;
+    background-color: transparent !important;
+    border-spacing: 0 !important;
+
+    td,
+    th {
+      padding: 8px !important;
+      border: 1px solid #e0e0e0 !important;
+      font-family: inherit !important;
+      font-size: inherit !important;
+      font-weight: inherit !important;
+      color: inherit !important;
+      vertical-align: top !important;
+    }
+
+    th {
+      background-color: #f2f5fa !important;
+      font-weight: 500 !important;
+    }
+
+    // Preserve colored backgrounds in table cells
+    td[bgcolor],
+    th[bgcolor] {
+      background-color: var(--bgcolor) !important;
+    }
+  }
+
+  // Style images
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+  }
+
+  p {
+    margin: 0 0 8px 0;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  a {
+    color: #4c7ce5 !important;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  strong,
+  b {
+    font-weight: 600 !important;
+  }
+
+  em,
+  i {
+    font-style: italic !important;
+  }
+
+  // Style pre/code blocks
+  pre {
+    background: #f5f5f5 !important;
+    padding: 12px !important;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    color: gray !important;
+    white-space: pre !important;
+  }
+
+  code {
+    background: #f5f5f5;
+    padding: 2px 4px;
+    border-radius: 2px;
+    font-size: 12px;
+  }
+
+  ul,
+  ol {
+    margin: 8px 0 !important;
+    padding-left: 24px !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+  }
+
+  li {
+    margin: 4px 0 !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 12px 0;
+  }
+
+  // Remove font tags styling
+  font {
+    font-family: inherit !important;
+    font-size: inherit !important;
+    color: inherit !important;
+  }
+}
+
+.outboxDetailDrawerConditionContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  background: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 10px;
+  padding: 12px 16px;
+  gap: 12px;
+  align-self: flex-end;
+  margin-right: 32px; // to align with user bubbles that have avatars
+}
+
+.outboxDetailDrawerConditionHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.outboxDetailDrawerConditionIcon {
+  color: theme.$Recepto-Grey-Dark-600;
+  background-color: theme.$Recepto-Grey-Light-100;
+  border-radius: 50%;
+  padding: 2px;
+}
+
+.outboxDetailDrawerConditionLabel {
+  @include typography.Heading-Title-S;
+  color: theme.$Recepto-Grey-Light-800;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.outboxDetailDrawerConditionDescription {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0;
+}
+
+.outboxDetailDrawerConditionMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.outboxDetailDrawerConditionTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 6px;
+  @include typography.Caption(11px, 140%, 600);
+  letter-spacing: 0.02em;
+  background-color: theme.$Recepto-Warning-50;
+  color: theme.$Recepto-Warning-700;
+  border: 1px solid theme.$Recepto-Warning-200;
+}
+
+.outboxDetailDrawerConditionTime {
+  @include typography.Body-S($font-size: 12px);
+  color: theme.$Recepto-Grey-Light-500;
+}
+
+.outboxDetailDrawerConditionBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.outboxDetailDrawerConditionBranch {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+}
+
+.outboxDetailDrawerConditionBranchLabel {
+  @include typography.Caption(11px, 140%, 600);
+  color: theme.$Recepto-Grey-Light-600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.outboxDetailDrawerConditionBranchContent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.outboxDetailDrawerConditionBranchIcon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.outboxDetailDrawerConditionBranchStepLabel {
+  @include typography.Body-M(13px, 140%, 600);
+  color: theme.$Recepto-Grey-Light-800;
+}
+
+.outboxDetailDrawerConditionBranchDelay {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-500;
+}
+
+.outboxDetailDrawerConditionBranchMessage {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-700;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+
+  &.outboxDetailDrawerConditionBranchMessageCollapsed {
+    overflow: hidden;
+    display: -webkit-box;
+    line-clamp: 4;
+    -webkit-box-orient: vertical;
+  }
+}
+
+.outboxDetailDrawerShowMoreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  @include typography.Body-S;
+  color: theme.$Recepto-Primary;
+  margin-top: 4px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.outboxDetailDrawerFooter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: theme.$Recepto-Base-White;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-top: 1px solid theme.$Recepto-Grey-Light-200;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+  }
+}
+
+.outboxDetailDrawerFooterIcon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-300;
+  }
+}
+
+.outboxDetailDrawerInputMock {
+  flex: 1;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  background: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 18px;
+  @include typography.Body-XS($font-size: 12px);
+  color: theme.$Recepto-Grey-Light-500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: theme.$Recepto-Grey-Light-300;
+  }
+}
+
+.outboxDetailDrawerChannelBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  background: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 18px;
+  @include typography.Body-XS($font-size: 12px, $font-weight: 500);
+  color: theme.$Recepto-Grey-Dark-700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  svg:last-child {
+    color: theme.$Recepto-Grey-Light-600;
+  }
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-300;
+  }
+}
+
+.outboxDetailDrawerComposer {
+  background: transparent;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.outboxDetailDrawerComposerOpen {
+  height: auto;
+  flex-shrink: 0;
+  padding: 16px;
+}
+
+.outboxDetailDrawerComposerExpanded {
+  display: flex;
+  flex-direction: column;
+  background: theme.$Recepto-Base-White;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  overflow: hidden;
+}
+
+.outboxDetailDrawerComposerHeader {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 20px 0;
+  position: relative;
+  background: theme.$Recepto-Base-White;
+}
+
+.outboxDetailDrawerComposerClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: theme.$Recepto-Grey-Light-500;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-200;
+    color: theme.$Recepto-Grey-Dark-600;
+  }
+}
+
+.outboxDetailDrawerComposerHeaderRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  padding-right: 40px; // space for close button
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-100;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.outboxDetailDrawerComposerLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 60px;
+  flex-shrink: 0;
+}
+
+.outboxDetailDrawerComposerLabelText {
+  @include typography.Body-XS($font-size: 12px, $font-weight: 500);
+  color: theme.$Recepto-Grey-Light-600;
+}
+
+.outboxDetailDrawerComposerAvatar {
+  width: 18px !important;
+  height: 18px !important;
+  font-size: 9px !important;
+}
+
+.outboxDetailDrawerComposerSelect {
+  flex: 0 1 300px;
+  height: auto;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  @include typography.Body-S($font-size: 13px);
+  color: theme.$Recepto-Grey-Dark-800;
+  background-color: transparent;
+  outline: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-200;
+  }
+
+  &:focus {
+    background-color: theme.$Recepto-Base-White;
+    border-color: theme.$Recepto-Brand-400;
+    box-shadow: 0 0 0 1px theme.$Recepto-Brand-100;
+  }
+}
+
+.outboxDetailDrawerComposerSubject {
+  flex: 1;
+  height: auto;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  @include typography.Body-S($font-size: 13px, $font-weight: 500);
+  color: theme.$Recepto-Grey-Dark-900;
+  outline: none;
+  background: transparent;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-200;
+  }
+
+  &:focus {
+    background-color: theme.$Recepto-Base-White;
+    border-color: theme.$Recepto-Brand-400;
+    box-shadow: 0 0 0 1px theme.$Recepto-Brand-100;
+  }
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-400;
+    font-weight: 400;
+  }
+}
+
+.outboxDetailDrawerComposerBody {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px;
+  background: theme.$Recepto-Base-White;
+}
+
+.outboxDetailDrawerComposerTextarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 0;
+  border: none;
+  @include typography.Body-S($font-size: 14px);
+  color: theme.$Recepto-Grey-Dark-800;
+  resize: vertical;
+  outline: none;
+  line-height: 1.5;
+
+  &:focus {
+    box-shadow: none;
+  }
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-400;
+  }
+
+  &:disabled {
+    background-color: transparent;
+    cursor: not-allowed;
+  }
+}
+
+.outboxDetailDrawerComposerQuoteSection {
+  margin-top: 8px;
+}
+
+.outboxDetailDrawerComposerQuoteToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 24px;
+  border-radius: 4px;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  background: theme.$Recepto-Grey-Light-50;
+  cursor: pointer;
+  color: theme.$Recepto-Grey-Light-600;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-100;
+    border-color: theme.$Recepto-Grey-Light-400;
+    color: theme.$Recepto-Grey-Dark-600;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.outboxDetailDrawerComposerHtmlPreview {
+  width: 100%;
+  max-height: 300px;
+  overflow-y: auto;
+  border-left: 2px solid theme.$Recepto-Grey-Light-300;
+  padding-left: 12px;
+  margin-top: 8px;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+.outboxDetailDrawerComposerHtmlPreviewContent {
+  @include typography.Body-S($font-size: 13px);
+  color: theme.$Recepto-Grey-Dark-800;
+  line-height: 1.5;
+
+  * {
+    max-width: 100%;
+  }
+
+  blockquote {
+    margin: 0 0 0 0.8ex;
+    border-left: 1px solid #ccc;
+    padding-left: 1ex;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+}
+
+.outboxDetailDrawerComposerFooterActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: theme.$Recepto-Grey-Light-50;
+  border-top: 1px solid theme.$Recepto-Grey-Light-200;
+}
+
+.outboxDetailDrawerChannelTabs {
+  display: flex;
+  align-items: center;
+  background: theme.$Recepto-Grey-Light-50;
+  border-radius: 20px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.outboxDetailDrawerChannelTab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  background: transparent;
+  @include typography.Body-XS($font-size: 12px, $font-weight: 500);
+  color: theme.$Recepto-Grey-Light-600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    color: theme.$Recepto-Grey-Dark-700;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.outboxDetailDrawerChannelTabActive {
+  background: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Dark-800;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+
+  svg {
+    color: currentColor;
+  }
+}
+
+// Adjust colors based on active tab type
+.outboxDetailDrawerChannelTabActive:has(svg.lucide-mail) svg {
+  color: #4c7ce5;
+}
+
+.outboxDetailDrawerChannelTabActive:has(svg.lucide-linkedin) svg {
+  color: #0a66c2;
+}
+
+.outboxDetailDrawerSendActionButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: theme.$Recepto-Brand-500;
+  color: theme.$Recepto-Base-White;
+  border: none;
+  border-radius: 6px;
+  @include typography.Body-S($font-size: 13px, $font-weight: 500);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: theme.$Recepto-Brand-600;
+  }
+
+  &:active:not(:disabled) {
+    background: theme.$Recepto-Brand-700;
+  }
+}
+
+.outboxDetailDrawerSendActionButtonDisabled {
+  background: theme.$Recepto-Grey-Light-200;
+  color: theme.$Recepto-Grey-Light-500;
+  cursor: not-allowed;
+}
+
+.outboxDetailDrawerCharCountRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.outboxDetailDrawerCharCount {
+  @include typography.Body-XS($font-size: 11px);
+  color: theme.$Recepto-Grey-Light-500;
+}
+
+.outboxDetailDrawerCharCountOver {
+  @include typography.Body-XS($font-size: 11px);
+  color: theme.$Recepto-Warning-600;
+}
+
+.outboxDetailDrawerLimitError {
+  @include typography.Body-XS($font-size: 11px);
+  color: theme.$Recepto-Warning-600;
+  margin: 0;
+}
+
+.outboxDetailDrawerConfirmCancelBtn {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 6px;
+  color: theme.$Recepto-Grey-Dark-700;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-50;
+  }
+}
+
+.outboxDetailDrawerConfirmContinueBtn {
+  padding: 8px 16px;
+  background: theme.$Recepto-Brand-500;
+  border: none;
+  border-radius: 6px;
+  color: theme.$Recepto-Base-White;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background: theme.$Recepto-Brand-600;
+  }
+}
+
+.outboxDetailDrawerChannelTabIcon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.outboxDetailDrawerTooltipWrapper {
+  position: relative;
+  display: inline-block;
+  z-index: 10;
+
+  &[data-tooltip] {
+    &::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) scale(0.5);
+      transform-origin: top;
+      opacity: 0;
+      visibility: hidden;
+      background: white;
+      color: #27272a;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: normal;
+      max-width: 280px;
+      min-width: 200px;
+      text-align: left;
+      line-height: 1.6;
+      box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 9999999999;
+      pointer-events: none;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 4px;
+      background: white;
+      clip-path: polygon(50% 0, 0 100%, 100% 100%);
+      opacity: 0;
+      visibility: hidden;
+      box-shadow: 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 9999999998;
+      pointer-events: none;
+    }
+
+    &:hover {
+      &::after {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) scale(1);
+      }
+
+      &::before {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  }
+}
+
+.outboxDetailDrawerTooltipContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &Name {
+    font-weight: 600;
+    font-size: 13px;
+    color: #27272a;
+    line-height: 1.4;
+  }
+
+  &Email {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: #666;
+    line-height: 1.4;
+    word-break: break-all;
+  }
+}

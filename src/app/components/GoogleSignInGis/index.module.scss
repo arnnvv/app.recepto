@@ -1,0 +1,22 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.googleSignInGis {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  &[data-disabled="true"] {
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  > div {
+    width: 100%;
+    min-width: 200px;
+
+    iframe {
+      width: 100% !important;
+    }
+  }
+}

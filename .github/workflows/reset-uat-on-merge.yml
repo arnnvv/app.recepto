@@ -1,0 +1,40 @@
+name: Reset UAT branch on merge to main
+
+on:
+  pull_request:
+    types: [closed]
+    branches:
+      - main
+
+jobs:
+  reset-uat:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write    # needed to push/delete branches
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Delete remote uat branch if exists
+        run: |
+          if git ls-remote --heads origin uat | grep uat >/dev/null; then
+            git push origin --delete uat
+          else
+            echo "uat branch does not exist on origin, skipping delete"
+          fi
+
+      - name: Create fresh uat from main
+        run: |
+          git checkout -b uat origin/main
+          git push origin uat

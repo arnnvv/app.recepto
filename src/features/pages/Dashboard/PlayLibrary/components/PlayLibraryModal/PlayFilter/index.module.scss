@@ -1,0 +1,126 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.playFilter {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background-color: theme.$Recepto-Base-White;
+  border-radius: 0.75rem;
+  width: 100%;
+  max-width: 320px;
+  height: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  min-height: 0; // Allow flex item to shrink below content size
+
+  // Custom scrollbar styling
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// Search Container
+.searchContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: theme.$Recepto-Grey-Light-500;
+  z-index: 1;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 12px 12px 12px 40px;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+  background-color: theme.$Recepto-Base-White;
+  @include typography.Body-M;
+  color: theme.$Recepto-Grey-Dark-700;
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-500;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: theme.$Recepto-Brand-500;
+    box-shadow: 0 0 0 3px theme.$Recepto-Brand-50;
+  }
+}
+
+// Categories List
+.categoriesList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.categoriesListHeader {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+}
+
+.categoriesListTitle {
+  @include typography.Heading-Title-XS($font-weight: 600);
+  color: theme.$Recepto-Grey-Dark-700;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.categoryItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Dark-700;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+    transform: translateX(2px);
+  }
+
+  &Selected {
+    background-color: theme.$Recepto-Brand-50;
+    color: theme.$Recepto-Brand-700;
+    font-weight: 600;
+  }
+}
+
+.categoryName {
+  flex: 1;
+  @include typography.Body-S($font-weight: 500);
+}
+
+.categoryBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background-color: theme.$Recepto-Grey-Light-200;
+  @include typography.Body-XS($font-weight: 600);
+  color: theme.$Recepto-Grey-Light-700;
+  font-size: 10px;
+}
+
+.categoryItemSelected .categoryBadge {
+  background-color: theme.$Recepto-Brand-500;
+  color: theme.$Recepto-Base-White;
+}

@@ -1,0 +1,87 @@
+@use "@theme" as theme;
+@use "@typography" as typography;
+
+.watchlistProfile {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+
+  &ImageContainer {
+    position: relative;
+    .ProfileImage {
+      border-radius: 50%;
+      width: 3rem;
+      height: 3rem;
+      object-fit: cover;
+    }
+
+    .Interaction {
+      border-radius: 50%;
+      position: absolute;
+      bottom: 2px;
+      top: 16px;
+      right: -9px;
+      width: 1.6rem;
+      height: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      padding: 0.1rem;
+      img {
+        width: 13px;
+        height: 13px;
+        object-fit: contain;
+      }
+      &.Like {
+        background-color: theme.$Recepto-Interaction-Like;
+      }
+      &.Comment {
+        background-color: theme.$Recepto-Interaction-Comment;
+      }
+      &.Post {
+        background-color: theme.$Recepto-Interaction-Post;
+      }
+      &.Repost {
+        background-color: theme.$Recepto-Interaction-Repost;
+      }
+    }
+  }
+
+  &Details {
+    display: flex;
+    flex-direction: column;
+    flex: 1; // Take remaining space after image
+    min-width: 0; // Allow shrinking below content size
+
+    &Container {
+      display: flex;
+      max-width: 80%;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .ProfileName {
+      @include typography.Heading-Title-S;
+      color: theme.$Recepto-Grey-Light-700;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      word-break: keep-all;
+      overflow: hidden;
+      display: block; // Use block instead of inline-block for better text truncation
+    }
+
+    .ProfileDesignation {
+      @include typography.Body-M;
+      color: theme.$Recepto-Grey-Light-500;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      display: block; // Use block instead of inline-block for better text truncation
+      white-space: nowrap;
+      word-break: keep-all;
+    }
+  }
+}

@@ -1,0 +1,1466 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+// Modal Overlay (Backdrop)
+.playFocusedModalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  gap: 1rem;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+  overflow: hidden;
+}
+
+// Clickable background (blurred area) - separate so we can style hover
+.playFocusedModalOverlayBackdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(4px);
+  transition: backdrop-filter 0.2s ease;
+  z-index: 0;
+
+  &:hover {
+    backdrop-filter: blur(2px);
+    background-color: rgba(255, 255, 255, 0.75);
+    cursor: pointer;
+  }
+}
+
+// Neobrutalist "Changes saved" feedback (shown before backdrop closes)
+.playFocusedModalSavedFeedback {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 102;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background: theme.$Recepto-Base-White;
+  border: 3px solid theme.$Recepto-Grey-Dark-900;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 theme.$Recepto-Grey-Dark-900;
+  animation: savedFeedbackPop 0.25s ease-out;
+}
+
+.playFocusedModalSavedFeedbackIcon {
+  flex-shrink: 0;
+  color: theme.$Recepto-Grey-Dark-900;
+}
+
+.playFocusedModalSavedFeedbackText {
+  @include typography.Heading-Title-XS;
+  font-weight: 700;
+  color: theme.$Recepto-Grey-Dark-900;
+  letter-spacing: -0.02em;
+}
+
+@keyframes savedFeedbackPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+// Close Button (Outside Modal) - positioned relative in flex flow
+.playFocusedModalCloseButton {
+  position: relative;
+  z-index: 101;
+  flex-shrink: 0;
+  margin: 2rem 2rem 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: theme.$Recepto-Grey-Light-50;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  color: theme.$Recepto-Grey-Light-700;
+
+  // Highlight when hovering the backdrop (blurred background area)
+  .playFocusedModalOverlayBackdrop:hover ~ &:not(.playFocusedModalCloseButtonHidden) {
+    background: theme.$Recepto-Grey-Light-100;
+    color: theme.$Recepto-Grey-Light-900;
+    border-color: transparent;
+  }
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-100;
+    color: theme.$Recepto-Grey-Dark-900;
+    border-color: theme.$Recepto-Grey-Light-300;
+  }
+
+  &:active {
+    background: theme.$Recepto-Grey-Light-200;
+    transform: scale(0.95);
+  }
+
+  &Hidden {
+    display: none;
+    pointer-events: none;
+  }
+}
+
+// Modal Container (Left-aligned, fills viewport minus close button space)
+.playFocusedModal {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  max-height: 100vh;
+  background: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  // border-radius: 1rem;
+  box-shadow:
+    0px 25px 50px -12px rgba(255, 255, 255, 0.753),
+    0px 0px 0px 1px rgba(255, 255, 255, 0.945);
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  animation: slideInFromLeft 0.15s ease-out;
+
+  &.playFocusedModalClosing {
+    animation: slideOutLeft 0.25s ease-out forwards;
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutLeft {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+// Main Content Area (now full width since sidebar is overlayed)
+.playConfigMainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  width: 100%;
+}
+
+.playConfigHeaderSaveButton {
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  @include typography.Body-S($font-weight: 600);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.playConfigHeaderSaveButtonActive {
+  background: theme.$Recepto-Brand-500;
+  color: theme.$Recepto-Base-White;
+
+  &:hover:not(:disabled) {
+    background: theme.$Recepto-Brand-600;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(40, 89, 223, 0.2);
+  }
+
+  &:disabled {
+    background: theme.$Recepto-Grey-Light-300;
+    color: theme.$Recepto-Grey-Light-500;
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.playConfigHeaderSaveButtonInactive {
+  background: theme.$Recepto-Grey-Light-100;
+  color: theme.$Recepto-Grey-Light-500;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+
+  &:hover:not(:disabled) {
+    background: theme.$Recepto-Grey-Light-200;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.playConfigHeaderNextButton {
+  background: theme.$Recepto-Grey-Dark-800;
+  color: theme.$Recepto-Base-White;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  @include typography.Body-S($font-weight: 600);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Dark-900;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(19, 24, 40, 0.2);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(19, 24, 40, 0.2);
+  }
+}
+
+// Close Button (in header) - Simplistic Design
+.playConfigHeaderCloseButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  color: theme.$Recepto-Grey-Dark-600;
+  flex-shrink: 0;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-100;
+    color: theme.$Recepto-Grey-Dark-900;
+  }
+
+  &:active {
+    background: theme.$Recepto-Grey-Light-200;
+  }
+}
+
+.playConfigHeaderCloseButtonText {
+  @include typography.Tag-M;
+  color: theme.$Recepto-Grey-Light-600;
+  font-size: 9px;
+  line-height: 1;
+}
+
+// Header Block (Tab Bar + Header Card + Timeline wrapper) - Sticky on scroll
+.playConfigHeaderBlock {
+  width: 340px;
+  min-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex-shrink: 0;
+  position: sticky;
+  top: 2rem;
+  z-index: 5;
+  background: theme.$Recepto-Base-White;
+  padding: 1.5rem;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 1rem;
+  box-shadow: 0 12px 32px rgba(16, 24, 40, 0.06);
+}
+
+.playConfigWorkspace {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem;
+  width: 100%;
+}
+
+.playConfigBodyColumn {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.playConfigNavigationRail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.playConfigNavigationRailItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  width: 100%;
+  padding: 1rem 1rem 1.125rem;
+  background: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: theme.$Recepto-Brand-200;
+    background: theme.$Recepto-Brand-25;
+  }
+
+  &Active {
+    border-color: theme.$Recepto-Brand-300;
+    background: linear-gradient(180deg, theme.$Recepto-Brand-25 0%, theme.$Recepto-Base-White 100%);
+    box-shadow: 0 8px 20px rgba(51, 92, 255, 0.08);
+  }
+
+  &Eyebrow {
+    @include typography.Tag-S($font-weight: 600);
+    color: theme.$Recepto-Brand-600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  &Title {
+    @include typography.Body-M($font-weight: 600);
+    color: theme.$Recepto-Grey-Dark-900;
+  }
+
+  &Description {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-600;
+    line-height: 1.5;
+  }
+}
+
+.playConfigNavigationRailSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.playConfigNavigationRailSectionLabel {
+  @include typography.Tag-S($font-weight: 600);
+  color: theme.$Recepto-Grey-Light-500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.playConfigNavigationRailStep {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: theme.$Recepto-Brand-200;
+    background: theme.$Recepto-Grey-Light-50;
+  }
+
+  &Active {
+    border-color: theme.$Recepto-Brand-300;
+    background: linear-gradient(180deg, theme.$Recepto-Brand-25 0%, theme.$Recepto-Base-White 100%);
+    box-shadow: 0 8px 20px rgba(51, 92, 255, 0.08);
+
+    .playConfigNavigationRailStepIndex {
+      background: theme.$Recepto-Brand-500;
+      border-color: theme.$Recepto-Brand-500;
+      color: theme.$Recepto-Base-White;
+    }
+
+    .playConfigNavigationRailStepTitle {
+      color: theme.$Recepto-Grey-Dark-900;
+    }
+  }
+
+  &Completed {
+    .playConfigNavigationRailStepIndex {
+      background: theme.$Recepto-Brand-50;
+      border-color: theme.$Recepto-Brand-200;
+      color: theme.$Recepto-Brand-600;
+    }
+  }
+}
+
+.playConfigNavigationRailStepIndex {
+  width: 1.75rem;
+  height: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  background: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Light-600;
+  @include typography.Tag-M($font-weight: 600);
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.playConfigNavigationRailStepContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1875rem;
+  min-width: 0;
+}
+
+.playConfigNavigationRailStepTitle {
+  @include typography.Body-S($font-weight: 600);
+  color: theme.$Recepto-Grey-Dark-800;
+}
+
+.playConfigNavigationRailStepDescription {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Grey-Light-600;
+  line-height: 1.5;
+}
+
+.playConfigConfigureLayout {
+  display: block;
+  width: 100%;
+}
+
+.playConfigConfigureContent {
+  width: 100%;
+  min-width: 0;
+}
+
+.playConfigDeferredContent {
+  padding-top: 0.5rem;
+}
+
+// Scrollable Content Area (flex layout with sidebar)
+.playConfigContent {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable both-edges;
+  background: theme.$Recepto-Base-White;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  scrollbar-width: thin; // Firefox - always reserve space
+  scrollbar-color: transparent transparent; // Firefox - transparent by default
+  -ms-overflow-style: -ms-autohiding-scrollbar; // IE and Edge
+
+  // Always reserve space for scrollbar in Chrome, Safari and Opera
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  // Hide thumb by default, show on hover
+  &::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 4px;
+  }
+
+  // Show scrollbar thumb on hover or when scrolling
+  &:hover,
+  &:focus-within {
+    scrollbar-color: theme.$Recepto-Grey-Light-300 transparent; // Firefox - show thumb
+
+    &::-webkit-scrollbar-thumb {
+      background: theme.$Recepto-Grey-Light-300;
+
+      &:hover {
+        background: theme.$Recepto-Grey-Light-400;
+      }
+    }
+  }
+}
+
+// Content Wrapper for centering and max-width
+.playConfigContentWrapper {
+  flex: 1;
+  padding: 2.5rem 2.5rem 3rem;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  max-width: 1440px;
+  width: 100%;
+
+  &.playConfigContentWrapperFullWidth {
+    max-width: 1440px;
+    padding: 2.5rem 2.5rem 3rem;
+  }
+}
+
+.playConfigSidebarHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.5rem;
+}
+
+.playConfigSidebarHeaderTitle {
+  @include typography.Heading-Title-L($font-weight: 700);
+  color: theme.$Recepto-Grey-Dark-900;
+  margin: 0;
+}
+
+.playConfigSidebarHeaderSteps {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.playConfigSidebarHeaderStepsItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  background: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Light-700;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: theme.$Recepto-Brand-300;
+    background: theme.$Recepto-Brand-25;
+  }
+}
+
+.playConfigSidebarHeaderStepsItemIndex {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: theme.$Recepto-Grey-Light-200;
+  @include typography.Tag-M($font-weight: 600);
+  color: theme.$Recepto-Grey-Light-700;
+}
+
+// CSS for read-only value display
+.readOnlyValue {
+  @include typography.Body-M;
+  padding: 0.875rem 1.25rem;
+  background: linear-gradient(135deg, theme.$Recepto-Grey-Light-50 0%, theme.$Recepto-Base-White 100%);
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 0.5rem;
+  color: theme.$Recepto-Grey-Dark-700;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  margin-top: 0.5rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  max-width: 600px;
+  width: 100%;
+
+  &:hover {
+    border-color: theme.$Recepto-Grey-Light-300;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  strong {
+    color: theme.$Recepto-Grey-Dark-800;
+    font-weight: 600;
+  }
+}
+
+.configDescription {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-600;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.playConfigSidebarHeaderStepsItemText {
+  @include typography.Body-S($font-weight: 600);
+}
+
+.playConfigSidebarHeaderStepsItemActive {
+  border-color: theme.$Recepto-Brand-500;
+  background: theme.$Recepto-Brand-50;
+  color: theme.$Recepto-Brand-700;
+
+  .playConfigSidebarHeaderStepsItemIndex {
+    background: theme.$Recepto-Brand-500;
+    color: theme.$Recepto-Base-White;
+  }
+}
+
+.playConfigSidebarContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: theme.$Recepto-Base-White;
+  width: 100%;
+}
+
+@media (max-width: 1100px) {
+  .playConfigWorkspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .playConfigHeaderBlock {
+    position: static;
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .playConfigContentWrapper,
+  .playConfigContentWrapper.playConfigContentWrapperFullWidth {
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  .playConfigHeaderBlock {
+    padding: 1rem;
+  }
+}
+
+.playConfigSidebarSection {
+  width: 100%;
+  max-width: 900px;
+  align-self: center;
+}
+
+.playConfigSidebarSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.playConfigSidebarBlock {
+  background-color: theme.$Recepto-Base-White;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.playConfigSidebarBlockHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.playConfigSidebarBlockTitle {
+  display: block;
+  @include typography.Heading-Title-S($font-weight: 700);
+  color: #333333;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.4;
+}
+
+.playConfigSidebarBlockDescription {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-500;
+  margin: 0 0 1.25rem 0;
+  line-height: 1.5;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.playConfigSidebarBlockToggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: theme.$Recepto-Grey-Light-700;
+}
+
+.playConfigSidebarFieldLabel {
+  @include typography.Body-S($font-weight: 600);
+  color: theme.$Recepto-Grey-Dark-700;
+  margin: 0 0 0.5rem 0;
+  display: block;
+}
+
+.playConfigSidebarTextInput {
+  width: 100%;
+  max-width: 600px;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  @include typography.Body-M;
+  color: theme.$Recepto-Grey-Dark-700;
+  background: theme.$Recepto-Base-White;
+  outline: none;
+  transition: border-color 0.2s ease;
+
+  &:focus {
+    border-color: theme.$Recepto-Brand-500;
+    box-shadow: 0 0 0 3px theme.$Recepto-Brand-100;
+  }
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-500;
+  }
+}
+
+.playConfigSidebarSelect {
+  width: 100%;
+  max-width: 600px;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: theme.$Recepto-Base-White;
+  @include typography.Body-M;
+  color: theme.$Recepto-Grey-Dark-700;
+  outline: none;
+  transition: border-color 0.2s ease;
+
+  &:focus {
+    border-color: theme.$Recepto-Brand-500;
+    box-shadow: 0 0 0 3px theme.$Recepto-Brand-100;
+  }
+}
+
+.playConfigSidebarTextarea {
+  width: 100%;
+  max-width: 600px;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  @include typography.Body-M;
+  color: theme.$Recepto-Grey-Dark-700;
+  background: theme.$Recepto-Base-White;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s ease;
+
+  &:focus {
+    border-color: theme.$Recepto-Brand-500;
+    box-shadow: 0 0 0 3px theme.$Recepto-Brand-100;
+  }
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-500;
+  }
+}
+
+.playConfigSidebarTwoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+  margin: 0.75rem 0 1rem 0;
+}
+
+.playConfigSidebarCheckboxRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Dark-800;
+}
+
+.playConfigSidebarInlineToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Dark-800;
+}
+
+.playConfigSidebarInfo {
+  background: theme.$Recepto-Brand-50;
+  color: theme.$Recepto-Brand-700;
+  border: 1px solid theme.$Recepto-Brand-200;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin: 1rem 0;
+  @include typography.Body-S;
+  line-height: 1.5;
+}
+
+.playConfigSidebarPlaceholder {
+  border: 1px dashed theme.$Recepto-Grey-Light-300;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-600;
+  text-align: center;
+  background: theme.$Recepto-Grey-Light-50;
+}
+
+/* Step 3: Distribution rules */
+.playConfigSidebarDropdown {
+  position: relative;
+}
+
+.playConfigSidebarDropdownButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 6px;
+  background: theme.$Recepto-Base-White;
+  cursor: pointer;
+}
+
+.playConfigSidebarDropdownLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.playConfigSidebarDropdownChevron {
+  color: theme.$Recepto-Grey-Light-700;
+}
+
+.playConfigSidebarMethodIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: theme.$Recepto-Grey-Light-200;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+.playConfigSidebarMethodText {
+  display: flex;
+  flex-direction: column;
+}
+
+.playConfigSidebarMethodTitle {
+  @include typography.Body-S($font-weight: 600);
+  color: theme.$Recepto-Grey-Dark-800;
+}
+
+.playConfigSidebarMethodDesc {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Grey-Light-600;
+}
+
+.playConfigSidebarMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  background: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 6px;
+  padding: 4px 4px;
+  max-height: 290px;
+  overflow: auto;
+  scrollbar-width: thin; // Firefox - always reserve space
+  scrollbar-color: transparent transparent; // Firefox - transparent by default
+  -ms-overflow-style: -ms-autohiding-scrollbar; // IE and Edge
+
+  // Always reserve space for scrollbar in Chrome, Safari and Opera
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  // Hide thumb by default, show on hover
+  &::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 4px;
+  }
+
+  // Show scrollbar thumb on hover or when scrolling
+  &:hover,
+  &:focus-within {
+    scrollbar-color: theme.$Recepto-Grey-Light-300 transparent; // Firefox - show thumb
+
+    &::-webkit-scrollbar-thumb {
+      background: theme.$Recepto-Grey-Light-300;
+
+      &:hover {
+        background: theme.$Recepto-Grey-Light-400;
+      }
+    }
+  }
+}
+
+.playConfigSidebarMenuItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  text-align: left;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-100;
+  }
+}
+
+.playConfigSidebarMenuItemDisabled {
+  opacity: 0.5;
+  cursor: default;
+  pointer-events: none;
+}
+
+.playConfigSidebarMenuItemIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: theme.$Recepto-Grey-Light-200;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+.playConfigSidebarMenuItemTexts {
+  display: flex;
+  flex-direction: column;
+}
+
+.playConfigSidebarMenuItemTitle {
+  @include typography.Body-S($font-weight: 600);
+  color: theme.$Recepto-Grey-Dark-800;
+}
+
+.playConfigSidebarMenuItemDesc {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Grey-Light-600;
+}
+
+.playConfigSidebarNoticePill {
+  margin-left: auto;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 0.5rem;
+  border-radius: 0.375rem;
+  background: theme.$Recepto-Grey-Light-200;
+  color: theme.$Recepto-Grey-Dark-700;
+  @include typography.Body-XS;
+}
+
+.playConfigSidebarUserRow {
+  margin-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Dark-800;
+}
+
+.playConfigSidebarUnderlinedInfo {
+  text-decoration: underline dotted theme.$Recepto-Grey-Light-400 1px;
+  text-underline-offset: 3px;
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Dark-700;
+}
+
+/* Step 2: Filters UI */
+.playConfigSidebarFiltersHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem 0.75rem 1rem;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-300;
+}
+
+.playConfigSidebarFiltersTitle {
+  @include typography.Heading-Title-S($font-weight: 600);
+  color: theme.$Recepto-Grey-Dark-800;
+  margin-right: 0.5rem;
+}
+
+.playConfigSidebarFiltersCount {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 0.25rem 0 0.125rem;
+  background: theme.$Recepto-Grey-Light-200;
+  box-shadow: inset 0 1px 0 theme.$Recepto-Grey-Light-300;
+  border-radius: 6px;
+  color: theme.$Recepto-Grey-Light-800;
+}
+
+.playConfigSidebarFiltersCountValue {
+  @include typography.Body-XS;
+  padding: 0 0.25rem;
+}
+
+.playConfigSidebarFiltersActions {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+  @include typography.Body-XS;
+  color: theme.$Recepto-Grey-Light-700;
+}
+
+.playConfigSidebarActionLink {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.playConfigSidebarGroupTitle {
+  @include typography.Tag-M($font-weight: 600);
+  color: theme.$Recepto-Grey-Light-600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.75rem 1rem 0.5rem 1rem;
+}
+
+.playConfigSidebarActionButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  background: theme.$Recepto-Base-White;
+  border-radius: 6px;
+  height: 28px;
+}
+
+.playConfigSidebarActionButtonLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  @include typography.Body-S($font-weight: 600);
+  color: theme.$Recepto-Grey-Dark-800;
+}
+
+.playConfigSidebarPill {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 0.5rem;
+  background: theme.$Recepto-Brand-500;
+  color: theme.$Recepto-Base-White;
+  border-radius: 0.375rem;
+  @include typography.Tag-S($font-weight: 600);
+}
+
+.playConfigSidebarCaret {
+  color: theme.$Recepto-Grey-Light-700;
+}
+
+.playConfigSidebarBlockBody {
+  padding: 0.5rem 1rem 1rem 1rem;
+}
+
+.playConfigSidebarSearch {
+  position: relative;
+  max-width: 100%;
+  min-width: 250px;
+}
+
+.playConfigSidebarSearchInput {
+  width: 100%;
+  height: 36px;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  padding: 0 0.75rem;
+  outline: none;
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Dark-700;
+  background: theme.$Recepto-Base-White;
+  transition: border-color 0.2s ease;
+
+  &:focus {
+    border-color: theme.$Recepto-Brand-500;
+    box-shadow: 0 0 0 3px theme.$Recepto-Brand-100;
+  }
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-500;
+  }
+}
+
+.playConfigSidebarList {
+  max-height: 140px;
+  overflow: auto;
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  scrollbar-width: thin; // Firefox - always reserve space
+  scrollbar-color: transparent transparent; // Firefox - transparent by default
+  -ms-overflow-style: -ms-autohiding-scrollbar; // IE and Edge
+
+  // Always reserve space for scrollbar in Chrome, Safari and Opera
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  // Hide thumb by default, show on hover
+  &::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 4px;
+  }
+
+  // Show scrollbar thumb on hover or when scrolling
+  &:hover,
+  &:focus-within {
+    scrollbar-color: theme.$Recepto-Grey-Light-300 transparent; // Firefox - show thumb
+
+    &::-webkit-scrollbar-thumb {
+      background: theme.$Recepto-Grey-Light-300;
+
+      &:hover {
+        background: theme.$Recepto-Grey-Light-400;
+      }
+    }
+  }
+}
+
+.playConfigSidebarListItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+}
+
+.playConfigSidebarCheckboxLabel {
+  display: flex;
+  align-items: center;
+  max-width: 80%;
+  user-select: none;
+}
+
+.playConfigSidebarCheckboxLabelText {
+  margin-left: 0.75rem;
+  @include typography.Body-S($font-weight: 600);
+  color: theme.$Recepto-Grey-Dark-800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.playConfigSidebarCheckboxBox {
+  width: 18px;
+  height: 18px;
+  border-radius: 0.375rem;
+  border: 1px solid theme.$Recepto-Brand-500;
+  background: theme.$Recepto-Brand-500;
+  accent-color: theme.$Recepto-Brand-500;
+}
+
+.playConfigSidebarBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.playConfigSidebarChipRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.playConfigSidebarChip {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 0.5rem;
+  border-radius: 0.375rem;
+  background: theme.$Recepto-Brand-100;
+  color: theme.$Recepto-Brand-700;
+  @include typography.Tag-S($font-weight: 600);
+}
+
+.playConfigSidebarChipIcon {
+  width: 20px;
+  height: 16px;
+}
+
+.playConfigSidebarChipRemove {
+  background: transparent;
+  border: none;
+  color: theme.$Recepto-Grey-Light-600;
+  margin-left: 0.5rem;
+  cursor: pointer;
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.25rem;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-200;
+    color: theme.$Recepto-Grey-Dark-700;
+  }
+}
+
+.playConfigSidebarTagInputContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.playConfigSidebarArrowRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid theme.$Recepto-Grey-Light-300;
+}
+
+.playConfigSidebarArrowLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  @include typography.Body-S($font-weight: 600);
+  color: theme.$Recepto-Grey-Dark-800;
+}
+
+.playConfigSidebarArrowRight {
+  color: theme.$Recepto-Grey-Light-700;
+}
+
+.playConfigSidebarFieldGroup {
+  margin-bottom: 1rem;
+}
+
+.playConfigSidebarRadioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.playConfigSidebarRadioLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  @include typography.Body-S($font-weight: 600);
+  color: theme.$Recepto-Grey-Dark-700;
+  cursor: pointer;
+}
+
+.playConfigSidebarRadioInput {
+  margin: 0;
+}
+
+.playConfigSidebarInlineCheckbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.75rem 0;
+  @include typography.Body-S($font-weight: 600);
+  color: theme.$Recepto-Grey-Dark-800;
+}
+
+.playConfigSidebarTwoInputsRow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.playConfigSidebarDash {
+  @include typography.Body-S($font-weight: 600);
+  color: theme.$Recepto-Grey-Dark-700;
+}
+
+.playConfigSidebarLearnMoreRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-600;
+}
+
+.playConfigSidebarLearnMore {
+  @include typography.Body-S($font-weight: 600);
+  color: theme.$Recepto-Brand-600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: theme.$Recepto-Brand-700;
+    text-decoration: underline;
+  }
+}
+
+.playConfigSidebarFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: theme.$Recepto-Base-White;
+  border-top: 1px solid theme.$Recepto-Grey-Light-200;
+}
+
+.playConfigSidebarFooterLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.playConfigSidebarFooterRight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.playConfigSidebarFooterSave {
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  @include typography.Body-S($font-weight: 600);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+.playConfigSidebarFooterSaveActive {
+  background: theme.$Recepto-Brand-500;
+  color: theme.$Recepto-Base-White;
+
+  &:hover:not(:disabled) {
+    background: theme.$Recepto-Brand-600;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(40, 89, 223, 0.2);
+  }
+
+  &:active:not(:disabled) {
+    box-shadow: 0 2px 4px rgba(40, 89, 223, 0.2);
+  }
+
+  &:disabled {
+    background: theme.$Recepto-Grey-Light-300;
+    color: theme.$Recepto-Grey-Light-500;
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.playConfigSidebarFooterSaveInactive {
+  background: theme.$Recepto-Grey-Light-100;
+  color: theme.$Recepto-Grey-Light-500;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+
+  &:hover:not(:disabled) {
+    background: theme.$Recepto-Grey-Light-200;
+    color: theme.$Recepto-Grey-Light-600;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  &:disabled {
+    background: theme.$Recepto-Grey-Light-100;
+    color: theme.$Recepto-Grey-Light-400;
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.playConfigSidebarFooterNext {
+  background: theme.$Recepto-Grey-Dark-800;
+  color: theme.$Recepto-Base-White;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  @include typography.Body-S($font-weight: 600);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Dark-900;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(19, 24, 40, 0.2);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(19, 24, 40, 0.2);
+  }
+}
+
+.unsupportedWidget {
+  padding: 1rem;
+  background: theme.$Recepto-Grey-Light-100;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-600;
+  font-style: italic;
+  text-align: center;
+}
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, theme.$Recepto-Grey-Light-50 0%, theme.$Recepto-Brand-25 100%);
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+  p {
+    margin-top: 1.5rem;
+    @include typography.Body-M($font-weight: 500);
+    color: theme.$Recepto-Grey-Dark-600;
+  }
+}

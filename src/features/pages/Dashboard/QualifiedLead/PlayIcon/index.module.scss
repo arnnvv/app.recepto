@@ -1,0 +1,132 @@
+@use "@theme" as theme;
+
+.allPlaysIcon {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.playIconContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 36px;
+  height: 36px;
+}
+
+.playCircle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--background-color);
+  // box-shadow:
+  //   inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+  //   0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: pointer;
+
+  // The rotating liquid gradient
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -75%;
+    width: 250%;
+    height: 250%;
+    background: radial-gradient(
+      circle at 50% 30%,
+      var(--primary-color),
+      rgba(255, 255, 255, 0.05) 50%,
+      transparent 60%
+    );
+    opacity: 0.8;
+    animation: liquidSpin 4s linear infinite;
+    z-index: 0;
+    will-change: transform;
+  }
+
+  // Glass/Shine overlay
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, transparent 50%, rgba(255, 255, 255, 0.1) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+      0 8px 20px rgba(0, 0, 0, 0.2);
+
+    &::before {
+      opacity: 1;
+    }
+
+    > * {
+      transform: scale(1.1);
+    }
+  }
+}
+
+@keyframes liquidSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.profileIcon {
+  width: 32px;
+  height: 32px;
+  opacity: 0.9;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  transition: opacity 0.3s ease;
+}
+
+.playIconBadge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid theme.$Recepto-Base-White;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  transform: translate(10%, 10%);
+}
+
+.playIconSmall {
+  width: 12px;
+  height: 12px;
+  color: theme.$Recepto-Base-White;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 12px !important;
+    height: 12px !important;
+    stroke: theme.$Recepto-Base-White !important;
+  }
+}

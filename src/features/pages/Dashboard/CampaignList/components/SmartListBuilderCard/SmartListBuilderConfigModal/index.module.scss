@@ -1,0 +1,435 @@
+@use "@theme" as theme;
+@use "@typography" as typography;
+
+.configModal {
+  max-width: 1200px;
+  width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.configModalContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 16px 0;
+}
+
+.modalBody {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
+.leftColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.rightColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  @media (max-width: 1024px) {
+    order: -1; // Move workflow preview to top on mobile
+  }
+}
+
+.descriptionSection {
+  .description {
+    @include typography.Body-M;
+    color: theme.$Recepto-Grey-Dark-600;
+    margin: 0;
+    line-height: 1.6;
+
+    strong {
+      font-weight: 600;
+      color: theme.$Recepto-Grey-Dark-800;
+    }
+  }
+}
+
+.benefitsSection {
+  .benefitsTitle {
+    @include typography.Body-M;
+    font-weight: 500;
+    color: theme.$Recepto-Grey-Dark-800;
+    margin: 0 0 16px 0;
+  }
+
+  .benefitsList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .benefitsItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    &::before {
+      content: "✓";
+      color: theme.$Recepto-Brand-500;
+      font-weight: 600;
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+  }
+
+  .benefitsItemContent {
+    flex: 1;
+  }
+
+  .benefitsItemHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .benefitsItemTitle {
+    @include typography.Body-S;
+    font-weight: 500;
+    color: theme.$Recepto-Grey-Dark-800;
+  }
+
+  .benefitsItemDesc {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Dark-500;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .creditBadge {
+    background-color: theme.$Recepto-Warning-600;
+    color: theme.$Recepto-Base-White;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 500;
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.smartListBuilderCardCredit {
+  display: flex;
+  flex-direction: column;
+  background-color: theme.$Recepto-Warning-50;
+  padding: 1rem;
+  padding-bottom: 0rem;
+  border-radius: 0.5rem;
+  gap: 0.5rem;
+  width: 100%;
+
+  &Value {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+
+    &Icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      flex-shrink: 0;
+
+      &Image {
+        width: 1.5rem;
+        height: 1.5rem;
+        flex-shrink: 0;
+      }
+
+      &Text {
+        @include typography.Heading-Title-L($font-weight: 700);
+        color: theme.$Recepto-Grey-Light-700;
+        white-space: nowrap;
+      }
+    }
+
+    &Per {
+      @include typography.Body-S;
+      color: theme.$Recepto-Grey-Light-500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+  }
+}
+
+.smartListBuilderCardIcon {
+  border-radius: 0.5rem;
+  background-color: #f8faff;
+  width: 3rem;
+  height: 3rem;
+  min-width: 3rem;
+  min-height: 3rem;
+  flex-shrink: 0;
+  display: flex;
+  padding-bottom: 0.25rem;
+  padding-left: 0.25rem;
+  align-items: center;
+  justify-content: center;
+  &Image {
+    width: 3.5rem;
+    height: 3.5rem;
+    flex-shrink: 0;
+  }
+}
+
+.workflowPreview {
+  background-color: theme.$Recepto-Warning-100;
+  border-radius: 12px;
+  padding: 32px;
+  height: fit-content;
+
+  .workflowTitle {
+    @include typography.Body-M;
+    font-weight: 600;
+    color: theme.$Recepto-Grey-Dark-800;
+    margin: 0 0 16px 0;
+  }
+
+  .workflowSteps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+
+    // Connector line between steps
+    &::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 80px;
+      bottom: 80px;
+      width: 1px;
+      background-color: theme.$Recepto-Grey-Light-300;
+      transform: translateX(-50%);
+      z-index: 0;
+    }
+  }
+
+  .workflowStep {
+    position: relative;
+    z-index: 1;
+  }
+
+  .stepBadge {
+    background-color: theme.$Recepto-Brand-500;
+    color: theme.$Recepto-Base-White;
+    border-radius: 12px;
+    padding: 2px 8px;
+    @include typography.Tag-M;
+    font-weight: 500;
+    width: fit-content;
+    margin-bottom: 8px;
+  }
+
+  .stepCard {
+    background-color: theme.$Recepto-Base-White;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    position: relative;
+  }
+
+  .stepIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: theme.$Recepto-Grey-Light-100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .stepContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stepTitle {
+    @include typography.Body-M;
+    font-weight: 600;
+    color: theme.$Recepto-Grey-Dark-800;
+  }
+
+  .stepSubtitle {
+    @include typography.Body-S;
+    font-weight: 500;
+    color: theme.$Recepto-Grey-Dark-600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .enrichTag,
+  .sequenceTag {
+    background-color: theme.$Recepto-Grey-Light-200;
+    color: theme.$Recepto-Grey-Dark-800;
+    border-radius: 12px;
+    padding: 2px 8px;
+    @include typography.Tag-M;
+    font-weight: 500;
+  }
+
+  .enrollmentCriteria {
+    margin-top: 12px;
+  }
+
+  .criteriaTitle {
+    @include typography.Tag-M;
+    font-weight: 500;
+    color: theme.$Recepto-Grey-Dark-600;
+    margin: 0 0 8px 0;
+    letter-spacing: 0.5px;
+  }
+
+  .criteriaCard {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .criteriaHeader {
+    @include typography.Body-S;
+    font-weight: 500;
+    color: theme.$Recepto-Grey-Dark-800;
+    margin: 0 0 8px 0;
+  }
+
+  .criteriaList {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .criteriaItem {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Dark-600;
+  }
+
+  .aboutCredits {
+    background-color: theme.$Recepto-Warning-600;
+    color: theme.$Recepto-Base-White;
+    border-radius: 12px;
+    padding: 2px 8px;
+    @include typography.Tag-M;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover {
+      background-color: theme.$Recepto-Warning-700;
+    }
+  }
+}
+
+.actionButtons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding-top: 16px;
+  margin-top: 8px;
+  border-top: 1px solid theme.$Recepto-Grey-Light-200;
+  position: sticky;
+  bottom: 0;
+  background-color: theme.$Recepto-Base-White;
+  z-index: 10;
+}
+
+// Responsive design
+@media (max-width: 1024px) {
+  .configModal {
+    width: 95vw;
+    max-width: none;
+  }
+
+  .modalBody {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .rightColumn {
+    order: -1; // Move workflow preview to top
+  }
+
+  .workflowPreview {
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .configModal {
+    width: 98vw;
+    max-height: 95vh;
+  }
+
+  .configModalContent {
+    gap: 16px;
+    padding: 12px 0;
+  }
+
+  .modalBody {
+    gap: 16px;
+  }
+
+  .leftColumn,
+  .rightColumn {
+    gap: 16px;
+  }
+
+  .workflowPreview {
+    padding: 16px;
+  }
+
+  .workflowSteps {
+    &::before {
+      display: none;
+    }
+  }
+
+  .stepCard {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .smartListBuilderCardCredit {
+    padding: 0.75rem;
+    gap: 0.375rem;
+  }
+
+  .actionButtons {
+    flex-direction: column-reverse;
+    gap: 8px;
+    padding-top: 12px;
+  }
+}

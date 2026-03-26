@@ -1,0 +1,154 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.optOutOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.optOutModal {
+  position: relative;
+  background-color: white;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 450px;
+  padding: 24px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.optOutClose {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #232323;
+
+  img {
+    width: 1.75rem;
+    height: 1.75rem;
+    cursor: pointer;
+  }
+
+  &:hover {
+    background-color: #d7ddff;
+    border-radius: 50%;
+  }
+}
+
+.optOutTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #525252;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e7eb;
+
+  img {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.optOutContent {
+  p {
+    color: #4b5563;
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+    text-align: left;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #525252;
+    margin-bottom: 16px;
+  }
+}
+
+.optOutSteps {
+  list-style: decimal;
+  margin-bottom: 24px;
+
+  li {
+    color: #4b5563;
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+}
+
+.optOutActions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.optOutButtonPrimary {
+  background-color: #6366f1;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  flex-flow: row nowrap;
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+
+  &:hover {
+    background-color: #4f46e5;
+  }
+
+  &Text {
+    color: white !important;
+    margin: 0 !important;
+  }
+}
+
+.optOutButtonSecondary {
+  background-color: #f3f4f6;
+  color: #4b5563;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #e5e7eb;
+  }
+}
+
+.optOutLink {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #6366f1;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+
+  &:hover {
+    color: #4f46e5;
+  }
+}

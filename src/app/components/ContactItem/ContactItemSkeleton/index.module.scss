@@ -1,0 +1,66 @@
+@use "@theme" as theme;
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.contactItemSkeleton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+
+  &Text {
+    width: 35%;
+    height: 14px;
+    background: linear-gradient(90deg, #eaf0ff 25%, #d9e9fa 50%, #eaf0ff 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+
+    &Container {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      border-radius: 6px;
+      height: 45px;
+      padding: 0rem 0rem 0rem 1rem;
+      align-items: center;
+      background-color: #f9fafb;
+    }
+
+    &Icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  &Contact {
+    &Container {
+      display: flex;
+      gap: 0.5rem;
+      border: 1px solid #eaf0ff;
+      border-radius: 0.5rem;
+      padding: 0.625rem;
+      background-color: #f9fafb;
+      overflow: hidden;
+    }
+
+    &Icon {
+      width: 25px;
+      height: 25px;
+      padding: 0rem 0.3rem;
+      background: linear-gradient(90deg, #eaf0ff 25%, #d9e9fa 50%, #eaf0ff 75%);
+      background-size: 200% 100%;
+      animation: shimmer 2s infinite;
+    }
+  }
+}

@@ -1,0 +1,19 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.playEmptyStateMetadata {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+
+  &Avatar {
+    flex-shrink: 0;
+  }
+
+  &Text {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+}

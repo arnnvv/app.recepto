@@ -1,0 +1,32 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.userMessage {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  margin-left: auto;
+  max-width: 80%;
+  padding: 0.8rem 1rem;
+  border-radius: 0.5rem;
+  border: 2px solid theme.$Recepto-Brand-500;
+  background-color: theme.$Recepto-Brand-500;
+  box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+
+  &Content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    width: 100%;
+  }
+
+  &SenderName {
+    @include typography.Tag-L;
+    color: theme.$Recepto-Base-White;
+  }
+
+  &Text {
+    @include typography.Heading-Title-XS;
+    color: theme.$Recepto-Base-White;
+  }
+}

@@ -1,0 +1,338 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+@use "sass:color";
+
+// --- Variables & Tokens ---
+$timeline-color: theme.$Recepto-Grey-Light-200;
+$timeline-width: 2px;
+$dot-size: 32px;
+$card-radius: 16px; // Slightly softer curve
+$transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// --- Mixins ---
+@mixin glass-panel {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.6);
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+// --- Main Container ---
+.demoContainer {
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 3rem 4rem;
+}
+
+// --- Header ---
+.pageHeader {
+  margin-bottom: 3rem;
+
+  h1 {
+    @include typography.Heading-Display-S;
+    color: theme.$Recepto-Grey-Light-900;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  p.sectionDescription {
+    @include typography.Body-M;
+    color: theme.$Recepto-Grey-Light-700;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+}
+
+// --- Filters Section ---
+.compactFiltersSection {
+  max-width: 1000px;
+  margin-bottom: 3rem;
+  background: white;
+  border-radius: $card-radius;
+  padding: 1.5rem;
+  border: 1px solid theme.$Recepto-Grey-Light-100;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.compactFiltersHeader {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.clearFilters {
+  @include typography.Body-XS;
+  font-weight: 600;
+  color: theme.$Recepto-Error-600;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: $transition-base;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+
+  &:hover {
+    background: theme.$Recepto-Error-50;
+  }
+}
+
+.compactFiltersRow {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.compactFilterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  // Custom scrollbar for horizontal scrolling on mobile
+  @media (max-width: 768px) {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+}
+
+.compactFilterLabel {
+  @include typography.Body-XS;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: theme.$Recepto-Grey-Light-400;
+  font-weight: 700;
+  font-size: 0.7rem;
+}
+
+.filterTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.compactFilterTag {
+  @include typography.Body-S;
+  background: theme.$Recepto-White;
+  color: theme.$Recepto-Grey-Light-600;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 100px; // Pill shape
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: $transition-base;
+  font-weight: 500;
+  font-size: 0.875rem;
+
+  &:hover {
+    border-color: theme.$Recepto-Grey-Light-400;
+    background: theme.$Recepto-Grey-Light-50;
+  }
+
+  &.active {
+    background: theme.$Recepto-Brand-50;
+    color: theme.$Recepto-Brand-600;
+    border-color: theme.$Recepto-Brand-300;
+
+    &:hover {
+      background: theme.$Recepto-Brand-100;
+      border-color: theme.$Recepto-Brand-400;
+    }
+
+    .categoryIcon {
+      color: theme.$Recepto-Brand-600;
+    }
+  }
+
+  // Remove the playful color backgrounds, keep it professional
+  &.categoryColor {
+    // Kept for specific category overrides if needed in future
+    border-width: 1px;
+  }
+}
+
+// --- Timeline ---
+.timelineSection {
+  position: relative;
+  padding-bottom: 4rem;
+}
+
+.timelineGroup {
+  margin-bottom: 3rem;
+  max-width: 1000px;
+  position: relative;
+}
+
+.dateSeparator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  position: sticky;
+  top: 0rem;
+  z-index: 10;
+  background: rgba(248, 250, 252, 0.95); // Match body bg
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  backdrop-filter: blur(4px);
+}
+
+.dateLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  span {
+    @include typography.Heading-Title-XS;
+    color: theme.$Recepto-Grey-Light-800;
+    font-weight: 700;
+  }
+
+  svg {
+    color: theme.$Recepto-Brand-500;
+  }
+}
+
+.dateStats {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Grey-Light-400;
+  font-weight: 500;
+}
+
+// Timeline Items
+.timelineItems {
+  position: relative;
+  padding-right: calc(#{$dot-size} / 2);
+  padding-left: calc(#{$dot-size} / 2 + 0.5rem); // Center line on the dots
+}
+
+.timelineItem {
+  position: relative;
+  padding-left: 2.5rem; // Space between dot and card
+  padding-bottom: 0.5rem;
+
+  &.lastItem {
+    padding-bottom: 3rem;
+
+    .timelineLine {
+      display: none;
+    }
+  }
+}
+
+.timelineLine {
+  position: absolute;
+  left: 0;
+  top: $dot-size; // Start below the dot
+  bottom: 0;
+  width: $timeline-width;
+  background: theme.$Recepto-Grey-Light-200;
+  transform: translateX(-50%);
+}
+
+.timelineDot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: $dot-size;
+  height: $dot-size;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid theme.$Recepto-Grey-Light-200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transform: translateX(-50%);
+  transition: $transition-base;
+
+  // Icon inside dot
+  svg {
+    width: 14px;
+    height: 14px;
+    color: theme.$Recepto-Grey-Light-400;
+    transition: $transition-base;
+  }
+
+  // Active/Hover state for dot
+  .timelineItem:hover & {
+    border-color: theme.$Recepto-Brand-500;
+    // box-shadow: 0 0 0 4px theme.$Recepto-Brand-50;
+
+    svg {
+      color: theme.$Recepto-Brand-600;
+    }
+  }
+
+  // Variant colors - kept minimal
+  // We can use the 'categoryDotX' classes to just subtly change border color if we want,
+  // or just unify them for elegance. Let's unify for now, or match brand color.
+}
+
+// --- Card Wrapper ---
+.cardWrapper {
+  transition: $transition-base;
+}
+
+// --- Empty State ---
+.emptyState {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: $card-radius;
+  border: 1px dashed theme.$Recepto-Grey-Light-300;
+
+  .emptyIcon {
+    color: theme.$Recepto-Grey-Light-300;
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    @include typography.Heading-Title-XS;
+    color: theme.$Recepto-Grey-Light-900;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: theme.$Recepto-Grey-Light-500;
+  }
+}
+
+// --- Loading ---
+.loadMoreTrigger {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+
+  .loadMoreSpinner {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: theme.$Recepto-Grey-Light-500;
+    font-size: 0.875rem;
+
+    .loadingIcon {
+      animation: spin 2s linear infinite;
+    }
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

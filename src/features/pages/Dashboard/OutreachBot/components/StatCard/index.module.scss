@@ -1,0 +1,203 @@
+@use "@theme" as theme;
+@use "@typography" as typography;
+
+.statCard {
+  background: theme.$Recepto-Base-White;
+  border-radius: 12px;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  padding: 1rem 1rem 0 1rem; // Removed bottom padding completely
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.statCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px; // Reduced margin from 24px
+}
+
+.statCardHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.statCardChannelIcon {
+  width: 32px; // Increased from 24px
+  height: 32px; // Increased from 24px
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.statCardHeaderTitle {
+  // @include typography.Body-S($font-size: 14px, $font-weight: 500);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px; // Reduced to 14px as requested
+  font-weight: 500;
+  line-height: 20px; // Adjusted line height for smaller font
+  color: theme.$Recepto-Grey-Light-900;
+}
+
+.statCardHeaderRightIcon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+.statsCardFooterTimeDifference {
+  font-family: "Plus Jakarta Sans", sans-serif; // Changed to Plus Jakarta Sans
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: theme.$Recepto-Grey-Light-500;
+  margin-left: auto;
+}
+
+// .statCardTimePeriodDropdown { ... }
+
+.statCardMain {
+  margin-bottom: 24px; // Increased space between Main value and Bottom segments
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.statCardValue {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 30px; // Reduced size (was 36px)
+  font-weight: 500; // Reduced weight (was 600)
+  line-height: 38px;
+  letter-spacing: -0.02em;
+  color: theme.$Recepto-Grey-Light-900;
+  margin: 0;
+
+  .statCardValueLoader {
+    display: inline-flex;
+    align-items: center;
+    color: theme.$Recepto-Grey-Light-500;
+    animation: statCardLoaderSpin 0.8s linear infinite;
+  }
+}
+
+@keyframes statCardLoaderSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.statCardForecast {
+  display: flex;
+  align-items: center;
+}
+
+.statCardForecastLabel {
+  font-family: "JetBrains Mono", monospace; // Changed to JetBrains Mono as requested
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: theme.$Recepto-Grey-Light-500;
+}
+
+.statCardSegments {
+  display: flex;
+  width: 100%;
+  gap: 0; // No gap, using padding/borders
+}
+
+.statCardSegment {
+  flex: 1;
+  position: relative;
+  cursor: pointer;
+  padding-right: 16px;
+
+  &:last-child {
+    padding-right: 0;
+  }
+}
+
+.statCardSegmentWithBorder {
+  padding-left: 16px;
+  border-left: 1px solid theme.$Recepto-Grey-Light-200;
+}
+
+.statCardSegmentContent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.statCardSegmentLabel {
+  font-family: "Plus Jakarta Sans", sans-serif; // Changed to Plus Jakarta Sans
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.statCardSegmentLabelSelected {
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Light-700;
+}
+
+.statCardSegmentLabelUnselected {
+  font-weight: 400;
+  color: theme.$Recepto-Grey-Light-500;
+}
+
+.statCardSegmentBarContainer {
+  height: 8px;
+  width: 100%;
+  background-color: transparent; // Container itself might be transparent, or maybe grey?
+  // Snippet usually implies a track. Let's make a track.
+  // Actually, snippet doesn't clearly show a track for the empty part, but standard UI does.
+  // "statCardSegmentBarContainer" in user snippet has no special styling?
+}
+
+.statCardSegmentBar {
+  height: 8px;
+  border-radius: 4px; // Fully rounded
+  // Width set inline
+}
+
+.statCardSegmentBarSelected {
+  opacity: 1;
+}
+
+.statCardSegmentBarUnselected {
+  opacity: 0.4;
+}
+
+// Colors matching the snippet classes
+// _linkedin-primary_...
+.linkedin-primary {
+  background-color: #0a66c2; // LinkedIn Blue
+}
+
+// _linkedin-secondary_...
+.linkedin-secondary {
+  background-color: #0a66c2;
+  opacity: 0.6; // Or a specific lighter hex if known, but opacity is safe for "secondary"
+}
+
+// _linkedin-tertiary_...
+.linkedin-tertiary {
+  background-color: #0a66c2;
+  opacity: 0.3;
+}
+
+// Email colors (keeping existing or adapting)
+.email-primary {
+  background-color: theme.$Recepto-Brand-500;
+}
+
+.email-secondary {
+  background-color: theme.$Recepto-Brand-300;
+}

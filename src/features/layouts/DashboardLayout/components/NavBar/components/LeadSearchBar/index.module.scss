@@ -1,0 +1,53 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.leadSearchBar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 2.75rem;
+  border: 1.5px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  transition: border-color 0.3s ease;
+  width: 100%; // Make it fill the available width
+  background-color: theme.$Recepto-White; // Add white background
+  box-sizing: border-box; // Ensure padding is included in width calculation
+
+  &:focus-within {
+    border-color: theme.$Recepto-Primary;
+  }
+
+  &IconButton,
+  &ClearButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  &ClearButton {
+    background-color: #edeff2;
+    border-radius: 50%;
+    padding: 0.1rem;
+  }
+
+  &Input {
+    height: 100%;
+    outline: none;
+    border: none;
+    font-size: 1.1rem;
+    color: theme.$Recepto-Text-Gray;
+    font-weight: 500;
+    width: 100%;
+
+    &::placeholder {
+      color: theme.$Recepto-Grey-Light-400;
+      font-weight: 400;
+      font-size: 1rem;
+    }
+  }
+}

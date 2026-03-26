@@ -1,0 +1,310 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.settingsContainer {
+  padding: 1rem 1.5rem 6rem 1.5rem;
+  max-width: 75rem;
+  margin: 0 auto;
+  margin-bottom: 3rem;
+
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.settingsDescription {
+  color: #475569;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.settingsSections {
+  display: flex;
+  flex-direction: column;
+}
+
+.subHeading {
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.subHeadingDescription {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.billingDetailsContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+
+  &Info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &Btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #3ecf8e;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    font-weight: 700;
+    gap: 0.2rem;
+    cursor: pointer;
+    background-color: #3ecf8e;
+    color: white;
+
+    &:hover {
+      background-color: #2eb878;
+    }
+  }
+}
+
+.logoutContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+
+  &Info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &Btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    font-weight: 700;
+    gap: 0.2rem;
+    cursor: pointer;
+
+    &:hover {
+      background-color: theme.$Recepto-Hover;
+    }
+  }
+}
+
+.optoutContainer {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 0.5rem;
+
+  &Link {
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  &Item {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+  }
+
+  &Info {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.emailToggle {
+  .switchLabel {
+    position: relative;
+    display: inline-block;
+    width: 2.2rem;
+    height: 1.5rem;
+
+    .switchInput {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switchSlider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      border-radius: 34px;
+      transition: background-color 0.4s ease;
+
+      &::before {
+        content: "";
+        position: absolute;
+        height: 9px;
+        width: 9px;
+        border-radius: 50%;
+        left: 6px;
+        bottom: 7px;
+        background-color: white;
+        transition: transform 0.4s ease;
+      }
+    }
+
+    .switchInput:checked + .switchSlider {
+      background: theme.$Recepto-Primary;
+
+      &::before {
+        transform: translateX(12px);
+      }
+    }
+  }
+}
+
+.emailNotificationContainer {
+  display: flex;
+  flex-flow: column;
+  align-items: start;
+  gap: 1rem;
+
+  &Configuration {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &Info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &Item {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: start;
+    gap: 1.5rem;
+
+    &Info {
+      display: flex;
+      flex-flow: column nowrap;
+      width: 100%;
+      gap: 1rem;
+
+      &Header {
+        display: flex;
+        flex-flow: row nowrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+
+        &Title {
+          font-size: 1rem;
+          font-weight: 600;
+          color: theme.$Recepto-Text-Black;
+        }
+
+        &Value {
+          background-color: white;
+          padding: 1rem 1.5rem;
+          border-radius: 0.75rem;
+          display: flex;
+          flex-flow: column nowrap;
+          justify-content: center;
+          align-items: center;
+          font-weight: 500;
+          color: theme.$Recepto-Grey-Light-600;
+          border: 1px solid theme.$Recepto-Grey-Stroke-Light;
+        }
+      }
+
+      &Slider {
+        &Marks {
+          display: flex;
+          flex-flow: row nowrap;
+          justify-content: space-between;
+          gap: 1rem;
+
+          &Label {
+            position: relative;
+            display: flex;
+            flex-flow: column nowrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+
+            &Indicator {
+              margin-bottom: 1.75rem;
+              width: 0.15rem;
+              height: 0.5rem;
+              border-radius: 1.5rem;
+              background-color: theme.$Recepto-Grey-Light-200;
+            }
+
+            &Text {
+              position: absolute;
+              top: 0.75rem;
+              font-size: 1rem;
+              font-weight: 500;
+              color: theme.$Recepto-Grey-Light-600;
+            }
+          }
+        }
+      }
+
+      &Frequency {
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        align-items: start;
+        gap: 0.25rem;
+
+        &Title {
+          font-size: 1rem;
+          font-weight: 600;
+          color: theme.$Recepto-Text-Black;
+        }
+
+        &Description {
+          font-size: 1rem;
+          font-weight: 500;
+          color: theme.$Recepto-Grey-Light-500;
+        }
+
+        &Options {
+          padding: 1rem 0;
+          width: 100%;
+          display: flex;
+          flex-flow: row nowrap;
+          justify-content: space-between;
+
+          &Item {
+            display: flex;
+            flex-flow: row nowrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+
+            &Input {
+              height: 1.5rem;
+              width: 1.5rem;
+              vertical-align: middle;
+              accent-color: theme.$Recepto-Brand-500;
+              cursor: pointer;
+            }
+
+            &Label {
+              font-size: 1rem;
+              font-weight: 600;
+              color: theme.$Recepto-Grey-Light-600;
+            }
+          }
+        }
+      }
+    }
+  }
+}

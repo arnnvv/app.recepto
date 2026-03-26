@@ -1,0 +1,180 @@
+@use "@theme" as theme;
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.shimmer {
+  animation: shimmer 1.5s infinite linear;
+  background: linear-gradient(to right, #f0f0f0 8%, #e0e0e0 18%, #f0f0f0 33%);
+  background-size: 800px 104px;
+  border-radius: 4px;
+}
+
+.tasksTableShimmer {
+  width: 100%;
+  background: theme.$Recepto-Base-White;
+  overflow: hidden;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.tableHeader {
+  background: #f8fafc;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.headerRow {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 0.8fr 1fr 1fr 0.6fr;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  align-items: center;
+  min-height: 3rem;
+}
+
+.tableBody {
+  background: theme.$Recepto-Base-White;
+}
+
+.bodyRow {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 0.8fr 1fr 1fr 0.6fr;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  min-height: 4.5rem;
+
+  &:hover {
+    background-color: #f8fafc;
+  }
+}
+
+.cellTask,
+.cellPlay,
+.cellPriority,
+.cellLeads,
+.cellDueSince,
+.cellOwner {
+  display: flex;
+  align-items: center;
+}
+
+.headerTextShimmer {
+  @extend .shimmer;
+  height: 14px;
+  width: 80px;
+}
+
+// Task Cell Shimmer
+.taskCell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.taskIconShimmer {
+  @extend .shimmer;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.taskContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  flex: 1;
+}
+
+.taskTypeShimmer {
+  @extend .shimmer;
+  height: 16px;
+  width: 180px;
+}
+
+.taskMetaShimmer {
+  @extend .shimmer;
+  height: 12px;
+  width: 120px;
+}
+
+// Play Cell Shimmer
+.playBadgeShimmer {
+  @extend .shimmer;
+  height: 28px;
+  width: 140px;
+  border-radius: 6px;
+}
+
+// Priority Cell Shimmer
+.priorityIndicatorShimmer {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.priorityBarShimmer {
+  @extend .shimmer;
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+}
+
+// Leads Cell Shimmer
+.leadsProgressShimmer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  width: 100%;
+}
+
+.progressBarShimmer {
+  @extend .shimmer;
+  height: 8px;
+  width: 100%;
+  border-radius: 4px;
+}
+
+.leadsCountShimmer {
+  @extend .shimmer;
+  height: 12px;
+  width: 50px;
+}
+
+// Due Since Cell Shimmer
+.dueSinceShimmer {
+  @extend .shimmer;
+  height: 16px;
+  width: 90px;
+  border-radius: 4px;
+}
+
+// Owner Cell Shimmer
+.ownerBadgeShimmer {
+  @extend .shimmer;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}

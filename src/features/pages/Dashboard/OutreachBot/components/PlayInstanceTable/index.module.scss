@@ -1,0 +1,294 @@
+@use "@theme" as theme;
+@use "@typography" as typography;
+
+.playInstanceTableWrapper {
+  :global(.campaignTableBodyRow) {
+    > td {
+      vertical-align: middle;
+    }
+  }
+
+  :global(.campaignTableBodyCell) {
+    vertical-align: middle;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+  }
+
+  :global(.campaignTableBodyCell:first-child) {
+    padding-left: 1.5rem;
+    padding-right: 2.5rem;
+  }
+
+  :global(.campaignTableBodyCell:nth-child(2)) {
+    padding-left: 2rem;
+    padding-right: 1.5rem;
+  }
+
+  :global(.campaignTableHeaderCell:first-child) {
+    padding-left: 1.5rem;
+    padding-right: 2.5rem;
+  }
+
+  :global(.campaignTableHeaderCell:nth-child(2)) {
+    padding-left: 2rem;
+    padding-right: 1.5rem;
+  }
+
+  :global(.campaignTableBodyCellCenter) {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+.playsCell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.playsCellIconBadge {
+  width: 29px;
+  height: 29px;
+  border-radius: 7px;
+  border: 2px solid theme.$Recepto-Base-White;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  svg {
+    width: 17px;
+    height: 17px;
+    color: theme.$Recepto-Base-White;
+  }
+}
+
+.playsCellIcon {
+  width: 17px;
+  height: 17px;
+  color: theme.$Recepto-Base-White;
+}
+
+.playsCellText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.playsCellName {
+  @include typography.Heading-Title-S;
+  color: theme.$Recepto-Grey-Dark-800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playsCellDecisionMakers {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-600;
+  font-size: 12px;
+}
+
+.sequenceNameCell {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.selectSequenceCta {
+  @include typography.Body-S;
+  color: theme.$Recepto-Brand-500;
+  font-weight: 600;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.375rem;
+  background-color: theme.$Recepto-Brand-50;
+  border: 1px solid theme.$Recepto-Brand-200;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+
+  &:hover {
+    background-color: theme.$Recepto-Brand-100;
+    border-color: theme.$Recepto-Brand-300;
+  }
+}
+
+.sequenceNameWithOpen {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.sequenceName {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-700;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sequenceNameOpen {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  @include typography.Body-S;
+  color: theme.$Recepto-Brand-500;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  flex-shrink: 0;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.sequenceNameOpenIcon {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.sequenceNameOpen:hover .sequenceNameOpenIcon {
+  transform: translateX(2px);
+}
+
+.instanceName {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-900;
+  font-weight: 500;
+}
+
+.statusBadgeWrap {
+  display: inline-block;
+  width: fit-content;
+}
+
+.statusBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  width: fit-content;
+  @include typography.Tag-M;
+
+  &.active {
+    background-color: theme.$Recepto-Success-50;
+    color: theme.$Recepto-Success-700;
+    border: 1px solid theme.$Recepto-Success-200;
+
+    .statusDot {
+      background-color: theme.$Recepto-Success-500;
+    }
+  }
+
+  &.autoQualify {
+    background-color: theme.$Recepto-Brand-50;
+    color: theme.$Recepto-Brand-700;
+    border: 1px solid theme.$Recepto-Brand-200;
+
+    .statusDot {
+      background-color: theme.$Recepto-Brand-500;
+    }
+  }
+
+  &.manual {
+    background-color: theme.$Recepto-Grey-Light-50;
+    color: theme.$Recepto-Grey-Light-500;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+
+    .statusDot {
+      background-color: theme.$Recepto-Grey-Light-400;
+    }
+  }
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.statusDivider {
+  width: 1px;
+  height: 14px;
+  background-color: currentColor;
+  opacity: 0.18;
+}
+
+.statusBudget {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.statusBudgetIcon {
+  width: 13px;
+  height: 13px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.statusBudgetValue {
+  font-weight: 700;
+}
+
+.statusBudgetLabel {
+  opacity: 0.88;
+}
+
+.headerWithTooltip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-500;
+}
+
+.headerInfoIcon {
+  color: theme.$Recepto-Grey-Light-400;
+  cursor: help;
+}
+
+.statsContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  background-color: theme.$Recepto-Grey-Light-50;
+  width: fit-content;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+}
+
+.channelIcon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.statsValue {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-900;
+  font-weight: 500;
+}
+
+// Show "Open" in Sequence Name cell when row is hovered (plays with a sequence)
+:global(.campaignTableBodyRow:hover) {
+  .sequenceNameOpen {
+    opacity: 1;
+  }
+}

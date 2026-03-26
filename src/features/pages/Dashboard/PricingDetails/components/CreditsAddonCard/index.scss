@@ -1,0 +1,208 @@
+@use "@theme" as theme;
+
+// Variables
+$color-primary: #1e293b;
+$color-secondary: #64748b;
+$color-bg-light: #f8fafc;
+$color-border: #e2e8f0;
+$radius: 16px;
+
+.credits-addon-card {
+  background: #ffffff;
+  width: 40%;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    border-color: theme.$Recepto-Grey-Light-200;
+  }
+
+  // Low credits state
+  &--low {
+    border-color: #f59e0b; // Amber border for warning
+    // Optional: subtle yellow tint bg?
+    // background: #fffbeb;
+  }
+
+  // Compact Variant
+  &--compact {
+    width: auto;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    border: 1px solid $color-border;
+
+    .credits-addon-card-compact-content {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .credits-addon-card-credits-count {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: $color-primary;
+    }
+  }
+
+  // Standard Variant
+  &--standard {
+    padding: 0.75rem 1.25rem;
+    border: 1px solid $color-border;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+    .credits-addon-card-standard-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.875rem;
+      flex-wrap: nowrap;
+    }
+
+    .credits-addon-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .credits-addon-card-icon {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: $color-bg-light;
+      border: 1px solid $color-border;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .credits-addon-card-icon-image {
+      width: 20px;
+      height: 20px;
+    }
+
+    .credits-addon-card-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .credits-addon-card-balance {
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .credits-addon-card-credits-count {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: $color-primary;
+      line-height: 1.2;
+    }
+
+    .credits-addon-card-credits-label {
+      font-size: 0.75rem;
+      color: $color-secondary;
+      font-weight: 500;
+      text-transform: lowercase;
+      white-space: nowrap;
+    }
+
+    .credits-addon-card-warning {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: #f59e0b;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .credits-addon-card-button {
+      background: $color-primary;
+      color: white;
+      border: none;
+      padding: 0.5rem 0.875rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.8125rem;
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+
+      &:hover {
+        background: #0f172a;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+
+  // Prominent Variant
+  &--prominent {
+    width: 100%;
+    padding: 2rem;
+    border: 1px solid $color-border;
+
+    .credits-addon-card-prominent-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .credits-addon-card-prominent-title {
+      font-family: "Georgia", serif; // Match PricingCard header
+      font-size: 1.5rem;
+      color: $color-primary;
+      margin: 0 0 0.5rem 0;
+    }
+
+    // ... (rest of prominent styles can follow general updates)
+    // For now assuming 'standard' is the main one used in the banner based on index.tsx
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .credits-addon-card--standard {
+    width: 100%;
+    padding: 0.75rem 1rem;
+
+    .credits-addon-card-standard-content {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .credits-addon-card-icon {
+      width: 32px;
+      height: 32px;
+    }
+
+    .credits-addon-card-credits-count {
+      font-size: 1.125rem;
+    }
+
+    .credits-addon-card-button {
+      width: 100%;
+      justify-content: center;
+      padding: 0.625rem 1rem;
+    }
+  }
+}

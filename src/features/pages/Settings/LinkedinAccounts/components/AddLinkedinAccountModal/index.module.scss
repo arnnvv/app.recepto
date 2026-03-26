@@ -1,0 +1,642 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.modalWrapper {
+  width: 100%;
+  max-width: 840px;
+  max-height: 90vh;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+
+  &Logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &Title {
+    @include typography.Heading-Title-L($line-height: 22px);
+    color: theme.$Recepto-Grey-Light-900;
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.modalForm {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 80vh;
+}
+
+.formContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem 0 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.securityIntro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 12px;
+  background: theme.$Recepto-White;
+}
+
+.securityIntroMain {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.securityIntroIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+  color: theme.$Recepto-Brand-700;
+  background: theme.$Recepto-Brand-50;
+}
+
+.securityIntroCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.securityIntroTitle {
+  @include typography.Heading-Title-S($line-height: 20px);
+  color: theme.$Recepto-Grey-Light-900;
+  margin: 0;
+  font-weight: 600;
+}
+
+.securityIntroDescription {
+  @include typography.Body-S($line-height: 150%, $font-weight: 500);
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0;
+  max-width: 480px;
+}
+
+.securityBlogLink {
+  @include typography.Tag-M;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 36px;
+  width: fit-content;
+  padding: 0.5rem 0.75rem;
+  color: theme.$Recepto-Brand-700;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 8px;
+  background: theme.$Recepto-Brand-50;
+  border: 1px solid theme.$Recepto-Brand-200;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+  flex-shrink: 0;
+
+  &:hover {
+    color: theme.$Recepto-Brand-800;
+    background: theme.$Recepto-Brand-100;
+    border-color: theme.$Recepto-Brand-300;
+  }
+}
+
+.formSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.compactSection {
+  width: min(100%, calc((100% - 1.5rem) / 2));
+}
+
+.credentialsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  @include typography.Body-S($font-size: 13px, $line-height: 140%, $font-weight: 600);
+  color: theme.$Recepto-Grey-Light-800;
+  font-weight: 600;
+}
+
+.labelAlias {
+  @include typography.Body-S($font-size: 13px, $line-height: 140%, $font-weight: 500);
+  color: theme.$Recepto-Grey-Light-600;
+  font-weight: 500;
+}
+
+.required {
+  color: theme.$Recepto-Error-600;
+}
+
+.optional {
+  color: theme.$Recepto-Grey-Light-500;
+  font-weight: 400;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tutorialLink {
+  @include typography.Body-S;
+  color: theme.$Recepto-Brand-600;
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+
+  &:hover {
+    color: theme.$Recepto-Brand-700;
+    text-decoration: underline;
+  }
+}
+
+.input {
+  @include typography.Body-S($font-size: 14px, $line-height: 20px, $font-weight: 500);
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 6px;
+  color: theme.$Recepto-Grey-Light-900;
+  background: theme.$Recepto-White;
+  transition: all 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: theme.$Recepto-Brand-600;
+    box-shadow: 0 0 0 3px rgba(63, 100, 239, 0.1);
+  }
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-400;
+  }
+
+  &:disabled {
+    background: theme.$Recepto-Grey-Light-50;
+    cursor: not-allowed;
+    color: theme.$Recepto-Grey-Light-500;
+  }
+
+  &Error {
+    border-color: theme.$Recepto-Error-600;
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    }
+  }
+}
+
+.passwordWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.passwordToggle {
+  position: absolute;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: theme.$Recepto-Grey-Light-500;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: theme.$Recepto-Grey-Light-700;
+  }
+}
+
+.helpText {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-700;
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
+.helpLink {
+  color: theme.$Recepto-Brand-600;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:hover {
+    color: theme.$Recepto-Brand-700;
+  }
+}
+
+.helpNote {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Grey-Light-600;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.fieldNote {
+  @include typography.Caption($font-size: 11px, $line-height: 140%, $font-weight: 500);
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0;
+}
+
+.fieldMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.inlineBlogLink {
+  @include typography.Body-XS($line-height: 140%, $font-weight: 600);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: theme.$Recepto-Brand-700;
+  text-decoration: none;
+  font-weight: 500;
+
+  &:hover {
+    color: theme.$Recepto-Brand-800;
+    text-decoration: underline;
+  }
+}
+
+.errorText {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Error-600;
+  margin-top: 0.25rem;
+}
+
+.apiError {
+  padding: 0.875rem 1rem;
+  background: theme.$Recepto-Error-50;
+  border: 1px solid theme.$Recepto-Error-200;
+  border-radius: 6px;
+  @include typography.Body-S;
+  color: theme.$Recepto-Error-700;
+  margin-top: 1rem;
+}
+
+.otpInfo {
+  margin-bottom: 1rem;
+}
+
+.otpDescription {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-700;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.optionalSettings {
+  margin-top: 0.5rem;
+}
+
+.optionalSettingsToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: theme.$Recepto-Grey-Light-50;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 6px;
+  cursor: pointer;
+  @include typography.Body-M($line-height: 150%, $font-weight: 500);
+  color: theme.$Recepto-Grey-Light-800;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-100;
+  }
+
+  span {
+    font-weight: 500;
+  }
+
+  svg {
+    color: theme.$Recepto-Grey-Light-600;
+  }
+}
+
+.optionalSettingsContent {
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.settingsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.settingsSectionTitle {
+  @include typography.Body-S($font-size: 13px, $line-height: 140%, $font-weight: 600);
+  color: theme.$Recepto-Grey-Light-900;
+  font-weight: 600;
+  margin: 0;
+}
+
+.checkboxGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  cursor: pointer;
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-700;
+
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: theme.$Recepto-Brand-600;
+  }
+
+  &:hover {
+    color: theme.$Recepto-Grey-Light-900;
+  }
+}
+
+.radioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.radioLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-700;
+
+  input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: theme.$Recepto-Brand-600;
+  }
+
+  &:hover {
+    color: theme.$Recepto-Grey-Light-900;
+  }
+}
+
+.dropdownWrapper {
+  margin-left: 1.75rem;
+  margin-top: 0.5rem;
+}
+
+.localizationDropdown {
+  position: relative;
+  margin-top: 0;
+}
+
+.localizationDropdownTop {
+  .localizationDropdownMenu {
+    top: auto;
+    bottom: calc(100% + 0.25rem);
+  }
+}
+
+.localizationDropdownTrigger {
+  @include typography.Body-S;
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 6px;
+  color: theme.$Recepto-Grey-Light-900;
+  background: theme.$Recepto-White;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.localizationDropdownSelected {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.localizationDropdownChevron {
+  color: theme.$Recepto-Grey-Light-500;
+  transition: transform 0.15s ease;
+
+  &Open {
+    transform: rotate(180deg);
+  }
+}
+
+.localizationDropdownMenu {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  border-radius: 6px;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  background: theme.$Recepto-White;
+  box-shadow:
+    0 10px 15px -3px rgba(15, 23, 42, 0.1),
+    0 4px 6px -4px rgba(15, 23, 42, 0.1);
+  overflow-y: auto;
+  z-index: 1001; // Above modal overlay (1000)
+  scrollbar-width: thin;
+  scrollbar-color: theme.$Recepto-Grey-Light-300 transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: theme.$Recepto-Grey-Light-300;
+    border-radius: 3px;
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-400;
+    }
+  }
+}
+
+.localizationDropdownOption {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-50;
+  }
+}
+
+.localizationDropdownOptionContent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.localizationDropdownFlag {
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.modalFooter {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid theme.$Recepto-Grey-Light-200;
+  margin-top: 0.5rem;
+}
+
+.connectingHint {
+  @include typography.Caption($font-size: 11px, $line-height: 140%, $font-weight: 500);
+  color: theme.$Recepto-Grey-Light-700;
+  margin: 0;
+  padding: 0.5rem 0;
+}
+
+.modalFooterActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.cancelButton,
+.loginButton {
+  @include typography.Tag-L;
+  padding: 0.625rem 1.25rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+
+.cancelButton {
+  background: theme.$Recepto-White;
+  color: theme.$Recepto-Grey-Light-700;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-50;
+  }
+}
+
+.loginButton {
+  background: theme.$Recepto-Brand-600;
+  color: theme.$Recepto-White;
+
+  &:hover {
+    background: theme.$Recepto-Brand-700;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &Connecting {
+    opacity: 0.9;
+    position: relative;
+  }
+}
+
+@media (max-width: 640px) {
+  .modalWrapper {
+    width: 90vw;
+  }
+
+  .compactSection {
+    width: 100%;
+  }
+
+  .credentialsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .securityIntro {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+  }
+
+  .securityIntroMain {
+    gap: 0.75rem;
+  }
+
+  .securityBlogLink {
+    width: 100%;
+  }
+
+  .modalFooter {
+    flex-direction: column-reverse;
+
+    button {
+      width: 100%;
+    }
+  }
+}

@@ -1,0 +1,37 @@
+@use "@theme" as theme;
+.buy-credits-page-content-left-credits-slider {
+  width: 100%;
+  padding: 1.5rem 0;
+  .slider-container {
+    padding: 0rem 0.5rem;
+  }
+  .slider-marks-container {
+    display: flex;
+    justify-content: space-between;
+
+    .slider-mark {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      width: 20px;
+
+      .slider-mark-indicator {
+        height: 8px;
+        width: 1px;
+        background-color: theme.$Recepto-Grey-Light-200;
+        margin-bottom: 2px;
+      }
+      .slider-mark-text {
+        font-size: 0.75rem;
+        color: #718096;
+        font-weight: 500;
+      }
+    }
+    .slider-mark:nth-child(2n) {
+      .slider-mark-text {
+        display: none;
+      }
+    }
+  }
+}

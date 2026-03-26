@@ -1,0 +1,85 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.aiMessage {
+  display: flex;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 85%;
+  padding: 1rem 1rem;
+  border-radius: 0.5rem;
+  border-left: 2px solid theme.$Recepto-Brand-500;
+  background-color: theme.$Recepto-Base-White;
+  box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+
+  &Content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+
+    &Header {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+  }
+
+  &Sender {
+    &Logo {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    &Name {
+      @include typography.Heading-Title-S;
+      color: theme.$Recepto-Grey-Light-700;
+    }
+  }
+
+  &Body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+
+    &Text {
+      @include typography.Body-M;
+      color: theme.$Recepto-Grey-Light-500;
+    }
+
+    &Title {
+      @include typography.Body-S;
+      color: theme.$Recepto-Grey-Light-600;
+    }
+
+    &BulbContainer {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 0.5rem;
+      border-radius: 6px;
+      background-color: theme.$Recepto-Brand-50;
+    }
+
+    &Bulb {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+
+      &Icon {
+        width: 1rem;
+        height: 1rem;
+      }
+
+      &Text {
+        @include typography.Body-XS;
+        color: theme.$Recepto-Grey-Light-600;
+      }
+    }
+
+    &Description {
+      @include typography.Body-XS;
+      color: theme.$Recepto-Grey-Light-600;
+    }
+  }
+}

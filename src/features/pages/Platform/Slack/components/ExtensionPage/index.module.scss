@@ -1,0 +1,245 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+.extensionPage {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem; // Reduced gap
+  padding: 1rem; // Reduced padding
+  text-align: center;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  animation: fadeIn 0.6s ease-out;
+  min-height: auto; // Let parent handle height
+
+  &Hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem; // Reduced gap
+  }
+
+  &Badge {
+    background: rgba(theme.$Recepto-Brand-500, 0.1);
+    border: 1px solid rgba(theme.$Recepto-Brand-500, 0.2);
+    padding: 0.25rem 0.75rem; // Reduced padding
+    border-radius: 100px;
+    margin-bottom: 0.25rem;
+
+    &Text {
+      @include typography.Tag-M($font-weight: 700);
+      font-size: 0.75rem; // Smaller font
+      color: theme.$Recepto-Brand-600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  }
+
+  &Title {
+    // @include typography.Heading-Display-S($font-size: 3.5rem, $line-height: 1.1);
+    font-size: 2.5rem; // Reduced from 3.5rem
+    line-height: 1.1;
+    font-weight: 800;
+    color: theme.$Recepto-Grey-Dark-900;
+    margin: 0;
+
+    &Highlight {
+      background: linear-gradient(135deg, theme.$Recepto-Brand-600 0%, #7b61ff 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+  }
+
+  &Subtitle {
+    @include typography.Body-M($font-size: 1rem); // Reduced from 1.25rem
+    color: theme.$Recepto-Grey-Light-600;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.4; // Tighter line height
+  }
+
+  &Actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem; // Reduced gap
+    margin-top: 0.5rem;
+  }
+
+  &Button {
+    background: theme.$Recepto-Brand-600;
+    color: white;
+    padding: 0.8rem 2rem; // Reduced button padding
+    border-radius: 100px;
+    border: none;
+    font-size: 1rem; // Reduced font size
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 8px 16px -4px rgba(theme.$Recepto-Brand-600, 0.4);
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -5px rgba(theme.$Recepto-Brand-600, 0.5);
+      background: theme.$Recepto-Brand-500;
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    &Icon {
+      width: 20px; // Smaller icon
+      height: 20px;
+    }
+  }
+
+  &Trust {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    @include typography.Body-XS();
+    color: theme.$Recepto-Grey-Light-500;
+
+    &Icon {
+      width: 16px;
+      height: 16px;
+      opacity: 0.7;
+    }
+  }
+
+  &Visual {
+    width: 100%;
+    margin: 1rem 0; // Reduced margin
+
+    &Connector {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem; // Reduced gap
+    }
+
+    &Circle {
+      width: 48px; // Reduced from 64px
+      height: 48px;
+      padding: 0.5rem;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border: 1px solid theme.$Recepto-Grey-Light-100;
+      position: relative;
+      z-index: 2;
+
+      img {
+        width: 24px; // Reduced icon size
+        height: 24px;
+        object-fit: contain;
+      }
+
+      &Main {
+        width: 64px; // Reduced from 80px
+        height: 64px;
+        border: 2px solid rgba(theme.$Recepto-Brand-500, 0.1);
+
+        img {
+          width: 32px; // Reduced
+          height: 32px;
+        }
+
+        // Pulse effect
+        &::after {
+          content: "";
+          position: absolute;
+          top: -4px;
+          left: -4px;
+          right: -4px;
+          bottom: -4px;
+          border-radius: 50%;
+          border: 1px solid rgba(theme.$Recepto-Brand-500, 0.3);
+          animation: pulse 2s infinite;
+        }
+      }
+    }
+
+    &Line {
+      flex: 1;
+      max-width: 40px; // Reduced max-width
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        theme.$Recepto-Grey-Light-200 0%,
+        theme.$Recepto-Brand-200 50%,
+        theme.$Recepto-Grey-Light-200 100%
+      );
+      position: relative;
+    }
+  }
+
+  &Features {
+    width: 100%;
+  }
+
+  &Footer {
+    @include typography.Body-XS();
+    color: theme.$Recepto-Grey-Light-400;
+    margin-top: 1rem;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+
+  70% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .extensionPage {
+    &Title {
+      font-size: 2.5rem;
+    }
+
+    &Visual {
+      &Connector {
+        gap: 0.5rem;
+      }
+
+      &Line {
+        max-width: 30px;
+      }
+    }
+  }
+}

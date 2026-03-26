@@ -1,0 +1,467 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+@use "sass:color";
+
+.whatsappLoginContainer,
+.whatsappLoginContainer * {
+  box-sizing: border-box;
+  margin: 0;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+.whatsappLoginContainer {
+  min-height: 40vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  position: relative;
+  border-radius: 2rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(37, 211, 102, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    border-radius: 2rem;
+  }
+
+  &Header {
+    text-align: center;
+    margin-bottom: 2rem;
+
+    &Logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      margin-top: 1rem;
+
+      .receptoLogo {
+        height: 40px;
+        width: auto;
+      }
+
+      .whatsappLogo {
+        height: 40px;
+        width: auto;
+      }
+
+      .logoConnector {
+        display: flex;
+        align-items: center;
+        margin: 0 1.5rem;
+
+        .connectorPlus {
+          margin: 0 8px;
+          color: #6b7280;
+          font-size: 1.2rem;
+          font-weight: 500;
+        }
+      }
+    }
+
+    &Title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: theme.$Recepto-Grey-Dark-900;
+      padding: 0 1rem 0 1rem;
+    }
+
+    &Subtitle {
+      font-size: 1rem;
+      color: #6b7280;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+  }
+
+  &Content {
+    background: white;
+    border-radius: 20px;
+    box-shadow:
+      0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    padding: 3rem;
+    display: flex;
+    gap: 4rem;
+    align-items: flex-start;
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    width: 100%;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+
+    &Instructions {
+      flex: 1;
+      min-width: 300px;
+
+      &Title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        &::before {
+          content: "";
+          width: 4px;
+          height: 24px;
+          background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+          border-radius: 2px;
+        }
+      }
+    }
+
+    &Help {
+      list-style: none;
+      counter-reset: step-counter;
+
+      &Item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        &Number {
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 600;
+          font-size: 0.875rem;
+          flex-shrink: 0;
+          box-shadow: 0 2px 4px rgba(37, 211, 102, 0.2);
+        }
+
+        &Content {
+          flex: 1;
+          padding-top: 0.25rem;
+        }
+
+        &Text {
+          display: flex;
+          flex-flow: row wrap;
+          justify-content: start;
+          align-items: center;
+          gap: 0.375rem;
+          color: #475569;
+          font-size: 1rem;
+          line-height: 1.6;
+
+          b {
+            color: #1e293b;
+            font-weight: 600;
+          }
+        }
+
+        &Image {
+          width: 20px;
+          height: 20px;
+          border-radius: 4px;
+          background: #f1f5f9;
+          padding: 2px;
+          vertical-align: middle;
+        }
+      }
+    }
+
+    &QrSection {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    &Qrcode {
+      width: 280px;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+
+      &Wrapper {
+        width: 100%;
+        height: 100%;
+        background: white;
+        border-radius: 16px;
+        padding: 1rem;
+        box-shadow:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        border: 3px solid #f1f5f9;
+        position: relative;
+
+        &::before {
+          content: "";
+          position: absolute;
+          top: -3px;
+          left: -3px;
+          right: -3px;
+          bottom: -3px;
+          background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+          border-radius: 19px;
+          z-index: -1;
+          opacity: 0.1;
+        }
+      }
+
+      &Image {
+        border-radius: 8px;
+      }
+
+      &LoadingWrapper {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #f8fafc;
+        border-radius: 16px;
+        border: 2px dashed #cbd5e1;
+      }
+
+      &Loading {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 1rem;
+      }
+
+      &LoadingText {
+        color: #64748b;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      &Placeholder {
+        position: relative;
+        width: 256px;
+        height: 256px;
+        background: linear-gradient(
+          45deg,
+          #f0f0f0 25%,
+          #e0e0e0 25%,
+          #e0e0e0 50%,
+          #f0f0f0 50%,
+          #f0f0f0 75%,
+          #e0e0e0 75%,
+          #e0e0e0 100%
+        );
+        background-size: 20px 20px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .qrBlurOverlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          backdrop-filter: blur(4px);
+          border-radius: 8px;
+        }
+
+        .generateQrButton {
+          position: relative;
+          z-index: 1;
+          padding: 12px 24px;
+          background-color: theme.$Recepto-Brand-500;
+          color: theme.$Recepto-Base-White;
+          border: none;
+          border-radius: 8px;
+          cursor: pointer;
+          font-weight: 600;
+          transition: all 0.2s ease;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+          &:hover {
+            background-color: color.adjust(theme.$Recepto-Secondary, $lightness: -10%);
+            transform: translateY(-1px);
+          }
+
+          &:active {
+            transform: translateY(0);
+          }
+        }
+      }
+    }
+
+    &QrHelp {
+      color: #64748b;
+      font-size: 0.875rem;
+      max-width: 280px;
+      line-height: 1.5;
+    }
+  }
+
+  &Footer {
+    margin-top: 2rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+
+    &Security {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #6b7280;
+      font-size: 0.875rem;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+
+      svg {
+        flex-shrink: 0;
+      }
+
+      span {
+        font-weight: 500;
+      }
+    }
+  }
+
+  &Navigation {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    right: 0;
+    z-index: 10;
+
+    &Back,
+    &Close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b7280;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+        color: #111827;
+      }
+
+      svg {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    &Close {
+      margin-left: auto;
+    }
+  }
+
+  // Responsive design
+  @media (max-width: 768px) {
+    padding: 1rem;
+
+    &Header {
+      margin-bottom: 2rem;
+
+      &Title {
+        font-size: 2rem;
+      }
+
+      &Subtitle {
+        font-size: 1rem;
+      }
+    }
+
+    &Content {
+      flex-direction: column;
+      gap: 2rem;
+      padding: 2rem;
+
+      &Instructions {
+        min-width: unset;
+      }
+
+      &Qrcode {
+        width: 240px;
+        height: 240px;
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    &Content {
+      padding: 1.5rem;
+      border-radius: 16px;
+
+      &Qrcode {
+        width: 200px;
+        height: 200px;
+      }
+    }
+
+    &Header {
+      &Title {
+        font-size: 1.75rem;
+      }
+    }
+  }
+}
+
+.receptoLogo {
+  // Add any specific recepto logo styles here if needed
+}
+
+.whatsappLogo {
+  // Add any specific whatsapp logo styles here if needed
+}
+
+.logoConnector {
+  // Add any specific logo connector styles here if needed
+}
+
+.connectorPlus {
+  // Add any specific connector plus styles here if needed
+}
+
+.qrBlurOverlay {
+  // Add any specific blur overlay styles here if needed
+}
+
+.generateQrButton {
+  // Add any specific generate QR button styles here if needed
+}

@@ -1,0 +1,28 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  border: 1px solid theme.$Recepto-Brand-300;
+  background-color: theme.$Recepto-Brand-50;
+
+  &Bird {
+    width: 24px;
+    height: 24px;
+  }
+
+  &Text {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Brand-500;
+  }
+
+  &:hover {
+    background-color: theme.$Recepto-Brand-100;
+  }
+}

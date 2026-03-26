@@ -1,0 +1,48 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.reputationCell {
+  display: flex;
+  align-items: center;
+}
+
+.badge {
+  @include typography.Tag-L;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid;
+
+  &.excellent {
+    background: theme.$Recepto-Success-50;
+    color: theme.$Recepto-Success-700;
+    border-color: theme.$Recepto-Success-200;
+  }
+
+  &.good {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #fde68a;
+  }
+
+  &.moderate {
+    background: theme.$Recepto-Warning-50;
+    color: theme.$Recepto-Warning-700;
+    border-color: theme.$Recepto-Warning-200;
+  }
+
+  &.poor {
+    background: theme.$Recepto-Error-50;
+    color: theme.$Recepto-Error-700;
+    border-color: theme.$Recepto-Error-200;
+  }
+
+  &.na {
+    background: theme.$Recepto-Grey-Light-50;
+    color: theme.$Recepto-Grey-Light-600;
+    border-color: theme.$Recepto-Grey-Light-200;
+  }
+}

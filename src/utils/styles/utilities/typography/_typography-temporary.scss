@@ -1,0 +1,7 @@
+@mixin Sm-Bold($font-size: 14px, $line-height: 20px, $font-weight: 700, $letter-spacing: auto) {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: $font-weight;
+  line-height: $line-height;
+  letter-spacing: $letter-spacing;
+  font-size: $font-size;
+}

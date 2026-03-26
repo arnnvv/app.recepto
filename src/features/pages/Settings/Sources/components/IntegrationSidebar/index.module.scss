@@ -1,0 +1,78 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.integrationSidebar {
+  width: 240px;
+  min-width: 240px;
+  padding-right: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  @media (max-width: 1024px) {
+    width: 200px;
+    min-width: 200px;
+    padding-right: 1.5rem;
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+    min-width: 100%;
+    padding-right: 0;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+  }
+}
+
+.sidebarSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sidebarSectionTitle {
+  @include typography.Tag-L($font-weight: 600);
+  color: theme.$Recepto-Grey-Light-600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebarList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebarItem {
+  @include typography.Body-M($font-weight: 500);
+  color: theme.$Recepto-Grey-Light-700;
+  background: none;
+  border: none;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  width: 100%;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-100;
+    color: theme.$Recepto-Grey-Light-900;
+  }
+
+  &Active {
+    background-color: theme.$Recepto-Brand-50;
+    color: theme.$Recepto-Brand-600;
+    font-weight: 600;
+
+    &:hover {
+      background-color: theme.$Recepto-Brand-100;
+      color: theme.$Recepto-Brand-700;
+    }
+  }
+}

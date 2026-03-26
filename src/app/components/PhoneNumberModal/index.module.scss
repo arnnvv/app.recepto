@@ -1,0 +1,228 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal {
+  background: white;
+  border-radius: 12px;
+  max-width: 480px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 1.5rem 0;
+
+  h2 {
+    @include typography.Heading-Title-S;
+    color: theme.$Recepto-Grey-Light-900;
+    margin: 0;
+  }
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: theme.$Recepto-Grey-Light-500;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: all 0.2s;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-100;
+    color: theme.$Recepto-Grey-Light-700;
+  }
+}
+
+.content {
+  padding: 1.5rem;
+}
+
+.description {
+  @include typography.Body-M;
+  color: theme.$Recepto-Grey-Light-600;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.phoneField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  @include typography.Body-S($font-weight: 600);
+  color: theme.$Recepto-Grey-Light-700;
+}
+
+.input {
+  padding: 0.75rem 1rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.2s;
+
+  &:focus {
+    outline: none;
+    border-color: theme.$Recepto-Brand-500;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  }
+
+  &.error {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+  }
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-400;
+  }
+}
+
+.phoneInput {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.countryCode {
+  padding: 0.75rem 0.5rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 8px;
+  background: white;
+  font-size: 0.875rem;
+  min-width: 120px;
+  transition: all 0.2s;
+
+  &:focus {
+    outline: none;
+    border-color: theme.$Recepto-Brand-500;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  }
+}
+
+.phoneNumberInput {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.2s;
+
+  &:focus {
+    outline: none;
+    border-color: theme.$Recepto-Brand-500;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  }
+
+  &.error {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+  }
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-400;
+  }
+}
+
+.errorText {
+  @include typography.Body-XS;
+  color: #ef4444;
+  margin-top: 0.25rem;
+}
+
+.note {
+  background-color: theme.$Recepto-Brand-50;
+  border: 1px solid theme.$Recepto-Brand-200;
+  border-radius: 8px;
+  padding: 1rem;
+
+  p {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Brand-700;
+    margin: 0;
+    line-height: 1.4;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.cancelBtn {
+  flex: 1;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 8px;
+  background: white;
+  color: theme.$Recepto-Grey-Light-700;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover:not(:disabled) {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-400;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.submitBtn {
+  flex: 2;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  background: theme.$Recepto-Brand-600;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover:not(:disabled) {
+    background: theme.$Recepto-Brand-700;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

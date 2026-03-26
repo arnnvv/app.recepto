@@ -1,0 +1,103 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.emptyStatePrompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 28rem;
+  margin: 2rem auto;
+  background-color: theme.$Recepto-White;
+  border-radius: 1rem;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  box-shadow:
+    0 12px 24px -4px rgba(theme.$Recepto-Grey-Light-900, 0.08),
+    0 4px 8px -2px rgba(theme.$Recepto-Grey-Light-900, 0.04);
+  padding: 2.5rem 2rem;
+  gap: 1.25rem;
+  position: relative;
+  overflow: hidden;
+
+  // Classy top border accent
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: theme.$Recepto-Grey-Light-900;
+  }
+}
+
+.emptyStatePromptIconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background-color: theme.$Recepto-Grey-Light-50;
+  color: theme.$Recepto-Grey-Light-900;
+  margin-bottom: 0.5rem;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.emptyStatePromptTitle {
+  @include typography.Heading-Title-L;
+  margin: 0;
+  color: theme.$Recepto-Grey-Light-900;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.emptyStatePromptText {
+  @include typography.Body-M;
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.emptyStatePromptAddonNotice {
+  @include typography.Body-S;
+  color: theme.$Recepto-Warning-700;
+  background-color: theme.$Recepto-Warning-50;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid theme.$Recepto-Warning-200;
+  margin: 0.5rem 0;
+  line-height: 1.5;
+  font-weight: 500;
+  width: 100%;
+}
+
+.emptyStatePromptActions {
+  display: flex;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.emptyStatePromptBookMeetingBtn {
+  width: 100%;
+  justify-content: center;
+  font-weight: 600;
+  padding: 0.875rem 1rem;
+  background-color: theme.$Recepto-Grey-Light-900 !important;
+  color: theme.$Recepto-White !important;
+  border: none !important;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: theme.$Recepto-Grey-Light-800 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(theme.$Recepto-Grey-Light-900, 0.15);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}

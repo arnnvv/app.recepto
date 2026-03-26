@@ -1,0 +1,383 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.settingsContainer {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.settingsLayout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 0; // Allow flex children to shrink
+}
+
+.settingsSidebar {
+  width: 260px; // Extra width so labels don't truncate
+  height: 100vh;
+  background-color: theme.$Recepto-Base-White;
+  border-right: 1px #e8e8e8 solid;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  transition: width 0.3s ease;
+  position: relative;
+  z-index: 10;
+
+  @media screen and (max-width: 1380px) {
+    width: 80px; // Fixed width for mobile/tablet
+  }
+}
+
+.sidebarHeader {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-bottom: 1px solid #e8e8e8;
+  padding: 1.5rem 0;
+  background-color: theme.$Recepto-Base-White;
+  flex-shrink: 0;
+
+  &Logo {
+    cursor: pointer;
+
+    &.desktopLogo {
+      display: block;
+      height: 100%;
+      width: auto;
+      margin: 0 auto;
+      max-width: 160px;
+      object-fit: contain;
+      padding: 1rem 0;
+
+      @media screen and (max-width: 1380px) {
+        display: none;
+      }
+    }
+
+    &.mobileLogo {
+      display: none;
+      height: 80px;
+      width: 50px;
+      object-fit: contain;
+      margin: 0 auto;
+      padding: 1rem 0;
+
+      @media screen and (max-width: 1380px) {
+        display: block;
+      }
+    }
+  }
+}
+
+.backButtonContainer {
+  display: flex;
+  padding: 0 1rem;
+  justify-content: center;
+
+  @media screen and (max-width: 1380px) {
+    padding: 0 0.75rem;
+  }
+}
+
+.backButton {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  gap: 0.625rem;
+  padding: 0.5rem 1rem;
+  background-color: theme.$Recepto-Base-White;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  color: #333333;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  @media screen and (max-width: 1380px) {
+    padding: 0.625rem;
+    justify-content: center;
+  }
+
+  span {
+    @media screen and (max-width: 1380px) {
+      display: none;
+    }
+  }
+
+  &:hover {
+    background-color: theme.$Recepto-Brand-50;
+    color: theme.$Recepto-Brand-500;
+    border-color: theme.$Recepto-Brand-200;
+  }
+}
+
+.settingsHeader {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  background-color: rgb(255, 255, 255);
+}
+
+.settingsHeader :global(.breadcrumbContainer),
+.settingsHeader :global(.breadcrumb),
+.settingsHeader :global(.breadcrumb-path) {
+  display: flex;
+  align-items: center;
+}
+
+.headerSpacer {
+  flex: 1;
+}
+
+.settingsNav {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 0rem 0;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+
+  @media screen and (max-width: 1380px) {
+    padding: 0.5rem 0.75rem 0;
+  }
+}
+
+.navSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #c9ced6 transparent;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #c9ced6;
+    border-radius: 8px;
+  }
+}
+
+.navSectionBottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-top: 1px solid #e8e8e8;
+  padding: 1.5rem 0;
+  position: sticky;
+  bottom: 0;
+  background: theme.$Recepto-Base-White;
+  flex-shrink: 0;
+
+  @media screen and (max-width: 1380px) {
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+.navItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  outline: none;
+  color: #333333;
+  padding: 0.5rem 1.75rem;
+  border-radius: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  text-align: left;
+  transition: all 0.15s ease-in-out;
+  box-sizing: border-box;
+
+  @media screen and (max-width: 1380px) {
+    justify-content: center;
+    padding: 0.625rem 1.375rem;
+  }
+
+  &:hover {
+    background-color: theme.$Recepto-Brand-50;
+    color: theme.$Recepto-Brand-500;
+  }
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    @media screen and (max-width: 1380px) {
+      display: none;
+    }
+  }
+
+  svg {
+    flex-shrink: 0;
+    color: currentColor;
+  }
+}
+
+.navItemActive {
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-left: 3px solid theme.$Recepto-Brand-600;
+  border-right: none;
+  background: linear-gradient(to right, theme.$Recepto-Brand-50 0%, theme.$Recepto-Base-White 100%);
+  color: theme.$Recepto-Grey-Light-800;
+
+  &:hover {
+    background: linear-gradient(to right, theme.$Recepto-Brand-100 0%, theme.$Recepto-Base-White 100%);
+  }
+
+  svg {
+    color: theme.$Recepto-Brand-500;
+  }
+}
+
+.navDropdown {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.navItemParent {
+  justify-content: space-between;
+
+  @media screen and (max-width: 1380px) {
+    justify-content: center;
+  }
+
+  .parentIcon {
+    @media screen and (max-width: 1380px) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  &.navItemParentExpanded {
+    .parentIcon {
+      @media screen and (max-width: 1380px) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+
+  .chevronIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+    margin-left: auto;
+    flex-shrink: 0;
+    width: 16px;
+
+    @media screen and (max-width: 1380px) {
+      // display: none;
+    }
+  }
+}
+
+.navDropdownChildren {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding-left: 1.25rem;
+
+  @media screen and (max-width: 1380px) {
+    padding-left: 0;
+    gap: 0.75rem;
+  }
+}
+
+.navItemChild {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: theme.$Recepto-Grey-Light-600;
+  border-radius: 8px;
+
+  @media screen and (max-width: 1380px) {
+    padding: 0.5rem;
+    justify-content: center;
+  }
+
+  &:hover {
+    background-color: theme.$Recepto-Brand-50;
+    color: theme.$Recepto-Brand-500;
+  }
+
+  &.navItemActive {
+    background-color: theme.$Recepto-Brand-50;
+    color: theme.$Recepto-Brand-600;
+    border: 1px solid theme.$Recepto-Brand-300;
+
+    &::before {
+      display: none;
+    }
+
+    &:hover {
+      background-color: theme.$Recepto-Brand-100;
+    }
+  }
+}
+
+.settingsMain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0; // Allow flex children to shrink
+}
+
+.settingsBreadcrumb {
+  padding: 8px 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background-color: rgb(255, 255, 255);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.settingsContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+  // Gradient: White to a soft cool grey
+  background: linear-gradient(180deg, #ffffff 0%, #f3f4f6 100%);
+}
+
+// Mobile responsiveness
+@media (max-width: 567px) {
+  .settingsSidebar {
+    display: none;
+  }
+}

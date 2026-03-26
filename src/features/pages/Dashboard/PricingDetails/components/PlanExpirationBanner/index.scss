@@ -1,0 +1,282 @@
+@use "@theme" as theme;
+
+// Variables matching PricingCard
+$color-primary: #1e293b;
+$color-secondary: #64748b;
+$color-bg-light: #f8fafc;
+$color-border: #e2e8f0;
+
+.plan-expiration-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid $color-border;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    border-color: theme.$Recepto-Grey-Light-200;
+  }
+
+  // Status variants - simplified to border/accent styles
+  &--info {
+    border-left: 3px solid #3b82f6;
+    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+
+    .plan-expiration-banner-icon {
+      color: #3b82f6;
+      background: #dbeafe;
+
+      .plan-expiration-banner-alert-icon {
+        color: #3b82f6;
+        stroke-width: 2.5;
+      }
+    }
+  }
+
+  &--warning {
+    border-left: 3px solid #f59e0b;
+    background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+
+    .plan-expiration-banner-icon {
+      color: #f59e0b;
+      background: #fef3c7;
+
+      .plan-expiration-banner-alert-icon {
+        color: #f59e0b;
+        stroke-width: 2.5;
+      }
+    }
+  }
+
+  &--critical {
+    border-left: 3px solid #ef4444;
+    background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
+
+    .plan-expiration-banner-icon {
+      color: #ef4444;
+      background: #fee2e2;
+
+      .plan-expiration-banner-alert-icon {
+        color: #ef4444;
+        stroke-width: 2.5;
+      }
+    }
+  }
+
+  &--success {
+    border-left: 3px solid #10b981;
+    background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
+
+    .plan-expiration-banner-icon {
+      color: #10b981;
+      background: #d1fae5;
+
+      .plan-expiration-banner-check-icon {
+        color: #10b981;
+        stroke-width: 2.5;
+      }
+    }
+  }
+
+  &-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 1rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  &-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    background: $color-bg-light;
+    color: $color-secondary;
+    border-radius: 8px;
+
+    svg {
+      color: inherit;
+      stroke: currentColor;
+    }
+  }
+
+  &-text {
+    flex: 1;
+    font-size: 0.875rem;
+    color: $color-secondary;
+    line-height: 1.4;
+    min-width: 0;
+
+    strong {
+      color: $color-primary;
+      font-weight: 600;
+    }
+  }
+
+  &-button {
+    flex-shrink: 0;
+    background: $color-primary !important;
+    color: white !important;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px !important;
+    font-size: 0.8125rem !important;
+    border: none !important;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      background: #0f172a !important;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    svg {
+      margin-right: 0 !important;
+      width: 14px;
+      height: 14px;
+    }
+  }
+}
+
+// Keep Calendar Booking Modal Styles mostly as is, maybe clean up if needed
+.calendar-booking-modal {
+  .modal-content {
+    max-width: 100rem;
+    width: 95vw;
+    max-height: 90vh;
+    overflow: hidden;
+  }
+}
+
+// ... (Rest of existing calendar styles)
+.calendar-booking-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.calendar-booking-header {
+  text-align: center;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-bottom: 1px solid #f1f5f9;
+  background: #f8fafc;
+}
+
+.calendar-booking-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: #3b82f6;
+  color: white;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.calendar-booking-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 0.75rem 0;
+}
+
+.calendar-booking-description {
+  color: #64748b;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0 auto 1.5rem auto;
+  max-width: 400px;
+}
+
+.calendar-booking-benefits {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.calendar-benefit {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #475569;
+  font-weight: 500;
+
+  svg {
+    color: #10b981;
+  }
+}
+
+.calendar-embed-container {
+  flex: 1;
+  min-height: 600px;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  margin: 1rem 1.5rem;
+}
+
+.calendar-booking-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #f1f5f9;
+  background: #f8fafc;
+  text-align: center;
+}
+
+.calendar-booking-note {
+  color: #64748b;
+  font-size: 0.875rem;
+  margin: 0;
+
+  a {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 600;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .plan-expiration-banner {
+    padding: 0.75rem 1rem;
+    &-content {
+      flex-direction: column;
+      text-align: center;
+      gap: 0.75rem;
+    }
+    &-icon {
+      width: 28px;
+      height: 28px;
+    }
+    &-text {
+      font-size: 0.8125rem;
+    }
+    &-button {
+      width: 100%;
+      justify-content: center;
+      padding: 0.625rem 1rem !important;
+    }
+  }
+}

@@ -1,0 +1,31 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.sequenceStatus {
+  @include typography.Body-S;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: capitalize;
+  display: inline-block;
+
+  &Running {
+    color: theme.$Recepto-Brand-700;
+    background-color: theme.$Recepto-Brand-100;
+  }
+
+  &Error {
+    color: theme.$Recepto-Error-700;
+    background-color: theme.$Recepto-Error-100;
+  }
+
+  &Completed {
+    color: theme.$Recepto-Success-700;
+    background-color: theme.$Recepto-Success-100;
+  }
+
+  &Paused {
+    color: theme.$Recepto-Warning-700;
+    background-color: theme.$Recepto-Warning-100;
+  }
+}

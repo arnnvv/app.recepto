@@ -1,0 +1,244 @@
+@use "@theme" as theme;
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.openingNoteSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d0d5dd;
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 2px #f3f3f4;
+  width: 100%;
+
+  &Shimmer {
+    width: 100%;
+    height: 150px;
+    background: linear-gradient(to right, #f5f5f5 8%, #e0e0e0 18%, #f5f5f5 33%);
+    background-size: 2000px 100%;
+    animation: shimmer 2s infinite linear;
+    border-radius: 8px;
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &Loader {
+      animation: spin 1s linear infinite;
+    }
+  }
+
+  &Header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+
+    &Title {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: theme.$Recepto-Secondary;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+
+      &Icon {
+        width: 1rem;
+        height: 1rem;
+      }
+
+      &Text {
+        font-size: 0.875rem;
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(90deg, #0085ff 57%, #2859df 50%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent;
+        font-weight: 600;
+      }
+    }
+
+    &Copy {
+      background-color: white;
+      border: none;
+      color: #757575;
+      cursor: pointer;
+    }
+  }
+
+  &MessageContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  &Message {
+    padding: 1.5rem 1.5rem 1rem 1.5rem;
+    border-top: 1px solid rgba($color: #0085ff, $alpha: 0.2);
+    width: 100%;
+    font-size: 0.875rem;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    color: theme.$Recepto-Grey-Light-600;
+    line-height: 1.5;
+    max-height: 24vh;
+    word-wrap: break-word;
+    word-break: break-word;
+    white-space: pre-wrap;
+    overflow-y: scroll;
+
+    &::-webkit-scrollbar {
+      width: 0.5rem;
+      border-radius: 10px;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 10px;
+    }
+
+    &.contacted {
+      color: theme.$Recepto-Grey-Light-200;
+    }
+  }
+
+  &ProfileContainerWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    width: 100%;
+    padding: 0rem 1.5rem 1rem 1.5rem;
+
+    &Content {
+      display: flex;
+      flex-direction: column;
+      padding: 0.5rem 1rem;
+      background-color: #f9fafb;
+      border-radius: 0.75rem;
+      width: 100%;
+      overflow-y: scroll;
+      overflow-x: hidden;
+      max-height: 200px;
+
+      &::-webkit-scrollbar {
+        width: 0.5rem;
+        border-radius: 10px;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 10px;
+      }
+    }
+  }
+
+  &ProfileContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.8rem;
+    width: 100%;
+
+    &Title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #626d84;
+    }
+  }
+
+  &BodyProfile {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.8rem;
+    width: 100%;
+
+    &Content {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.8rem;
+      width: 100%;
+    }
+
+    &Image {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+    }
+
+    &Info {
+      display: flex;
+      flex-direction: column;
+
+      &Content {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+
+        &Name {
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: #4d5566;
+          font-family: "Inter", sans-serif;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+
+      &Role {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: theme.$Recepto-Grey-Light-400;
+        max-width: 340px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        line-height: 1.4;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+    }
+
+    &Recommended {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #edfff2;
+      border-radius: 14px;
+
+      &Text {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #05b37c;
+        font-family: "Inter", sans-serif;
+      }
+    }
+  }
+}

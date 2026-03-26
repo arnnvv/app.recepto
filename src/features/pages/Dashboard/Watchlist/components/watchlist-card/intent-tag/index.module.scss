@@ -1,0 +1,47 @@
+@use "@typography" as typography;
+@use "@theme" as theme;
+
+.intentTag {
+  @include typography.Heading-Title-S;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.2s ease-in-out;
+  width: fit-content;
+  word-break: keep-all;
+}
+
+// High Intent - Green
+.intentTag.variant1 {
+  color: #2563eb;
+  background-color: #2563eb10;
+}
+
+// Growth Intent - Blue
+.intentTag.variant2 {
+  color: #db2777;
+  background-color: #db277710;
+}
+
+// Relationship Intent - Purple
+.intentTag.variant3 {
+  color: #ea580c;
+  background-color: #ea580c10;
+}
+
+// Market Signals - Orange
+.intentTag.variant4 {
+  color: #9333ea;
+  background-color: #9333ea10;
+}
+
+// Secondary Intent - Indigo
+.intentTag.variant5 {
+  color: #16a34a;
+  background-color: #16a34a10;
+}
+
+// Misc Intent - Teal
+.intentTag.variant6 {
+  color: #ef4444;
+  background-color: #ef444410;
+}

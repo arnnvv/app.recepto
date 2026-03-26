@@ -1,0 +1,64 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.indeterminateCheckbox {
+  &Container {
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  &Input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    width: 0;
+    height: 0;
+
+    &:checked + &Checkmark {
+      background-color: theme.$Recepto-Checkbox-BG;
+      display: flex;
+      flex-flow: column nowrap;
+      justify-content: center;
+      align-items: center;
+    }
+
+    &:checked + &Checkmark:after {
+      content: "";
+      display: inline-block;
+      width: 70%;
+      height: 100%;
+      background: url("@assets/icons/new/checkmark.svg") no-repeat center;
+      background-size: contain;
+    }
+
+    &:indeterminate + &Checkmark {
+      background-color: #f5fbff;
+      display: flex;
+      flex-flow: column nowrap;
+      justify-content: center;
+      align-items: center;
+    }
+
+    &:indeterminate + &Checkmark:after {
+      content: "";
+      display: inline-block;
+      width: 60%;
+      height: 2px;
+      background-color: #f5fbff;
+    }
+
+    &:checked + &Checkmark {
+      border-color: theme.$Recepto-Checkbox-Stroke;
+    }
+
+    &Checkmark {
+      width: 1.3rem;
+      height: 1.3rem;
+      border: 1px solid #d0d5dd;
+      border-radius: 6px;
+      display: inline-block;
+    }
+  }
+}

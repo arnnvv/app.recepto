@@ -1,0 +1,117 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.leadCardActions {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 40px;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  z-index: 1;
+  background-color: transparent;
+
+  &Expanded {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-radius: 0.5rem;
+    padding: 4px;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    box-shadow:
+      0px 0px 1px 0px rgba(12, 26, 75, 0.24),
+      0px 3px 8px -1px rgba(50, 50, 71, 0.05);
+  }
+
+  &Item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 0.5rem;
+    border: 1px solid transparent;
+
+    &:hover {
+      background-color: theme.$Recepto-White;
+      border-radius: 0.5rem;
+      border: 1px solid theme.$Recepto-Light-Secondary;
+      padding: 0.5rem;
+    }
+
+    img {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  &Feedback {
+    position: relative;
+    background-color: theme.$Recepto-Grey-Light-50;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+
+    .leadCardActionsExpanded & {
+      border: 1px solid transparent;
+    }
+
+    &Icon {
+      width: 15px;
+      height: 15px;
+    }
+
+    &Text {
+      position: absolute;
+      z-index: 10;
+      top: -2px;
+      right: -8px;
+      padding: 4px;
+      border-radius: 4px;
+      @include typography.Tag-S;
+      background-color: theme.$Recepto-White;
+      color: theme.$Recepto-Grey-Light-500;
+    }
+  }
+
+  &Share {
+    transform: translateY(-100%);
+    opacity: 0;
+    display: none;
+    transition: all 0.3s ease;
+
+    .leadCardActionsExpanded & {
+      transform: translateY(0);
+      opacity: 1;
+      display: flex;
+    }
+  }
+
+  &Archive {
+    transform: translateY(-200%);
+    opacity: 0;
+    display: none;
+    transition: all 0.3s ease 0.1s; // Slight delay for staggered effect
+
+    .leadCardActionsExpanded & {
+      transform: translateY(0);
+      opacity: 1;
+      display: flex;
+    }
+  }
+
+  &TooltipItemText {
+    @include typography.Tag-S;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    color: theme.$Recepto-Grey-Light-200;
+    background-color: white;
+    font-size: 0.875rem;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  }
+}

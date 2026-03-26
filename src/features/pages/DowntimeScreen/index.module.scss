@@ -1,0 +1,52 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.downtimeScreen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  background-color: theme.$Recepto-White;
+  padding: 2rem;
+
+  &Container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  &Title {
+    @include typography.Heading-Display-S($font-size: 2rem, $font-weight: 600);
+    color: theme.$Recepto-Grey-Light-700;
+    margin: 0;
+  }
+
+  &Message {
+    @include typography.Body-M($font-size: 1rem, $line-height: 1.6);
+    color: theme.$Recepto-Grey-Light-600;
+    margin: 0;
+  }
+
+  &Contact {
+    @include typography.Body-M($font-size: 1rem, $line-height: 1.6);
+    color: theme.$Recepto-Grey-Light-600;
+    margin: 0;
+    margin-top: 0.5rem;
+  }
+
+  &ContactLink {
+    color: theme.$Recepto-Primary;
+    text-decoration: none;
+    font-weight: 600;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

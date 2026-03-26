@@ -1,0 +1,183 @@
+@use "@theme" as theme;
+@use "@typography" as typography;
+.campaignPage {
+  display: flex;
+  align-self: center;
+  margin: 0 auto;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  width: 85vw;
+  height: calc(100vh - 80px);
+  min-height: 0;
+  @media (min-width: 1440px) {
+    max-width: 100rem;
+  }
+
+  &TopBar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+
+    &CampaignInfo {
+      display: flex;
+      align-items: center;
+      flex-direction: row;
+      background-color: white;
+      border-radius: 12px;
+
+      &Container {
+        padding: 0.5rem 1rem;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.5rem;
+
+        &Breadcrumb {
+          display: flex;
+          flex-direction: row;
+          gap: 0.25rem;
+          align-items: center;
+          text-decoration: none;
+
+          &Icon {
+            width: 17px;
+            height: 17px;
+            color: theme.$Recepto-Base-White;
+            flex-shrink: 0;
+
+            // Apply filter only to img elements, not SVG icons
+            &:is(img) {
+              object-fit: contain;
+              filter: brightness(0) invert(1);
+            }
+
+            // Ensure Lucide SVG icons are white and properly sized
+            svg {
+              width: 17px !important;
+              height: 17px !important;
+              color: theme.$Recepto-Base-White !important;
+              stroke: theme.$Recepto-Base-White !important;
+            }
+          }
+
+          &IconBadge {
+            width: 29px;
+            height: 29px;
+            border-radius: 7px;
+            border: 2px solid theme.$Recepto-Base-White;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+          }
+          &:nth-child(1) {
+            @include typography.Heading-Title-XS;
+            color: theme.$Recepto-Grey-Light-700;
+          }
+          &:nth-child(3) {
+            @include typography.Heading-Title-S;
+            color: theme.$Recepto-Grey-Light-900;
+          }
+        }
+
+        &ConfigureButton {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          margin: 0;
+          appearance: none;
+          background-color: theme.$Recepto-White;
+          border: 1px solid theme.$Recepto-Grey-Light-200;
+          border-radius: 4px;
+          padding: 6px 10px;
+          min-height: 24px;
+          height: 24px;
+          font-size: 12px;
+          font-weight: 500;
+          line-height: 20px;
+          cursor: pointer;
+          text-decoration: none;
+          color: theme.$Recepto-Grey-Light-800;
+          gap: 4px;
+          position: relative;
+          isolation: isolate;
+          transition: all 0.2s ease;
+
+          &:hover {
+            background-color: theme.$Recepto-Grey-Light-50;
+            border-color: theme.$Recepto-Grey-Light-300;
+          }
+        }
+
+        &ConfigureButtonText {
+          @include typography.Tag-S;
+          font-size: 12px;
+          line-height: 16px;
+          font-weight: 500;
+          text-align: center;
+          cursor: pointer;
+          margin: 0;
+          color: theme.$Recepto-Grey-Light-800;
+        }
+
+        &ConfigureButtonIcon {
+          flex-shrink: 0;
+          margin-left: -2px;
+          margin-right: -2px;
+          margin-top: 2px;
+          margin-bottom: 2px;
+          color: theme.$Recepto-Grey-Light-800;
+        }
+      }
+    }
+
+    &CampaignOptions {
+      display: flex;
+      flex-direction: row;
+      gap: 0.75rem;
+      height: 100%;
+      .CampaignStatusActive {
+        @include typography.Body-S;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        background-color: theme.$Recepto-Success-100;
+        padding: 0.5rem;
+        color: theme.$Recepto-Success-800;
+        border-radius: 4px;
+      }
+      .CampaignStatusInactive {
+        @include typography.Body-S;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        background-color: theme.$Recepto-Error-100;
+        padding: 0.5rem;
+        color: theme.$Recepto-Error-700;
+        border-radius: 8px;
+      }
+      .CampaignReady {
+        @include typography.Tag-L;
+        background-color: theme.$Recepto-Brand-800;
+        color: white;
+      }
+    }
+  }
+  &Stats {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+}

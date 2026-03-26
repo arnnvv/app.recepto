@@ -1,0 +1,451 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.playCard {
+  background: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+  min-height: auto;
+  position: relative;
+
+  &:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+    border-color: theme.$Recepto-Grey-Light-300;
+
+    .illustrationWindow {
+      transform: translateY(-6px) translateX(-6px) scale(1.02);
+      box-shadow: -12px -12px 24px rgba(0, 0, 0, 0.08);
+    }
+  }
+}
+
+.playCardInteractive {
+  cursor: pointer;
+}
+
+@keyframes playCardBorderRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.playCardVariantActive {
+  border: none;
+  padding: 13px;
+  background-color: transparent;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    left: -50%;
+    top: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 60%,
+      rgba(var(--play-card-primary-rgb), 0.4) 80%,
+      var(--play-card-primary) 100%
+    );
+    animation: playCardBorderRotate 18s linear infinite;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 1px;
+    background: theme.$Recepto-Base-White;
+    border-radius: 11px;
+  }
+
+  & > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.playCardVariantRecommended {
+  border-color: theme.$Recepto-Grey-Light-300;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.illustrationContainer {
+  height: 140px;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.illustrationWindow {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: -8px;
+  bottom: -8px;
+  background: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-100;
+  border-top-left-radius: 12px;
+  box-shadow: -4px -4px 12px rgba(0, 0, 0, 0.03);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.windowIcon {
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+
+.windowContent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.windowPillContainer {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.windowLine {
+  height: 6px;
+  background: theme.$Recepto-Grey-Light-100;
+  border-radius: 3px;
+}
+
+.windowPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  width: fit-content;
+  letter-spacing: 0.02em;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.windowPillCustom {
+  background-color: theme.$Recepto-Brand-100;
+  color: theme.$Recepto-Brand-600;
+  border: 1px solid theme.$Recepto-Brand-200;
+}
+
+.windowMetrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.windowMetricPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-700;
+  background: theme.$Recepto-Grey-Light-50;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  max-width: 100%;
+}
+
+.windowMetricIcon {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.textContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 4px 4px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.titleIcon {
+  flex-shrink: 0;
+}
+
+.titleIconBadge {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.titleIconFilled {
+  width: 12px;
+  height: 12px;
+  color: theme.$Recepto-Base-White;
+  flex-shrink: 0;
+
+  // Ensure Lucide SVG icons are white and properly sized
+  svg {
+    width: 12px !important;
+    height: 12px !important;
+    color: theme.$Recepto-Base-White !important;
+    stroke: theme.$Recepto-Base-White !important;
+  }
+}
+
+.title {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-900;
+  margin: 0;
+  line-height: 1.4;
+  min-width: 0;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.titleHighlight {
+  background-color: var(--play-card-surface);
+  color: var(--play-card-text);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.subtitle {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  color: theme.$Recepto-Grey-Light-500;
+  margin: 0;
+  line-height: 1.4;
+  padding-left: 26px;
+  display: -webkit-box;
+  line-clamp: 1;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.subtitleExpanded {
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+}
+
+.metaLine {
+  @include typography.Body-XS;
+  margin: 0;
+  padding-left: 26px;
+  color: theme.$Recepto-Grey-Light-600;
+  font-size: 11px;
+  line-height: 1.35;
+  display: -webkit-box;
+  line-clamp: 1;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.metaLineExpanded {
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+}
+
+.playCardVariantCustom {
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.2s ease;
+  padding: 0;
+
+  &:hover {
+    .playCardCustomIconWrapper {
+      animation: playCardCustomIconWave 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      @for $i from 1 through 3 {
+        &:nth-child(#{$i}) {
+          animation-delay: #{$i * 0.06}s;
+        }
+      }
+    }
+  }
+
+  & .playCardContent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex: 1;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    border-radius: 12px;
+  }
+}
+
+.playCardContent {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.playCardCustomContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 1.25rem;
+  max-width: 450px;
+  position: relative;
+  z-index: 1;
+}
+
+.playCardCustomHeading {
+  margin: 0;
+  color: theme.$Recepto-Grey-Dark-900;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@keyframes playCardCustomIconWave {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.05);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.playCardCustomIcons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  position: relative;
+}
+
+.playCardCustomIconWrapper {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 2px solid theme.$Recepto-Base-White;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+  position: relative;
+  background-color: theme.$Recepto-Base-White;
+
+  &:not(:first-child) {
+    margin-left: -4px;
+    z-index: 1;
+  }
+
+  &:first-child {
+    z-index: 3;
+  }
+
+  &:nth-child(2) {
+    z-index: 2;
+  }
+
+  &:nth-child(3) {
+    z-index: 1;
+  }
+}
+
+.playCardCustomIcon {
+  width: 20px;
+  height: 20px;
+  color: theme.$Recepto-Grey-Dark-800;
+  stroke-width: 2;
+}
+
+.playCardCustomButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background-color: theme.$Recepto-Grey-Dark-900;
+  color: theme.$Recepto-Base-White;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+  font-size: 0.875rem;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Dark-800;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.playCardCustomButtonIcon {
+  flex-shrink: 0;
+  color: theme.$Recepto-Base-White;
+  stroke-width: 2.5;
+}
+
+.playCardCustomButtonText {
+  line-height: 1;
+}

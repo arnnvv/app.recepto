@@ -1,0 +1,150 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.playConfigFooter {
+  height: 80px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 2rem;
+  background: theme.$Recepto-Base-White;
+  border-top: 1px solid theme.$Recepto-Grey-Light-200;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(8px);
+  gap: 1rem;
+  position: relative;
+  z-index: 10;
+
+  &Content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &SaveArea {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &Status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: theme.$Recepto-Grey-Light-50;
+    border-radius: 20px;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+  }
+
+  &StatusIcon {
+    color: theme.$Recepto-Success-600;
+    flex-shrink: 0;
+  }
+
+  &StatusText {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Dark-600;
+    white-space: nowrap;
+  }
+
+  &SaveButton {
+    border: none;
+    border-radius: 2rem;
+    padding: 0.75rem 2rem;
+    @include typography.Body-S($font-weight: 600);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.02em;
+  }
+
+  &SaveButtonActive {
+    background: linear-gradient(135deg, theme.$Recepto-Brand-500 0%, theme.$Recepto-Brand-600 100%);
+    color: theme.$Recepto-Base-White;
+
+    &:hover:not(:disabled) {
+      background: linear-gradient(135deg, theme.$Recepto-Brand-600 0%, theme.$Recepto-Brand-700 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(40, 89, 223, 0.3);
+    }
+
+    &:active:not(:disabled) {
+      transform: translateY(0);
+      box-shadow: 0 2px 4px rgba(40, 89, 223, 0.2);
+    }
+
+    &:disabled {
+      background: theme.$Recepto-Grey-Light-200;
+      color: theme.$Recepto-Grey-Light-500;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+  }
+
+  &SaveButtonInactive {
+    background: theme.$Recepto-Base-White;
+    color: theme.$Recepto-Grey-Dark-600;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+
+    &:hover:not(:disabled) {
+      background: theme.$Recepto-Grey-Light-50;
+      border-color: theme.$Recepto-Grey-Light-400;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+
+  &NextButton {
+    background: linear-gradient(135deg, theme.$Recepto-Brand-500 0%, theme.$Recepto-Brand-600 100%);
+    color: theme.$Recepto-Base-White;
+    border: none;
+    border-radius: 99px;
+    padding: 0.875rem 2.5rem;
+    @include typography.Body-M($font-weight: 600);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 160px;
+    box-shadow: 0 4px 12px rgba(40, 89, 223, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.02em;
+
+    &:hover {
+      background: linear-gradient(135deg, theme.$Recepto-Brand-600 0%, theme.$Recepto-Brand-700 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(40, 89, 223, 0.35);
+    }
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(40, 89, 223, 0.2);
+    }
+  }
+
+  &PreviousButton {
+    background: transparent;
+    color: theme.$Recepto-Grey-Light-600;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    @include typography.Body-S($font-weight: 600);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: auto;
+
+    &:hover {
+      color: theme.$Recepto-Grey-Dark-800;
+      background: theme.$Recepto-Grey-Light-100;
+      border-radius: 2rem;
+    }
+  }
+}

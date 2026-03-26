@@ -1,0 +1,138 @@
+---
+alwaysApply: true
+---
+# React component creation – best practices & constraints
+
+When creating or modifying any React component, follow these rules strictly to keep components predictable, performant, and easy to maintain.
+
+---
+
+## 1. Component responsibility
+- Each component should have **a single, clear responsibility**
+- ❌ Do not mix UI rendering, business logic, and data orchestration in one component
+- Complex logic should be:
+  - Extracted into **hooks**
+  - Or moved to **store slices / services**
+
+---
+
+## 2. JavaScript usage inside JSX
+- ❌ Do not write complex JavaScript logic directly inside JSX
+- JSX should remain **declarative and readable**
+
+### Allowed inside JSX
+- Simple conditionals (`&&`, `?:`)
+- Simple value access (`obj.value`)
+- Function calls that return JSX or primitives
+
+### Not allowed inside JSX
+- Loops
+- Heavy calculations
+- Object mutations
+- Inline function definitions with logic
+
+**Rule:**  
+> If the logic is not directly related to rendering, move it outside JSX.
+
+---
+
+## 3. useEffect usage (strict)
+- ❌ Do not overuse `useEffect`
+- ❌ Do not use `useEffect` for:
+  - Deriving state from props
+  - Handling simple UI state
+  - Logic that can be handled during render
+
+### Allowed use cases
+- Data fetching
+- Subscriptions / listeners
+- Manual DOM or browser APIs (only when React cannot handle it)
+
+### Rules
+- Keep dependency arrays **explicit and correct**
+- Avoid chaining multiple `useEffect` hooks that depend on each other
+- If more than **2–3 effects** are needed, refactor the component
+
+---
+
+## 4. State management rules
+- ❌ Do not create unnecessary state
+- ❌ Do not duplicate derived data in state
+
+### Preferred order
+1. **Local component state** (`useState`)  
+   - For UI-only state (toggles, modals, inputs)
+2. **Derived values**  
+   - Compute during render or via `useMemo`
+3. **Global state (store / slice)**  
+   - Only when state is shared across pages or features
+
+**Rule:**  
+> If state is used by only one component, it should stay local.
+
+---
+
+## 5. Store / slice usage
+- Create a store slice **only when needed**
+- ❌ Do not move local UI state to the store
+- Store should manage:
+  - Cross-feature state
+  - Server data
+  - App-level flags
+
+---
+
+## 6. Custom events (not allowed)
+- ❌ Do not create or dispatch custom DOM events
+- ❌ Do not rely on `window` events for component communication
+
+### Use instead
+- Props and callbacks
+- Context
+- Store actions
+
+---
+
+## 7. Event handlers
+- Event handlers should be:
+  - Small
+  - Predictable
+  - Named clearly (`handleClick`, `onSubmit`)
+- ❌ Avoid inline anonymous handlers with logic in JSX
+
+---
+
+## 8. Performance & re-renders
+- Avoid unnecessary re-renders
+- Use:
+  - `useMemo` for expensive computations
+  - `useCallback` only when passing callbacks to memoized children
+- ❌ Do not prematurely optimize
+
+---
+
+## 9. Side effects & purity
+- Components should be **pure by default**
+- Side effects must be:
+  - Isolated
+  - Explicit
+  - Easy to reason about
+
+---
+
+## 10. What NOT to do
+- ❌ Business logic inside JSX
+- ❌ Excessive `useEffect`
+- ❌ Too many local states
+- ❌ Global state for local UI
+- ❌ Custom DOM events
+- ❌ Imperative DOM manipulation (unless unavoidable)
+
+---
+
+## 11. When unsure
+- Prefer **clarity over cleverness**
+- Prefer **React patterns over custom abstractions**
+- If a rule cannot be followed, **stop and ask for clarification**
+
+---

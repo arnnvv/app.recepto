@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": false,
+  "trailingComma": "es5",
+  "bracketSpacing": true,
+  "arrowParens": "always",
+  "endOfLine": "lf",
+  "proseWrap": "preserve",
+  "quoteProps": "as-needed",
+  "jsxSingleQuote": false,
+  "htmlWhitespaceSensitivity": "css",
+  "bracketSameLine": false,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    ".yarn",
+    ".husky",
+    ".github",
+    "amplify",
+    "node_modules",
+    "dist",
+    "src/app/assets/",
+    "*.md",
+    "*.svg",
+    "*.lock"
+  ]
+}

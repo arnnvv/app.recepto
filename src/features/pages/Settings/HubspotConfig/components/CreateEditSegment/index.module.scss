@@ -1,0 +1,411 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    @include typography.Heading-Title-S;
+    color: theme.$Recepto-Grey-Light-500;
+  }
+
+  .required {
+    color: theme.$Recepto-Error-600;
+  }
+
+  input {
+    padding: 10px 12px;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+
+    &:focus {
+      border-color: theme.$Recepto-Primary;
+      box-shadow: 0 0 0 2px rgba(theme.$Recepto-Primary, 0.1);
+    }
+
+    &.inputError {
+      border-color: theme.$Recepto-Error-600;
+
+      &:focus {
+        border-color: theme.$Recepto-Error-600;
+        box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.1);
+      }
+    }
+  }
+}
+
+.errorText {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Error-600;
+  margin-top: 4px;
+}
+
+.errorMessage {
+  padding: 12px 16px;
+  background-color: theme.$Recepto-Error-50;
+  border: 1px solid theme.$Recepto-Error-200;
+  border-radius: 6px;
+  @include typography.Body-S;
+  color: theme.$Recepto-Error-700;
+}
+
+.groupsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.orDivider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: theme.$Recepto-Grey-Light-500;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 4px 0;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: theme.$Recepto-Grey-Light-200;
+  }
+}
+
+// Condition Group Styles
+.groupCard {
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: theme.$Recepto-Brand-50;
+}
+
+.groupError {
+  padding: 8px 12px;
+  background-color: theme.$Recepto-Error-50;
+  border: 1px solid theme.$Recepto-Error-200;
+  border-radius: 4px;
+  @include typography.Body-XS;
+  color: theme.$Recepto-Error-700;
+  margin-bottom: 8px;
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background-color: theme.$Recepto-Brand-25;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+
+  .groupTitle {
+    @include typography.Heading-Title-S;
+    color: theme.$Recepto-Grey-Light-700;
+  }
+}
+
+.groupActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logicToggle {
+  display: flex;
+  background: white;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 4px;
+  padding: 2px;
+
+  button {
+    border: none;
+    background: none;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: theme.$Recepto-Grey-Light-500;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+      color: theme.$Recepto-Grey-Light-700;
+    }
+
+    &.active {
+      background-color: #ebf5ff; // Light blue
+      color: theme.$Recepto-Primary;
+      font-weight: 600;
+
+      &.isOr {
+        background-color: #fff4e5; // Light orange
+        color: #d97706; // Amber 600
+      }
+    }
+  }
+}
+
+.deleteBtn {
+  background: none;
+  border: none;
+  color: theme.$Recepto-Grey-Light-500;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background-color: #fee2e2;
+    color: #ef4444;
+  }
+}
+
+.conditionsList {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 12px;
+}
+
+.addConditionParams {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+// Condition Row
+.conditionRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+
+  &.withConnector {
+    &::before {
+      content: attr(data-logic);
+      position: absolute;
+      left: -28px;
+      top: 50%;
+      transform: translateY(-50%) translateX(-50%);
+      font-size: 10px;
+      font-weight: 700;
+      color: theme.$Recepto-Grey-Light-500;
+      text-transform: uppercase;
+      background: theme.$Recepto-Brand-25;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+  }
+
+  &.conditionRowError {
+    .conditionInputs {
+      .selectInput,
+      .textInput {
+        &.inputError {
+          border-color: theme.$Recepto-Error-600;
+
+          &:focus {
+            border-color: theme.$Recepto-Error-600;
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.1);
+          }
+        }
+      }
+    }
+  }
+}
+
+.conditionRowContent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.conditionErrorText {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Error-600;
+  margin-top: 0;
+  margin-left: 0;
+}
+
+.conditionInputs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 2fr; // Property, Operator, Value
+  gap: 8px;
+  width: 100%;
+}
+
+.selectInput,
+.textInput {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 4px;
+  font-size: 13px;
+  color: theme.$Recepto-Grey-Light-700;
+  background: white;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+
+  &:focus {
+    outline: none;
+    border-color: theme.$Recepto-Primary;
+  }
+
+  &.inputError {
+    border-color: theme.$Recepto-Error-600;
+
+    &:focus {
+      border-color: theme.$Recepto-Error-600;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.1);
+    }
+  }
+}
+
+.removeConditionBtn {
+  margin-top: 6px;
+  background: none;
+  border: none;
+  color: theme.$Recepto-Grey-Light-500;
+  cursor: pointer;
+  padding: 4px;
+
+  &:hover {
+    color: #ef4444;
+  }
+}
+
+// Footer Buttons
+.saveButton {
+  @include typography.Tag-L($font-weight: 500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid theme.$Recepto-Brand-600;
+  background-color: theme.$Recepto-Brand-600;
+  color: theme.$Recepto-Base-White;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  min-width: 140px;
+
+  &:hover:not(:disabled) {
+    background-color: theme.$Recepto-Brand-700;
+    border-color: theme.$Recepto-Brand-700;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  .buttonLoader {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.cancelButton {
+  @include typography.Tag-L($font-weight: 500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  background-color: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Light-700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  min-width: 100px;
+
+  &:hover:not(:disabled) {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-400;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+.addConditionButton {
+  @include typography.Tag-M($font-weight: 500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  background-color: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Light-700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-400;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.addGroupButton {
+  @include typography.Tag-L($font-weight: 500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  background-color: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Light-700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-400;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}

@@ -1,0 +1,65 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.filterOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+
+.filterOption {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  min-width: 0;
+
+  &Checkbox {
+    width: 16px;
+    height: 16px;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    border-radius: 4px;
+    cursor: pointer;
+    position: relative;
+    background: white;
+    appearance: none;
+
+    &:checked {
+      background: theme.$Recepto-White;
+      border-color: theme.$Recepto-Primary;
+
+      &::after {
+        content: "";
+        display: inline-block;
+        width: 70%;
+        height: 100%;
+        background: url("@assets/icons/new/checkmark.svg") no-repeat center;
+        background-size: contain;
+        position: absolute;
+        top: 0.5px;
+        left: 2px;
+        color: theme.$Recepto-Brand-500;
+        font-size: 12px;
+        font-weight: bold;
+      }
+    }
+
+    &:hover {
+      border-color: theme.$Recepto-Primary;
+    }
+  }
+}
+
+.checkboxLabel {
+  @include typography.Body-S($font-weight: 400);
+  color: theme.$Recepto-Grey-Light-700;
+  cursor: pointer;
+  user-select: none;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

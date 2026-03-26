@@ -1,0 +1,530 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.searchableSelect {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+
+  &HeaderWrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-bottom: 0.5rem;
+  }
+
+  &Label {
+    @include typography.Heading-Title-XS($font-weight: 600);
+    color: theme.$Recepto-Grey-Dark-900;
+    margin-bottom: 0;
+  }
+
+  &InfoIcon {
+    color: theme.$Recepto-Grey-Light-500;
+    cursor: pointer;
+    outline: none;
+    transition: color 0.2s ease;
+    display: flex;
+    align-items: center;
+
+    &:hover {
+      color: theme.$Recepto-Brand-500;
+    }
+  }
+
+  &Tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 1rem;
+    padding: 0;
+    max-height: 600px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  &TagsLoadMore {
+    flex-basis: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    margin-top: 0.25rem;
+    color: theme.$Recepto-Grey-Light-600;
+    background: theme.$Recepto-Grey-Light-50;
+    border: 1px dashed theme.$Recepto-Grey-Light-300;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    @include typography.Body-S($font-weight: 500);
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: theme.$Recepto-Grey-Light-100;
+      color: theme.$Recepto-Grey-Dark-800;
+      border-color: theme.$Recepto-Grey-Light-400;
+    }
+  }
+
+  &TagsLoadMoreSpinner {
+    color: theme.$Recepto-Brand-500;
+    animation: spin 0.8s linear infinite;
+  }
+
+  &Tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    height: 32px;
+    padding: 0 0.5rem 0 0.75rem;
+    background: theme.$Recepto-Base-White;
+    color: theme.$Recepto-Grey-Dark-700;
+    border-radius: 99px;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    @include typography.Body-S($font-weight: 500);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: theme.$Recepto-Grey-Light-300;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    }
+  }
+
+  &TagLabel {
+    line-height: 1;
+  }
+
+  &TagRemove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    color: theme.$Recepto-Grey-Light-500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-left: 0.125rem;
+
+    &:hover {
+      background: theme.$Recepto-Grey-Light-100;
+      color: theme.$Recepto-Grey-Dark-700;
+    }
+
+    &:focus {
+      outline: none;
+      background: theme.$Recepto-Grey-Light-100;
+    }
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  &Search {
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  &SearchIcon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a0a0a0;
+    pointer-events: none;
+    flex-shrink: 0;
+  }
+
+  &SearchInput {
+    width: 100%;
+    padding: 10px 40px 10px 36px; // Left padding for search icon, right for loader
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    border-radius: 0.5rem;
+    @include typography.Body-M;
+    background: theme.$Recepto-Base-White;
+    color: theme.$Recepto-Grey-Dark-900;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:hover:not(:focus) {
+      border-color: theme.$Recepto-Brand-300;
+      box-shadow: 0 2px 4px rgba(40, 89, 223, 0.05);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: theme.$Recepto-Brand-500;
+      box-shadow: 0 0 0 3px theme.$Recepto-Brand-100;
+    }
+
+    &::placeholder {
+      color: theme.$Recepto-Grey-Light-500;
+    }
+  }
+
+  &SearchLoader {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  &SearchLoaderSpinner {
+    color: theme.$Recepto-Brand-500;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  &Loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    gap: 12px;
+    color: #666666;
+    @include typography.Body-S($font-size: 13px, $font-weight: 400);
+  }
+
+  &LoadingSpinner {
+    color: theme.$Recepto-Brand-500;
+    animation: spin 0.8s linear infinite;
+  }
+
+  &InlineLoader {
+    color: theme.$Recepto-Brand-500;
+    animation: spin 0.8s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  &List {
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    border-radius: 0.5rem;
+    background: theme.$Recepto-Base-White;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+
+    &:has(.searchableSelectGroup) {
+      max-height: 400px;
+    }
+
+    // Custom scrollbar
+    scrollbar-width: thin;
+    scrollbar-color: theme.$Recepto-Grey-Light-300 transparent;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: theme.$Recepto-Grey-Light-300;
+      border-radius: 4px;
+
+      &:hover {
+        background: theme.$Recepto-Grey-Light-400;
+      }
+    }
+  }
+
+  &ListItem {
+    padding: 10px 14px;
+    line-height: 1.5;
+    transition: background 0.15s ease;
+
+    &:not(:last-child) {
+      border-bottom: 1px solid theme.$Recepto-Grey-Light-100;
+    }
+
+    &:hover {
+      background: theme.$Recepto-Grey-Light-50;
+    }
+  }
+
+  &SelectAllItem {
+    background: theme.$Recepto-Base-White;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  &CheckboxLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    user-select: none;
+    width: 100%;
+    @include typography.Body-M($font-weight: 500);
+    color: theme.$Recepto-Grey-Dark-800;
+  }
+
+  &CheckboxBox {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    min-height: 18px;
+    border: 1px solid theme.$Recepto-Grey-Light-400;
+    border-radius: 4px;
+    position: relative;
+    background: theme.$Recepto-Base-White;
+    flex-shrink: 0;
+    transition:
+      border-color 0.15s ease,
+      background 0.15s ease;
+
+    &:hover {
+      border-color: theme.$Recepto-Grey-Light-500;
+    }
+
+    input:checked + & {
+      background: theme.$Recepto-Brand-500;
+      border-color: theme.$Recepto-Brand-500;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 40%;
+        transform: translate(-50%, -50%) rotate(45deg);
+        width: 5px;
+        height: 10px;
+        border: solid theme.$Recepto-Base-White;
+        border-width: 0 2px 2px 0;
+      }
+    }
+
+    // Indeterminate state (some items in group selected)
+    &Indeterminate {
+      background: theme.$Recepto-Brand-500;
+      border-color: theme.$Recepto-Brand-500;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 10px;
+        height: 2px;
+        background: theme.$Recepto-Base-White;
+        border-radius: 1px;
+      }
+    }
+  }
+
+  &CheckboxLabelText {
+    flex: 1;
+    line-height: 1.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &Empty {
+    padding: 20px 14px;
+    text-align: center;
+    color: #888888;
+    @include typography.Body-S($font-size: 13px, $font-weight: 400);
+  }
+
+  // Grouped options styling
+  &Group {
+    &:not(:last-child) {
+      border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+    }
+  }
+
+  &GroupHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background-color: theme.$Recepto-Grey-Light-25;
+    cursor: pointer;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-50;
+    }
+  }
+
+  &GroupExpandBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #666666;
+    cursor: pointer;
+    border-radius: 4px;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+    flex-shrink: 0;
+
+    svg {
+      transition: transform 0.2s ease;
+    }
+
+    &:hover {
+      background-color: #e0e0e0;
+      color: #444444;
+    }
+
+    &Open svg {
+      transform: rotate(90deg);
+    }
+  }
+
+  &GroupCheckbox {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 2px;
+    border-radius: 4px;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: rgba(theme.$Recepto-Brand-500, 0.08);
+    }
+  }
+
+  &GroupCheckboxInput {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  &GroupCheckboxBox {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    min-height: 18px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    position: relative;
+    background: theme.$Recepto-Base-White;
+    flex-shrink: 0;
+    transition:
+      border-color 0.15s ease,
+      background 0.15s ease;
+
+    &:hover {
+      border-color: #bbbbbb;
+    }
+
+    input:checked + & {
+      background: theme.$Recepto-Brand-600;
+      border-color: theme.$Recepto-Brand-600;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) rotate(45deg);
+        width: 5px;
+        height: 10px;
+        border: solid theme.$Recepto-Base-White;
+        border-width: 0 2px 2px 0;
+      }
+    }
+
+    &Indeterminate {
+      background: theme.$Recepto-Brand-600;
+      border-color: theme.$Recepto-Brand-600;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 10px;
+        height: 2px;
+        background: theme.$Recepto-Base-White;
+        border-radius: 1px;
+      }
+    }
+  }
+
+  &GroupLabelWrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+    padding: 4px 8px;
+    margin: -4px -8px;
+    border-radius: 4px;
+    // transition: background 0.15s ease;
+
+    &:focus {
+      ::backdrop {
+        background: rgba(theme.$Recepto-Brand-500, 0.04);
+      }
+    }
+  }
+
+  &GroupLabelText {
+    @include typography.Body-S($font-size: 13px, $font-weight: 600);
+    color: #444444;
+  }
+
+  &GroupCount {
+    font-size: 12px;
+    font-weight: 500;
+    color: #505050;
+    background: theme.$Recepto-Grey-Light-200;
+    padding: 2px 8px;
+    border-radius: 10px;
+    @include typography.Body-XS;
+  }
+
+  &GroupItems {
+    padding: 8px 14px 12px 36px;
+    background: theme.$Recepto-Base-White;
+  }
+}

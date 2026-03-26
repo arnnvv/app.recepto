@@ -1,0 +1,154 @@
+@use "@theme" as theme;
+@use "@typography" as typography;
+.watchlistCard {
+  padding: 1.5rem 1rem;
+  background-color: theme.$Recepto-Base-White;
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  &Header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    width: 100%;
+    gap: 1rem;
+
+    &Container {
+      display: flex;
+      width: 60%;
+      flex-direction: column;
+    }
+
+    &Actions {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-shrink: 0; // Prevent actions from shrinking
+      .saveIcon {
+        height: 2.5rem;
+        width: 2.5rem;
+      }
+      .viewProfileButton {
+        @include typography.Tag-M;
+        color: theme.$Recepto-Grey-Light-600;
+        height: 2.5rem;
+        &Icon {
+          color: theme.$Recepto-Grey-Light-400;
+        }
+      }
+    }
+  }
+
+  &Body {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 6px;
+    &Container {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: 6px;
+      &Header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        justify-content: space-between;
+      }
+      &Content {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        background-color: theme.$Recepto-Grey-Light-50;
+        padding: 12px;
+        border-radius: 5px;
+        transition: all 0.2s ease-in-out;
+
+        &:hover {
+          background-color: theme.$Recepto-Brand-50;
+          transform: translateY(-1px);
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .ContentTitle {
+          @include typography.Body-S;
+          color: theme.$Recepto-Grey-Light-500;
+        }
+
+        .ContentWrapper {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        .ContentBody {
+          @include typography.Body-M;
+          color: theme.$Recepto-Grey-Light-600;
+          margin: 0;
+          line-height: 1.5;
+          transition: all 0.3s ease-in-out;
+
+          &Truncated {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+        }
+
+        .ReadMoreButton {
+          align-self: flex-start;
+          background: none;
+          border: none;
+          color: theme.$Recepto-Brand-500;
+          @include typography.Body-S;
+          font-weight: 500;
+          cursor: pointer;
+          padding: 0;
+          margin: 0;
+          transition: all 0.2s ease-in-out;
+
+          &:hover {
+            color: theme.$Recepto-Brand-600;
+            text-decoration: underline;
+          }
+
+          &:focus {
+            outline: none;
+            color: theme.$Recepto-Brand-600;
+          }
+        }
+        .PostLink {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 32px;
+          height: 32px;
+          border-radius: 6px;
+          background-color: transparent;
+          transition: all 0.2s ease-in-out;
+
+          &:hover {
+            background-color: theme.$Recepto-Grey-Light-200;
+          }
+
+          .viewProfileButtonIcon {
+            color: theme.$Recepto-Grey-Light-400;
+            transition: color 0.2s ease-in-out;
+          }
+
+          &:hover .viewProfileButtonIcon {
+            color: theme.$Recepto-Grey-Light-600;
+          }
+        }
+      }
+    }
+  }
+}

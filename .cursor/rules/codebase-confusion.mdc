@@ -1,0 +1,165 @@
+---
+description: "Confusing code patterns, naming mismatches, and restructuring suggestions. Apply when the agent is confused, makes wrong assumptions, or needs to understand legacy/inconsistent patterns."
+alwaysApply: false
+---
+# Codebase Confusion – Patterns & Restructuring Ideas
+
+This document lists confusing parts of the codebase that can cause agent difficulty or hallucinations, plus suggested improvements.
+
+---
+
+## 1. Naming Mismatches (High Risk of Hallucination)
+
+### PlayConfigSidebar (resolved)
+- **File:** `src/app/components/PlayConfigSidebar/index.tsx`
+- **Export:** `PlayConfigSidebar` (default)
+- **Import:** `import PlayConfigSidebar from "@components/PlayConfigSidebar"`
+- **Note:** Folder and component names are now aligned (renamed from PlayFocusedModal to PlayConfigSidebar).
+
+### Play vs PlayInstance vs PlayConfiguration
+- **Types:** `PlayInstance`, `PlayConfiguration`, `Plays` in `src/app/types/model/plays.ts`
+- **Confusion:** "Play" is overloaded. In `PlayFilter`, `play.id` can refer to **instance ID** (when in SCOUT/MANUAL/IN_QUEUE) or parent play ID. `selectedPlayId` in leads slice is often an **instance ID**, not a play ID.
+- **Suggestion:** Use explicit names: `playInstanceId`, `companyPlayId`, `playTemplateId`. Add JSDoc or type aliases: `type PlayInstanceId = string` to clarify intent.
+
+---
+
+## 2. Duplicate / Conflicting Routes
+
+### Watchlist route defined twice
+- **File:** `src/app/routes.tsx`
+- **Issue:** `path: "watchlist"` appears twice under dashboard (lines ~215 and ~270). Second occurrence may be dead code or cause routing conflicts.
+- **Suggestion:** Remove duplicate. Keep one canonical route. Verify which one is intended.
+
+### Settings paths mismatch
+- **SettingsOverview** (`src/features/pages/Settings/Overview/index.tsx`) uses paths like `/dashboard/settings/personal`, `/dashboard/settings/sources`, etc.
+- **Actual routes** are `/settings/personal`, `/settings/sources` (no `dashboard` prefix).
+- **Impact:** Clicking cards on Settings Overview would 404.
+- **Suggestion:** Fix SettingsOverview card paths to `/settings/...`.
+
+---
+
+## 3. Company ID Inconsistency (High Confusion)
+
+### Multiple sources of "company ID"
+- `selectActiveCompany` from `superadmin` slice → `activeCompany?.id`
+- `superAdminState.active_company?.id` (same source, different access)
+- `user?.company?.id` from `useFetchUserQuery`
+- Custom `companyId` useMemo in CampaignList that merges `user.company.id` and `activeCompany.id`
+- **Confusion:** Different pages use different patterns. CampaignList uses both `companyId` (from useMemo) and `superAdminState.active_company?.id` for different API calls.
+- **Suggestion:** Create a single `useCompanyId()` hook that returns the effective company ID for API calls. Use it everywhere instead of ad-hoc logic.
+
+---
+
+## 4. Oversized Components (Hard to Reason About)
+
+| File | ~Lines | Risk |
+|------|--------|------|
+| `CampaignCreationDialog/index.tsx` | ~3000+ | Multi-step wizard, many concerns, hard to navigate |
+| `PlayConfigSidebar/index.tsx` | ~1200 | Many useState, complex flow |
+| `Unibox/index.tsx` | ~1700 | Table, filters, drawers, many responsibilities |
+| `QualifiedLead/index.tsx` | ~760 | Leads grid, modals, filters |
+
+- **Suggestion:** Split into smaller components or feature modules. Extract step logic (e.g. CampaignCreationDialog steps) into separate components or a state machine. Use composition over monolithic files.
+
+---
+
+## 5. Heavy Use of `any` and `unknown`
+
+### Files with many `any` usages (hallucination risk)
+- `PersonaManagement/index.tsx` – `plays?: any[]`, `play: any`, `filter: any`, `value: any`
+- `PersonaEditModal/index.tsx` – `value: any`, `parameters: Array<{ key: string; value: any }>`
+- `PlayFilter/index.tsx` – `play: any`
+- `CountryWidget/index.tsx` – `curr: any`, `d: any`, component props `any`
+- `PlayLibrary/index.tsx` – `instance: any`, `play: any`
+- `outreach.ts` (API) – `metadata: any` in multiple places
+
+- **Suggestion:** Replace with proper types from `@app/types` or define local interfaces. Even `Record<string, unknown>` is safer than `any` for generic structures.
+
+---
+
+## 6. Settings Layout vs Overview Mismatch
+
+- **SettingsLayout** sidebar (`settingsNavItems`) does **not** include: `email-accounts`, `linkedin-accounts`, `hubspot`
+- **Routes** define these pages.
+- **SettingsOverview** cards reference some of these but with wrong paths.
+- **Confusion:** User may not find Email Accounts, LinkedIn Accounts, or HubSpot from the sidebar. Overview cards would 404.
+- **Suggestion:** Add missing nav items to `settingsNavItems` and fix Overview paths. Ensure single source of truth for settings routes (e.g. a `SETTINGS_ROUTES` constant).
+
+---
+
+## 7. Leads Slice – Undo and Page Keying
+
+- **File:** `src/app/store/slices/leads.ts`
+- **Pattern:** Uses `redux-undo` with `Record<number, Lead[]>` (page number as key).
+- **Note:** `global-state-creation.mdc` says "Do not use undo" for new slices. This slice is legacy.
+- **Confusion:** Agent may add undo to new slices or not understand the page-key structure.
+- **Suggestion:** Document that leads slice is legacy. When refactoring, consider removing undo per project rules.
+
+---
+
+## 8. TODO / Incomplete Code
+
+- Persona mode detection: "When backend exposes `mode` field" (PersonaManagement, TrackListPersonaModal, persona-filters)
+- Tasks: "Get user initials from API", "Implement mark as done"
+- Campaign/Leads: "Handle campaign update from enriched details"
+- Unibox: "Implement view response functionality"
+- **Confusion:** Agent might assume these are implemented or implement them incorrectly.
+- **Suggestion:** Add `// TODO(agent):` prefix for agent-visible items. Consider a `TODOS.md` or tracking file for product/tech debt.
+
+---
+
+## 9. Play Filter – View Modes and ID Semantics
+
+- **QualifiedLeadViewEnum:** `SCOUT`, `MANUAL`, `IN_QUEUE`
+- **Behavior:** In SCOUT/IN_QUEUE, items are **instances** (automated or manual). In MANUAL, items are also instances. `selectedPlayId` and `leadFilterOptions` can mean different things per view.
+- **Confusion:** Logic is spread across view mode, filter state, and play list. Easy to mix instance ID vs play ID.
+- **Suggestion:** Add a small "Play Filter semantics" doc or JSDoc in PlayFilter: "In all views, `play.id` here is the PlayInstance id. `selectedPlayId` is the instance id."
+
+---
+
+## 10. CampaignCreationDialog – Step Keys and State
+
+- **STEP_KEYS:** `select_plays`, `select_sequence`, `required_inputs`, `lead_timeline`, `select_outreach_profile`, `sequence_review`
+- **Multiple step configs:** `SIDEBAR_STEPS`, `SIDEBAR_STEPS_EDIT`, `SIDEBAR_STEPS_COPY_FROM_PLAY` with different labels for same keys.
+- **Confusion:** Large file, many steps, different flows (create vs edit vs copy). Agent may edit wrong step or wrong flow.
+- **Suggestion:** Extract step configs and step components into separate files. Consider a state machine (e.g. XState) for wizard flow.
+
+---
+
+## 11. Dynamic Widget / Persona Filters
+
+- **Files:** `DynamicWidget`, `PersonaEditModal`, `PersonaManagement`, `TrackListPersonaModal`
+- **Pattern:** `parameters: Array<{ key: string; value: unknown }>` with `widget_type`-specific handling. Formatting and parsing logic is repeated.
+- **Confusion:** Many `any` types, complex switch/if chains for widget types. Agent may add a new widget type in the wrong place.
+- **Suggestion:** Create a `PersonaFilterWidget` registry or factory. Each widget type has its own formatter/parser. Reduce duplication.
+
+---
+
+## 12. Superadmin State Shape
+
+- **Slice:** `superadmin` has `active_company_index` and `active_company` (derived from `companies[active_company_index]`).
+- **Types:** `SuperadminState` in `@app/types` – agent should check that file for full shape.
+- **Confusion:** `active_company` can be undefined if companies array is empty. Some code uses `activeCompany?.id`, some uses `superAdminState.active_company?.id`.
+- **Suggestion:** Use `selectActiveCompany` consistently. Document that for non-superadmin users, `active_company` is typically the user's company.
+
+---
+
+## Refactoring Plans
+
+For executable, agent-parallel plans (naming, IDs, routes, hooks, component splits), see `.cursor/REFACTORING_PLANS.md`.
+
+---
+
+## Summary – Quick Reference
+
+| Issue | Location | Fix |
+|-------|----------|-----|
+| PlayConfigSidebar naming | `PlayConfigSidebar/` | Resolved (renamed from PlayFocusedModal) |
+| Play vs instance ID confusion | PlayFilter, leads slice | Use `playInstanceId` explicitly |
+| Duplicate watchlist route | `routes.tsx` | Remove duplicate |
+| Wrong settings paths | SettingsOverview | Use `/settings/...` |
+| Company ID inconsistency | CampaignList, etc. | `useCompanyId()` hook |
+| Oversized components | CampaignCreationDialog, PlayConfigSidebar, Unibox | Split into smaller modules |
+| Heavy `any` usage | PersonaManagement, PlayFilter, etc. | Add proper types |
+| Settings nav missing items | SettingsLayout | Add email-accounts, linkedin, hubspot |
+| Leads slice undo | leads.ts | Document as legacy |

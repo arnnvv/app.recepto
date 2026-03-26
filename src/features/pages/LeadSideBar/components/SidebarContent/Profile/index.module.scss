@@ -1,0 +1,16 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.leadSidebarProfile {
+  display: flex;
+  flex-direction: column;
+  padding: 0.2rem;
+  gap: 1rem;
+
+  &Body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0.5rem rem;
+  }
+}

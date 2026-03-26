@@ -1,0 +1,85 @@
+---
+alwaysApply: false
+globs: src/app/store/slices/**
+---
+# Redux slice (global state) creation rules
+
+**Apply this rule when creating or editing files in `src/app/store/slices/`.**
+
+Use **@reduxjs/toolkit** (project version: `^2.3.0`). Follow these rules when creating or modifying slices.
+
+## 1. Do not use undo
+
+- **Do not use `redux-undo`** or `undoable()` in new slices. Do not wrap the reducer with undo.
+- Do not add `ActionCreators.undo()` or undo/redo logic in slice code. (Undo may be used only in API mutation rollback in `onQueryStarted`, not in slice reducers.)
+- Keep slice reducers plain: `createSlice` → export the reducer as default. No `undoable(slice.reducer, ...)`.
+
+## 2. When a new slice file is created
+
+- **Only add import and export** in the store: in `src/app/store/index.ts`, add the new slice import and add the slice to `combineSlices(...)`.
+- **Do not change any existing logic** in other slice files or in other parts of the store. Only the new slice file and the store’s import/combine list should change.
+
+## 3. Slice structure
+
+- Use `createSlice` from `@reduxjs/toolkit` or `@reduxjs/toolkit/react`.
+- Define a **state type** and **initialState**.
+- Define **reducers** with `PayloadAction<T>` for payload type.
+- **Export** action creators (destructure from `slice.actions`) and **default export** the reducer (`slice.reducer`).
+- Optionally export **selectors** (plain functions or `createSelector` from RTK).
+
+## 4. Example (new slice — no undo)
+
+```ts
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+
+type MyFeatureState = {
+  isOpen: boolean;
+  selectedId: string;
+};
+
+const initialMyFeatureState: MyFeatureState = {
+  isOpen: false,
+  selectedId: "",
+};
+
+const myFeatureSlice = createSlice({
+  name: "myFeature",
+  initialState: initialMyFeatureState,
+  reducers: {
+    setIsOpen: (state, action: PayloadAction<boolean>) => {
+      state.isOpen = action.payload;
+    },
+    setSelectedId: (state, action: PayloadAction<string>) => {
+      state.selectedId = action.payload;
+    },
+    reset: () => initialMyFeatureState,
+  },
+});
+
+export const { setIsOpen, setSelectedId, reset } = myFeatureSlice.actions;
+export default myFeatureSlice.reducer;
+```
+
+## 5. Adding the slice to the store
+
+In `src/app/store/index.ts` **only** add the import and include the slice in `combineSlices`:
+
+```ts
+// Add import
+import myFeatureSlice from "./slices/my-feature";
+
+// In combineSlices(...), add:
+myFeatureSlice,
+```
+
+Do not modify other slices or reducer logic.
+
+## 6. Summary
+
+| Rule | Do | Don’t |
+|------|----|-------|
+| Undo | Omit undo in new slices | Use `redux-undo`, `undoable()`, or undo in slice |
+| New slice | Create new file + add import & to combineSlices in index | Change existing slice logic or other files |
+| RTK | Use `@reduxjs/toolkit` ^2.3.0, `createSlice`, `PayloadAction` | Change RTK version or add undo in slice |
+
+Reference: `src/app/store/slices/global-state.ts` for a simple slice without undo.

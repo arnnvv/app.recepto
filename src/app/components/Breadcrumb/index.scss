@@ -1,0 +1,107 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.navigation-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: theme.$Recepto-White;
+  padding-right: 1rem;
+  border-radius: 12px;
+}
+
+.navigation-breadcrumb-path {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navigation-breadcrumb-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navigation-breadcrumb-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.navigation-breadcrumb-link,
+.navigation-breadcrumb-button,
+.navigation-breadcrumb-text {
+  @include typography.Body-M;
+  color: theme.$Recepto-Grey-Light-700;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: theme.$Recepto-Brand-600;
+  }
+}
+
+.navigation-breadcrumb-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+
+  &:focus {
+    outline: 2px solid theme.$Recepto-Brand-200;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+.navigation-breadcrumb-text {
+  color: theme.$Recepto-Grey-Light-900;
+  font-weight: 600;
+
+  &:hover {
+    color: theme.$Recepto-Grey-Light-900;
+  }
+}
+
+.navigation-breadcrumb-separator {
+  @include typography.Body-M;
+  color: theme.$Recepto-Grey-Light-400;
+  margin: 0 4px;
+  user-select: none;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .navigation-breadcrumb {
+    gap: 12px;
+  }
+
+  .navigation-breadcrumb-path {
+    gap: 6px;
+  }
+
+  .navigation-breadcrumb-link,
+  .navigation-breadcrumb-button,
+  .navigation-breadcrumb-text {
+    @include typography.Body-S;
+  }
+
+  .navigation-breadcrumb-separator {
+    @include typography.Body-S;
+  }
+}
+
+@media (max-width: 480px) {
+  .navigation-breadcrumb {
+    gap: 8px;
+  }
+
+  .navigation-breadcrumb-link,
+  .navigation-breadcrumb-button,
+  .navigation-breadcrumb-text {
+    font-size: 14px;
+  }
+}

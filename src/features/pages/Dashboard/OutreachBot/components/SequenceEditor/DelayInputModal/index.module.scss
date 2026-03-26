@@ -1,0 +1,117 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modalContent {
+  width: 100%;
+  max-width: 500px;
+  background-color: theme.$Recepto-Base-White;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.modalBody {
+  padding: 1.5rem;
+}
+
+.inputContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.inputLabel {
+  @include typography.Body-M;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-700;
+}
+
+.inputField {
+  @include typography.Body-M;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid theme.$Recepto-Grey-Light-400;
+  border-radius: 0.5rem;
+  color: theme.$Recepto-Grey-Dark-700;
+  background-color: theme.$Recepto-Base-White;
+  transition: border-color 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: theme.$Recepto-Brand-500;
+  }
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-500;
+  }
+}
+
+.helpText {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0;
+}
+
+.validationError {
+  @include typography.Body-S;
+  color: theme.$Recepto-Error-600;
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+}
+
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid theme.$Recepto-Grey-Light-300;
+}
+
+.cancelButton {
+  @include typography.Heading-Title-S;
+  padding: 0.65rem 1.5rem;
+  border: 1px solid theme.$Recepto-Grey-Light-400;
+  border-radius: 0.5rem;
+  background-color: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Dark-700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-100;
+    border-color: theme.$Recepto-Grey-Light-500;
+  }
+}
+
+.confirmButton {
+  @include typography.Heading-Title-S;
+  padding: 0.65rem 1.5rem;
+  border: 1px solid theme.$Recepto-Brand-500;
+  border-radius: 0.5rem;
+  background-color: theme.$Recepto-Brand-500;
+  color: theme.$Recepto-Base-White;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: theme.$Recepto-Brand-600;
+    border-color: theme.$Recepto-Brand-600;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

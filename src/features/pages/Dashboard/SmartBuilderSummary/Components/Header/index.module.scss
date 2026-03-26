@@ -1,0 +1,67 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.smartBuilderSummaryHeader {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: theme.$Recepto-White;
+  border-radius: 7px;
+  padding-right: 1rem;
+  position: relative;
+
+  &Icon {
+    width: 8rem;
+    height: 8rem;
+    margin-right: 16px;
+    flex-shrink: 0;
+
+    &Image {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &Content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-right: 4.5rem;
+  }
+
+  &Title {
+    @include typography.Heading-Title-L($font-weight: 700);
+    color: theme.$Recepto-Grey-Light-900;
+  }
+
+  &Description {
+    @include typography.Body-M;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+
+  &CloseButton {
+    width: 3rem;
+    height: 3rem;
+    border: none;
+    background: theme.$Recepto-White;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    flex-shrink: 0;
+    border: 1px solid theme.$Recepto-Neutral-Black-100;
+
+    &:hover {
+      background: theme.$Recepto-Grey-Light-100;
+    }
+  }
+
+  &CloseIcon {
+    width: 16px;
+    height: 16px;
+    color: #757575;
+  }
+}

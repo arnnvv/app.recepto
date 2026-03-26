@@ -1,0 +1,388 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.leadSideBar {
+  display: flex;
+  flex-direction: column;
+  // max-width: 700px;
+  height: 100vh;
+  border: 1px solid #e0e0e0;
+  background-color: #ffffff;
+
+  &::-webkit-scrollbar-button:single-button {
+    display: none;
+  }
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 3px;
+  }
+
+  &Body {
+    display: flex;
+    padding: 2rem;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    gap: 2rem;
+    scrollbar-gutter: stable;
+
+    &::-webkit-scrollbar-button:single-button {
+      display: none;
+    }
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: #888;
+      border-radius: 3px;
+    }
+  }
+
+  &AddDetails {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    gap: 8px;
+    color: #f9fafb;
+    border: 1px solid #2859df66;
+
+    &Icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    &Text {
+      font-size: 14px;
+      font-weight: 600;
+      color: theme.$Recepto-Primary;
+
+      &Active {
+        color: #8e97ab;
+        border: none;
+        cursor: default;
+      }
+    }
+
+    &Active {
+      border: none;
+      cursor: default;
+    }
+
+    &Footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      box-shadow: 0px -15px 15px 2px #1018280d;
+      background-color: #fff;
+      padding: 1.5rem 2.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+
+      &CancelButton {
+        width: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.8rem 1.2rem;
+        border-radius: 8px;
+        border: 1px solid #d0d5dd;
+        font-size: 14px;
+        color: #344054;
+        font-weight: 600;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        cursor: pointer;
+      }
+
+      &NextButton {
+        width: 50%;
+        background-color: #2859df;
+        border-radius: 8px;
+        padding: 0.8rem 1.2rem;
+        font-size: 14px;
+        border: 1px solid #2859df;
+        color: #ffffff;
+        display: flex;
+        cursor: pointer;
+        font-weight: 600;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+
+        img {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 16px;
+          height: 16px;
+        }
+      }
+    }
+
+    &Preview {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      box-shadow: 0px -15px 15px 2px #1018280d;
+      background-color: #fff;
+      padding: 1.5rem 2.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+
+      &Header {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+
+        &Title {
+          font-size: 16px;
+          font-weight: 600;
+          color: #101828;
+        }
+
+        &Desc {
+          font-size: 14px;
+          font-weight: 400;
+          color: #667085;
+        }
+      }
+
+      &BtnContainer {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+
+        &CancelButton {
+          width: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0.8rem 1.2rem;
+          border-radius: 8px;
+          border: 1px solid #d0d5dd;
+          font-size: 14px;
+          color: #344054;
+          font-weight: 600;
+          font-family: "Plus Jakarta Sans", sans-serif;
+          cursor: pointer;
+        }
+
+        &SaveButton {
+          width: 50%;
+          background-color: #2859df;
+          border-radius: 8px;
+          padding: 0.8rem 1.2rem;
+          font-size: 14px;
+          border: 1px solid #2859df;
+          color: #ffffff;
+          display: flex;
+          cursor: pointer;
+          font-weight: 600;
+          font-family: "Plus Jakarta Sans", sans-serif;
+          align-items: center;
+          justify-content: center;
+          gap: 0.25rem;
+
+          &Container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+          }
+
+          &Icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+          }
+        }
+      }
+    }
+  }
+
+  &Header {
+    background-color: theme.$Recepto-White;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid theme.$Recepto-Grey-Dark-200;
+    // box-shadow:
+    //   0 0 1px 0 rgba(12, 26, 75, 0.24),
+    //   0 3px 8px -1px rgba(50, 50, 71, 0.05);
+
+    &Nav {
+      display: flex;
+      gap: 10px;
+
+      &PageNavigation {
+        display: flex;
+      }
+
+      &UpArrow {
+        display: flex;
+        padding: 0.75rem;
+        align-items: center;
+        justify-content: center;
+        border-top-left-radius: 0.5rem;
+        border-bottom-left-radius: 0.5rem;
+        border-width: 1.2px 0.6px 1.2px 1.2px;
+        border-style: solid;
+        border-color: theme.$Recepto-Grey-Dark-200;
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+
+        &:hover {
+          background-color: theme.$Recepto-Grey-Dark-50;
+        }
+
+        &Icon {
+          width: 0.8rem;
+          height: 0.8rem;
+        }
+      }
+
+      &DownArrow {
+        display: flex;
+        padding: 0.75rem;
+        align-items: center;
+        justify-content: center;
+        border-top-right-radius: 0.5rem;
+        border-bottom-right-radius: 0.5rem;
+        border-width: 1.2px 0.6px 1.2px 1.2px;
+        border-style: solid;
+        border-color: theme.$Recepto-Grey-Dark-200;
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+
+        &:hover {
+          background-color: theme.$Recepto-Grey-Dark-50;
+        }
+
+        &Icon {
+          width: 0.8rem;
+          height: 0.8rem;
+        }
+      }
+
+      &IconContainer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem;
+        border-radius: 8px;
+        border: 1px solid theme.$Recepto-Grey-Dark-200;
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+
+        &:hover {
+          background-color: theme.$Recepto-Grey-Dark-50;
+        }
+      }
+      &Icon {
+        width: 0.8rem;
+        height: 0.8rem;
+      }
+    }
+
+    &Actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+
+      &Content {
+        padding: 0.25rem 0.5rem;
+        border-radius: 8px;
+        color: theme.$Recepto-Grey-Light-200;
+        background-color: white;
+        font-size: 0.875rem;
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+      }
+
+      &IconContainer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid #afb8cf;
+        padding: 5px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+
+        &:hover {
+          background-color: theme.$Recepto-Hover;
+        }
+      }
+
+      &Icon {
+        width: 2rem;
+        height: 2rem;
+
+        &Disabled {
+          background-color: #eaf0ff;
+        }
+      }
+    }
+  }
+}
+
+.leadSideBarContainer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  overflow: hidden;
+
+  &Open {
+    width: max(45%, 600px);
+    max-width: 800px;
+    box-shadow: 0 0 10rem 10rem rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+  }
+
+  @media (max-width: 2150px) {
+    &Open {
+      max-width: 700px;
+    }
+  }
+
+  @media (max-width: 1750px) {
+    &Open {
+      max-width: 600px;
+    }
+  }
+
+  @media (max-width: 1100px) {
+    &Open {
+      width: max(50%, 600px);
+    }
+  }
+
+  &Close {
+    max-width: 0px;
+    display: none;
+  }
+}

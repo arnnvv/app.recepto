@@ -1,0 +1,26 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.infoIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: help;
+  color: theme.$Recepto-Grey-Dark-300;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: theme.$Recepto-Brand-600;
+  }
+}
+
+.tooltipContent {
+  @include typography.Body-S;
+  padding: 8px 12px;
+  background: white;
+  border-radius: 6px;
+  color: theme.$Recepto-Grey-Dark-700;
+  max-width: 250px;
+  line-height: 1.4;
+  font-weight: 400;
+}

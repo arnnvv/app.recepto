@@ -1,0 +1,282 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.dashboardHomePage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  // width: calc(100vw - 190px);
+
+  @media (max-width: 1100px) {
+    width: 100%;
+  }
+
+  &BodyContentPriorityBanners {
+    display: flex;
+    flex-direction: column;
+    max-width: 85vw;
+    width: 100%;
+    margin: 0 auto;
+    gap: 0.5rem;
+  }
+
+  &FilterStats {
+    display: flex;
+    flex-direction: row;
+    padding: 0.5rem 0.75rem;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+
+    &Number {
+      color: theme.$Recepto-Grey-Light-400;
+      font-weight: 600;
+      font-size: 0.9rem;
+
+      &::before {
+        content: "";
+        display: inline-block;
+        width: 10rem;
+        height: 0.4rem;
+        border-radius: 12px;
+        background-color: theme.$Recepto-Grey-Light-100;
+        margin-right: 0.5rem;
+        margin-bottom: 0.15rem;
+      }
+    }
+
+    &Archived {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.5rem;
+      color: theme.$Recepto-Grey-Light-400;
+      font-weight: 600;
+      font-size: 14px;
+
+      img {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+
+  &Header {
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 0.5rem calc(300px + 2rem) 0.5rem 1rem;
+    border-bottom: 0.5px rgba(0, 0, 0, 0.1) solid;
+    position: sticky;
+    top: 0;
+    left: 0;
+
+    &BackButton {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.2rem;
+      background-color: theme.$Ripple-White;
+      border: 1px solid theme.$Recepto-Grey-Light-300;
+      cursor: pointer;
+      padding: 0.75rem 2rem;
+      border-radius: 0.5rem;
+
+      &Icon {
+        width: 18px;
+        height: 18px;
+      }
+
+      &Text {
+        font-size: 1rem;
+        font-weight: 600;
+        color: theme.$Recepto-Grey-Light-700;
+      }
+
+      &:hover {
+        background-color: theme.$Recepto-Grey-Light-50;
+      }
+    }
+
+    &SignalToggle {
+      display: flex;
+      background: #f7f9fd;
+      border-radius: 8px;
+
+      .toggleOption {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0.75rem 1.25rem;
+        cursor: pointer;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+
+        &.active {
+          background: #e4f0ff;
+
+          p {
+            color: theme.$Recepto-Primary;
+          }
+        }
+
+        p {
+          font-size: 1rem;
+          font-weight: 600;
+          color: theme.$Recepto-Grey-Light-400;
+        }
+      }
+    }
+
+    &Filter {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+
+      &Tags {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        font-size: 1rem;
+        gap: 0.25rem;
+        background-color: #f0f9ff;
+        border-radius: 16px;
+        padding: 0.25rem 0.5rem;
+        color: #026aa2;
+        font-weight: 600;
+
+        button {
+          background-color: inherit;
+          border: none;
+          height: fit-content;
+          width: fit-content;
+          cursor: pointer;
+          display: flex;
+          padding: 0.15rem;
+        }
+
+        &Container {
+          display: flex;
+          gap: 0.5rem;
+        }
+      }
+
+      &OptionsContainer {
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+
+        .filterTrigger {
+          font-family: "Plus Jakarta Sans";
+          padding: 0.25rem 0.25rem;
+          font-weight: 400;
+          font-size: 1.1rem;
+          color: theme.$Recepto-Grey-Light-600;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 0.5rem;
+        }
+      }
+    }
+  }
+
+  &Banner {
+    &Container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+  }
+
+  &Body {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: space-between;
+    padding-bottom: 6rem;
+    margin-right: 0.25rem;
+    align-self: center;
+    width: 100%;
+    position: relative;
+    scrollbar-gutter: stable;
+
+    &Content {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      // gap: 0.5rem;
+      max-width: 100%;
+      width: 100%;
+
+      @media (min-width: 1100px) {
+        width: calc(100% - 260px);
+      }
+    }
+
+    &LeftSidebar {
+      display: none;
+
+      @media (min-width: 1100px) {
+        display: block;
+        padding: 0rem 0rem 0rem 1rem;
+        position: sticky;
+        right: 0;
+
+        top: 0rem;
+        max-height: calc(100vh - 8rem);
+        overflow: hidden;
+      }
+    }
+
+    @media (min-width: 1450px) {
+      max-width: 1450px;
+    }
+  }
+}
+
+.chatbot {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  z-index: 1000;
+  cursor: pointer;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  background-color: theme.$Recepto-Base-White;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0px 2px 8px 0px rgba(16, 24, 40, 0.1);
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 4px 12px 0px rgba(16, 24, 40, 0.15);
+    border-color: theme.$Recepto-Brand-300;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &Icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.smartBuilderSummaryModal {
+  max-width: 75%;
+  min-width: 65%;
+  width: 100%;
+  background: theme.$Recepto-Grey-Light-50;
+}

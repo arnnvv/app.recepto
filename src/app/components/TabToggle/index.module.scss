@@ -1,0 +1,198 @@
+@use "@theme" as theme;
+
+.tabToggle {
+  display: flex;
+  overflow-x: auto;
+  width: fit-content;
+
+  &FullWidth {
+    width: 100%;
+
+    .tabToggleOption {
+      flex: 1;
+      justify-content: center;
+    }
+  }
+
+  &Disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  // Size variants
+  &Small {
+    .tabToggleOption {
+      padding: 0.5rem 0.75rem;
+      font-size: 12px;
+
+      .tabToggleOptionIcon {
+        // width: 16px;
+        // height: 11px;
+        height: 12px;
+      }
+    }
+  }
+
+  &Medium {
+    .tabToggleOption {
+      padding: 0.75rem 1.25rem;
+      font-size: 14px;
+
+      .tabToggleOptionIcon {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  &Large {
+    .tabToggleOption {
+      padding: 1rem 1.5rem;
+      font-size: 16px;
+
+      .tabToggleOptionIcon {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+
+  // Variant styles
+  &Underlined {
+    .tabToggleOption {
+      border-bottom: 1px solid transparent;
+      background: transparent;
+      border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+      &:hover:not(&Disabled) {
+        opacity: 0.8;
+      }
+
+      &Active {
+        border-bottom-color: theme.$Recepto-Primary;
+
+        .tabToggleOptionLabel {
+          color: theme.$Recepto-Primary;
+        }
+      }
+    }
+  }
+
+  &Bordered {
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+
+    .tabToggleOption {
+      border-right: 1px solid theme.$Recepto-Grey-Light-200;
+      border-radius: 0;
+
+      &:first-child {
+        border-top-left-radius: 8px;
+        border-bottom-left-radius: 8px;
+      }
+
+      &:last-child {
+        border-right: none;
+        border-top-right-radius: 8px;
+        border-bottom-right-radius: 8px;
+      }
+
+      &:hover:not(&Disabled) {
+        background: #f7f9fd;
+      }
+
+      &Active {
+        background: theme.$Recepto-Primary;
+        color: white;
+
+        .tabToggleOptionLabel {
+          color: white;
+        }
+      }
+    }
+  }
+
+  &Filled {
+    background: theme.$Recepto-Grey-Light-50;
+    padding: 4px;
+
+    .tabToggleOption {
+      //   border-radius: 6px;
+
+      &:hover:not(&Disabled) {
+        background: rgba(255, 255, 255, 0.8);
+      }
+
+      &Active {
+        background: white;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+        .tabToggleOptionLabel {
+          color: theme.$Recepto-Primary;
+        }
+      }
+    }
+  }
+}
+
+.tabToggleOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  position: relative;
+  user-select: none;
+
+  &:focus-visible {
+    outline: 2px solid theme.$Recepto-Primary;
+    outline-offset: 2px;
+  }
+
+  &Disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  &IconRight {
+    flex-direction: row-reverse;
+  }
+}
+
+.tabToggleOptionLabel {
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+  color: theme.$Recepto-Grey-Light-400;
+  transition: color 0.2s ease;
+}
+
+.tabToggleOptionIcon {
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+// Responsive behavior
+@media (max-width: 768px) {
+  .tabToggle {
+    &Small {
+      .tabToggleOption {
+        padding: 0.4rem 0.6rem;
+        font-size: 11px;
+      }
+    }
+
+    &Medium {
+      .tabToggleOption {
+        padding: 0.6rem 1rem;
+        font-size: 13px;
+      }
+    }
+
+    &Large {
+      .tabToggleOption {
+        padding: 0.8rem 1.2rem;
+        font-size: 15px;
+      }
+    }
+  }
+}

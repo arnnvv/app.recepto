@@ -1,0 +1,209 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.createStaticTemplateModal {
+  position: fixed;
+  z-index: 1200;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+
+  & .modalContent {
+    width: 90vw;
+    max-width: 560px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  & .modalBody {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem 0;
+    overflow-y: auto;
+  }
+
+  & .inputContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  & .inputLabel {
+    @include typography.Heading-Title-XS;
+    color: theme.$Recepto-Grey-Dark-700;
+    font-weight: 600;
+    font-size: 12px;
+  }
+
+  & .inputField {
+    @include typography.Body-M;
+    padding: 0.75rem 1rem;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    border-radius: 0.5rem;
+    background-color: theme.$Recepto-Base-White;
+    color: theme.$Recepto-Grey-Dark-700;
+    transition: border-color 0.2s ease;
+    outline: none;
+
+    &:focus {
+      border-color: theme.$Recepto-Brand-500;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    &::placeholder {
+      color: theme.$Recepto-Grey-Light-500;
+    }
+  }
+
+  & .selectField {
+    @include typography.Body-M;
+    padding: 0.75rem 1rem;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    border-radius: 0.5rem;
+    background-color: theme.$Recepto-Base-White;
+    color: theme.$Recepto-Grey-Dark-700;
+    outline: none;
+    cursor: pointer;
+
+    &:focus {
+      border-color: theme.$Recepto-Brand-500;
+    }
+  }
+
+  & .textareaField {
+    @include typography.Body-M;
+    padding: 0.75rem 1rem;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    border-radius: 0.5rem;
+    background-color: theme.$Recepto-Base-White;
+    color: theme.$Recepto-Grey-Dark-700;
+    transition: border-color 0.2s ease;
+    outline: none;
+    resize: vertical;
+    min-height: 100px;
+    font-family: inherit;
+
+    &:focus {
+      border-color: theme.$Recepto-Brand-500;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    &::placeholder {
+      color: theme.$Recepto-Grey-Light-500;
+    }
+  }
+
+  & .fieldWithInsert {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  & .variableInsertRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  & .variableInsertLabel {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-600;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  & .variableInsertButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  & .variableInsertButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    border-radius: 0.375rem;
+    background-color: theme.$Recepto-Base-White;
+    color: theme.$Recepto-Grey-Dark-700;
+    @include typography.Body-S;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-50;
+      border-color: theme.$Recepto-Brand-500;
+      color: theme.$Recepto-Brand-600;
+    }
+  }
+
+  & .modalFooter {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid theme.$Recepto-Grey-Light-200;
+  }
+
+  & .cancelButton {
+    @include typography.Heading-Title-S;
+    padding: 0.625rem 1.5rem;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    background-color: theme.$Recepto-Base-White;
+    color: theme.$Recepto-Grey-Dark-700;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background-color: theme.$Recepto-Grey-Light-50;
+      border-color: theme.$Recepto-Grey-Light-400;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  & .saveButton {
+    @include typography.Heading-Title-S;
+    padding: 0.625rem 1.5rem;
+    border: none;
+    background-color: theme.$Recepto-Brand-500;
+    color: theme.$Recepto-Base-White;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 600;
+
+    &:hover:not(:disabled) {
+      background-color: theme.$Recepto-Brand-600;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  & .validationHint {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-600;
+    margin: 0.5rem 0 0;
+    font-size: 0.8125rem;
+  }
+}

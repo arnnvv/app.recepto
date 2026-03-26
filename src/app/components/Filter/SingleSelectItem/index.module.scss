@@ -1,0 +1,64 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.filterOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.filterOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  min-width: 0;
+
+  input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    background: white;
+    appearance: none;
+
+    &:checked {
+      background: theme.$Recepto-White;
+      border-color: theme.$Recepto-Primary;
+
+      &::after {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: theme.$Recepto-Primary;
+        border-radius: 50%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    &:hover {
+      border-color: theme.$Recepto-Primary;
+    }
+  }
+}
+
+.radioLabel {
+  @include typography.Body-S($font-weight: 400);
+  color: theme.$Recepto-Grey-Light-700;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

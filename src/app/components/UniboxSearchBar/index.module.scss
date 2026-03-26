@@ -1,0 +1,61 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.uniboxSearchBar {
+  display: flex;
+  align-items: center;
+  // height: 2.25rem;
+  width: 100%;
+  max-width: 360px;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 0.5rem;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  transition: border-color 0.2s ease;
+  background-color: theme.$Recepto-Base-White;
+
+  &:focus-within {
+    border-color: theme.$Recepto-Brand-300;
+  }
+
+  &IconButton {
+    background: none;
+    border: none;
+    cursor: default;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  &ClearButton {
+    background: theme.$Recepto-Grey-Light-100;
+    border: none;
+    border-radius: 50%;
+    padding: 0.25rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-200;
+    }
+  }
+
+  &Input {
+    flex: 1;
+    height: 100%;
+    outline: none;
+    border: none;
+    @include typography.Body-M;
+    color: theme.$Recepto-Grey-Dark-700;
+    background: transparent;
+
+    &::placeholder {
+      color: theme.$Recepto-Grey-Light-500;
+    }
+  }
+}

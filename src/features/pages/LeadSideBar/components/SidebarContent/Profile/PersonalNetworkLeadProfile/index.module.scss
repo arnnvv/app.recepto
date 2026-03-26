@@ -1,0 +1,80 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.personalNetworkLeadProfile {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.2rem;
+
+  &Body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0.5rem 0;
+  }
+
+  &InfoRow {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    border-radius: 2rem;
+    background: theme.$Recepto-Grey-Light-50;
+  }
+
+  &InfoItem {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  &GroupIcon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  &GroupText {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-700;
+  }
+
+  &NetworkOwnerImage {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &NetworkOwnerLabel {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-600;
+
+    &Accent {
+      @include typography.Body-XS;
+      color: theme.$Recepto-Grey-Light-700;
+    }
+  }
+
+  &Section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &SectionTitle {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+
+  &Contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}

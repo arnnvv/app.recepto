@@ -1,0 +1,269 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.profileSelector {
+  position: relative;
+  width: 100%;
+
+  &Group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  &Label {
+    @include typography.Body-M;
+    color: theme.$Recepto-Grey-Light-800;
+    font-weight: 500;
+  }
+
+  &Button {
+    height: 36px;
+    padding: 8px 12px;
+    background: linear-gradient(0deg, white 0%, #e9f3ff 100%);
+    box-shadow:
+      0 0 0 1px #e6e6e6 inset,
+      0 1px 3px rgba(0, 0, 0, 0.04);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+    color: #213856;
+    font-size: 14px;
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+
+    &:hover {
+      box-shadow:
+        0 0 0 1px #d0d5dd inset,
+        0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: theme.$Recepto-Brand-600;
+      box-shadow: 0 0 0 3px rgba(63, 100, 239, 0.1);
+    }
+
+    &:disabled {
+      background: theme.$Recepto-Grey-Light-50;
+      cursor: not-allowed;
+      color: theme.$Recepto-Grey-Light-500;
+    }
+
+    &Error {
+      border-color: theme.$Recepto-Error-600;
+
+      &:focus {
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+      }
+    }
+
+    &Text {
+      flex: 1;
+      text-align: left;
+    }
+
+    &Icon {
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+      color: theme.$Recepto-Grey-Light-500;
+
+      &Open {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  &Error {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Error-600;
+    margin-top: 0.25rem;
+  }
+
+  &Dropdown {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: theme.$Recepto-White;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    max-height: 300px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &DropdownList {
+    max-height: 240px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: theme.$Recepto-Grey-Light-300 transparent;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: theme.$Recepto-Grey-Light-300;
+      border-radius: 3px;
+    }
+  }
+
+  &DropdownOption {
+    @include typography.Body-S;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    background: theme.$Recepto-White;
+    border: none;
+    color: theme.$Recepto-Grey-Light-900;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background: theme.$Recepto-Grey-Light-50;
+    }
+
+    &Selected {
+      background: theme.$Recepto-Brand-50;
+      color: theme.$Recepto-Brand-700;
+      font-weight: 500;
+    }
+  }
+
+  &DropdownEmpty {
+    @include typography.Body-S;
+    padding: 1rem;
+    text-align: center;
+    color: theme.$Recepto-Grey-Light-500;
+  }
+
+  &DropdownCreate {
+    @include typography.Body-S;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-top: 1px solid theme.$Recepto-Grey-Light-200;
+    background: theme.$Recepto-Grey-Light-50;
+    color: theme.$Recepto-Brand-600;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background: theme.$Recepto-Grey-Light-100;
+    }
+  }
+
+  &CreateForm {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-top: 1px solid theme.$Recepto-Grey-Light-200;
+  }
+
+  &CreateFormGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  &CreateFormInput {
+    @include typography.Body-S;
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    border-radius: 6px;
+    color: theme.$Recepto-Grey-Light-900;
+    background: theme.$Recepto-White;
+    transition: all 0.2s ease;
+
+    &:focus {
+      outline: none;
+      border-color: theme.$Recepto-Brand-600;
+      box-shadow: 0 0 0 3px rgba(63, 100, 239, 0.1);
+    }
+
+    &::placeholder {
+      color: theme.$Recepto-Grey-Light-400;
+    }
+
+    &:disabled {
+      background: theme.$Recepto-Grey-Light-50;
+      cursor: not-allowed;
+    }
+  }
+
+  &CreateFormError {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Error-600;
+  }
+
+  &CreateFormActions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+  }
+
+  &CreateFormCancel {
+    @include typography.Body-S;
+    padding: 0.5rem 1rem;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    border-radius: 6px;
+    background: theme.$Recepto-White;
+    color: theme.$Recepto-Grey-Light-700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background: theme.$Recepto-Grey-Light-50;
+      border-color: theme.$Recepto-Grey-Light-400;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &CreateFormSubmit {
+    @include typography.Body-S;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    background: theme.$Recepto-Brand-600;
+    color: theme.$Recepto-White;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background: theme.$Recepto-Brand-700;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.required {
+  color: theme.$Recepto-Error-600;
+}

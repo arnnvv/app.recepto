@@ -1,0 +1,81 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.methodSelector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  &Title {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+
+  &List {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  &Item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: theme.$Recepto-White;
+    color: theme.$Recepto-Grey-Light-700;
+
+    &:hover {
+      border-color: #d1d5db;
+      background: #f9fafb;
+    }
+  }
+
+  &RadioButton {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    background-color: theme.$Recepto-White;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s ease;
+
+    &.selected {
+      border-color: theme.$Recepto-Brand-500;
+    }
+  }
+
+  &RadioSelected {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 0.625rem;
+    height: 0.625rem;
+    background: theme.$Recepto-Brand-500;
+    border-radius: 50%;
+  }
+
+  &Icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+
+    &Image {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  &Name {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-700;
+  }
+}

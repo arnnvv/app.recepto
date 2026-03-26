@@ -1,0 +1,523 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.slackWorkspaces {
+  display: flex;
+  flex-direction: column;
+  width: min(60vw, 50rem);
+  border-radius: 1.25rem;
+  gap: 0.75rem;
+  margin-top: -1rem;
+
+  &ContentFooterContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &Loading {
+    width: 5rem;
+    height: auto;
+    align-self: center;
+    margin: auto;
+  }
+
+  &Header {
+    display: flex;
+    flex-flow: row;
+    align-items: center;
+    gap: 0.7rem;
+
+    &Close {
+      background-color: white;
+      border: 2px solid #d0d1d2;
+      padding: 0.5rem 2rem;
+      border-radius: 1.5rem;
+      font-size: 1rem;
+      font-family: "Plus Jakarta Sans";
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    &Image {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    &Text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &Title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    &Subtitle {
+      font-size: 1rem;
+      color: #818181;
+    }
+
+    &Content {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    &Refresh {
+      display: flex;
+      flex-flow: row nowrap;
+      justify-content: center;
+      align-self: center;
+      gap: 0.5rem;
+      border-radius: 5rem;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid theme.$Recepto-Primary;
+      cursor: pointer;
+
+      &Icon {
+        height: 1.25rem;
+        width: 1.25rem;
+      }
+
+      &Text {
+        font-family: "Inter";
+        font-size: 1rem;
+        font-weight: 600;
+        color: theme.$Recepto-Primary;
+      }
+    }
+  }
+
+  &Search {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4rem;
+    background: theme.$Recepto-Tertiary;
+    padding: 0.35rem 0.35rem 0.35rem 1rem;
+    border-radius: 0.6rem 0.6rem 0 0;
+
+    &Box {
+      flex: 1;
+      max-width: min(100%, 25rem);
+      position: relative;
+
+      input {
+        padding: 0.8rem 1.2rem 0.8rem 3rem;
+        width: 100%;
+        font-size: 1rem;
+        font-weight: 400;
+        font-family: "Plus Jakarta Sans";
+        color: theme.$Ripple-Grey;
+        outline: none;
+        border: none;
+        border-radius: 0.6rem;
+      }
+
+      img {
+        width: 1.2rem;
+        height: 1.2rem;
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+    }
+  }
+
+  &Selected {
+    display: flex;
+    flex-flow: row;
+    justify-content: start;
+    align-items: center;
+    gap: 1rem;
+
+    img {
+      width: 1rem;
+      height: 1rem;
+      cursor: pointer;
+    }
+
+    &Count {
+      font-size: 1rem;
+      font-family: "Plus Jakarta Sans";
+      color: theme.$Recepto-Primary;
+    }
+  }
+
+  &Content {
+    font-family: "Plus Jakarta Sans";
+    font-size: 1.25rem;
+    font-weight: 400;
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: stretch;
+    overflow: hidden;
+    background-color: theme.$Ripple-Light-Blue-25;
+    border-radius: 0 0 0.5rem 0.5rem;
+
+    &Group {
+      display: flex;
+      flex-flow: column nowrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 1rem;
+      box-sizing: border-box;
+      border: 1px solid theme.$Recepto-Grey-Light-200;
+      background-color: white;
+      border-radius: 0.5rem;
+
+      &List {
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: start;
+        align-items: stretch;
+        gap: 0;
+        max-height: 50vh;
+        overflow: auto;
+        padding: 0rem 1.2rem;
+        box-sizing: border-box;
+
+        /* Track */
+        &::-webkit-scrollbar-track {
+          background-color: theme.$Recepto-Scrollbar-Track;
+        }
+
+        &Empty {
+          font-size: 1.25rem;
+          color: #5c6062;
+          padding: 3rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+          justify-content: center;
+          align-items: center;
+
+          &Top {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+
+            img {
+              width: 1.75rem;
+            }
+          }
+
+          &Message {
+            color: theme.$Recepto-Gray;
+            font-size: 1.5rem;
+            font-weight: 600;
+          }
+
+          &Link {
+            background-color: #530c45;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            width: 70%;
+          }
+        }
+
+        &Item {
+          display: grid;
+          gap: 1rem;
+          grid-template-columns: auto 1fr;
+          align-items: center;
+          font-size: 1.5rem;
+          padding: 0.5rem 0;
+          box-sizing: border-box;
+          border-bottom: 0.75px solid theme.$Recepto-Seperator;
+
+          &Tile {
+            flex: 1;
+            display: flex;
+            flex-flow: row nowrap;
+            justify-content: start;
+            align-items: center;
+            gap: 0.75rem;
+
+            &Channels {
+              padding: 0.5rem 0.5rem 1rem 0.5rem;
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 1rem;
+              max-width: 100%;
+              max-height: 200px;
+              overflow-y: auto;
+
+              &::-webkit-scrollbar {
+                width: 0.3rem;
+              }
+
+              /* Track */
+              &::-webkit-scrollbar-track {
+                display: none;
+              }
+
+              /* Handle */
+              &::-webkit-scrollbar-thumb {
+                background: #64696c;
+                border-radius: 0.75rem;
+              }
+
+              &Item {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+
+                input {
+                  width: 0.8rem;
+                  height: 0.8rem;
+                }
+
+                span {
+                  color: rgba(100, 105, 108, 1);
+                  font-size: 0.7rem;
+                  font-style: italic;
+                }
+              }
+            }
+
+            &Title {
+              display: flex;
+              justify-content: center;
+              flex-flow: column nowrap;
+              align-items: start;
+              font-family: "Plus Jakarta Sans";
+              font-size: 1rem;
+              font-weight: 600;
+
+              &Text {
+                color: theme.$Recepto-Title;
+              }
+
+              &Count {
+                color: theme.$Recepto-Grey-Light-200;
+              }
+            }
+
+            &Image {
+              width: 4rem;
+              height: 4rem;
+              border-radius: 50%;
+              padding: 0.5rem;
+            }
+
+            &Expired {
+              display: flex;
+              flex-flow: row nowrap;
+              align-items: center;
+              margin-left: auto;
+              gap: 0.5rem;
+
+              &Text {
+                color: theme.$Recepto-Warning-Alert-Text;
+                font-size: 1rem;
+                font-weight: 600;
+              }
+            }
+
+            &LoggedOut {
+              margin-left: auto;
+              font-size: 1rem;
+              color: theme.$Recepto-Grey-Light-200;
+              font-weight: 500;
+              cursor: pointer;
+              text-decoration: none;
+            }
+
+            &View {
+              flex: 1;
+              display: flex;
+              justify-content: flex-end;
+              justify-self: flex-end;
+
+              &Count {
+                font-family: "Inter";
+                color: theme.$Recepto-Checkbox-Stroke;
+                font-weight: 600;
+                font-size: 1rem;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+
+                img {
+                  width: 1.5rem;
+                  height: 1.5rem;
+                  margin-left: 0.3rem;
+                }
+              }
+
+              &Count:hover {
+                text-decoration: underline;
+              }
+            }
+          }
+
+          &Checkbox {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            width: 0;
+            height: 0;
+
+            &:checked + &Checkmark {
+              background-color: theme.$Recepto-Checkbox-BG;
+              display: flex;
+              flex-flow: column nowrap;
+              justify-content: center;
+              align-items: center;
+            }
+
+            &:checked + &Checkmark:after {
+              content: "";
+              display: inline-block;
+              width: 70%;
+              height: 100%;
+              background: url("@assets/icons/new/checkmark.svg") no-repeat center;
+              background-size: contain;
+            }
+
+            &Container {
+              cursor: pointer;
+              position: relative;
+              display: inline-block;
+            }
+
+            &Checkmark {
+              width: 1.5rem;
+              height: 1.5rem;
+              border: 0.15rem solid theme.$Recepto-Checkbox-Stroke;
+              border-radius: 0.25rem;
+              display: inline-block;
+            }
+          }
+        }
+
+        &Loading {
+          align-self: center;
+          display: flex;
+          flex-flow: row nowrap;
+          justify-content: center;
+          align-items: center;
+          width: 15%;
+          height: auto;
+        }
+      }
+    }
+
+    &Footer {
+      width: 100%;
+      gap: 1rem;
+      display: flex;
+      flex-flow: row nowrap;
+      border-radius: 0.5rem;
+      justify-content: start;
+      background-color: theme.$Ripple-Light-Blue-25;
+      padding: 0.5rem;
+      color: theme.$Recepto-Grey-Light-400;
+    }
+
+    &Button {
+      flex: 1;
+      padding: 1rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      flex-flow: row nowrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+
+      &Primary {
+        background-color: theme.$Recepto-Primary;
+        color: theme.$Ripple-White;
+        text-decoration: none;
+      }
+
+      &Secondary {
+        background-color: theme.$Recepto-Hover;
+        color: theme.$Recepto-Text-Gray;
+      }
+
+      &List {
+        display: flex;
+        flex-flow: row nowrap;
+        width: 100%;
+        gap: 1rem;
+      }
+
+      &Disabled {
+        background-color: theme.$Ripple-Light-Purple;
+        color: theme.$Ripple-White;
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+
+      &Loading {
+        height: 1.25rem;
+        width: auto;
+      }
+
+      &Expired {
+        background-color: #530c45;
+        text-decoration: none;
+        color: white;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        padding: 0.75rem;
+        width: 100%;
+        border-radius: 0.5rem;
+      }
+    }
+  }
+
+  &Container {
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  &Loading {
+    width: 8rem;
+    height: 8rem;
+    margin: auto;
+  }
+
+  .bannerDescription {
+    display: flex;
+    font-size: 1rem;
+    gap: 0.5rem;
+    padding-left: 0.5rem;
+    color: theme.$Recepto-Grey-Light-400;
+
+    a {
+      display: flex;
+      gap: 0.2rem;
+      color: theme.$Recepto-Primary;
+
+      img {
+        width: 0.9rem;
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.instanceCardWrapper {
+  position: relative;
+}
+
+.menuContainer {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+}
+
+.menuButton {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  color: theme.$Recepto-Grey-Light-600;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover:not(:disabled) {
+    background: theme.$Recepto-White;
+    color: theme.$Recepto-Grey-Light-900;
+    border-color: theme.$Recepto-Grey-Light-300;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.menuDropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  background: theme.$Recepto-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 0.5rem 0;
+  min-width: 150px;
+  z-index: 20;
+}
+
+.menuItem {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  cursor: pointer;
+  color: theme.$Recepto-Grey-Light-700;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: theme.$Recepto-Grey-Light-50;
+    color: theme.$Recepto-Grey-Light-900;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.menuItemDanger {
+  color: theme.$Recepto-Error-600;
+
+  &:hover:not(:disabled) {
+    background: theme.$Recepto-Error-50;
+    color: theme.$Recepto-Error-700;
+  }
+
+  svg {
+    color: theme.$Recepto-Error-600;
+  }
+
+  &:hover:not(:disabled) svg {
+    color: theme.$Recepto-Error-700;
+  }
+}

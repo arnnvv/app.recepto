@@ -1,0 +1,48 @@
+@use "@theme" as theme;
+@use "@typography" as typography;
+.addedByContainer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  background-color: theme.$Recepto-Grey-Light-25;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  width: 100px;
+  &Img {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  &Text {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-700;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 70px;
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    overflow: hidden;
+  }
+}
+
+.automatedContainer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  &Text {
+    @include typography.Body-S;
+    color: theme.$Recepto-Brand-700;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 70px;
+  }
+}

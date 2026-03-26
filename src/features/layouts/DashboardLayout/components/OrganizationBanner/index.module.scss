@@ -1,0 +1,122 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.organizationBanner {
+  &Container {
+    min-width: 0;
+  }
+
+  &Trigger {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  &TriggerLogo {
+    width: 2.5rem;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  &TriggerContent {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &TriggerName {
+    color: theme.$Recepto-Grey-Light-800;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &TriggerMeta {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: theme.$Recepto-Grey-Light-500;
+    font-size: 0.75rem;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &TriggerMetaDivider {
+    color: theme.$Recepto-Grey-Light-400;
+  }
+
+  &Option {
+    display: inline-flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &OptionName {
+    color: theme.$Recepto-Grey-Light-800;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &OptionMeta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: theme.$Recepto-Grey-Light-500;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &OptionMetaDivider {
+    color: theme.$Recepto-Grey-Light-400;
+  }
+
+  &PlanIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background-color: theme.$Recepto-Grey-Light-100;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+
+  // Match `PricingDetails/components/PricingCard/index.scss` plan icon colors
+  &PlanIconStarter {
+    background-color: rgba(59, 130, 246, 0.12);
+    color: #3b82f6;
+  }
+
+  &PlanIconGrowth {
+    background-color: rgba(59, 130, 246, 0.12);
+    color: #3b82f6;
+  }
+
+  &PlanIconProfessional {
+    background-color: rgba(151, 201, 15, 0.15);
+    color: #97c90f;
+  }
+
+  &PlanIconEnterprise {
+    background-color: rgba(124, 58, 237, 0.12);
+    color: #7c3aed;
+  }
+
+  &PlanIconDefault {
+    background-color: theme.$Recepto-Grey-Light-100;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+}

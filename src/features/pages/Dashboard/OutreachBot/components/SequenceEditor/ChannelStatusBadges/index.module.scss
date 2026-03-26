@@ -1,0 +1,151 @@
+@use "@theme" as theme;
+
+// Single button: "Outreach channels" + icons
+.outreachChannelsButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  margin: 0;
+  font: inherit;
+  color: theme.$Recepto-Grey-Light-800;
+  background-color: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: theme.$Recepto-Grey-Light-300;
+    background-color: theme.$Recepto-Grey-Light-50;
+  }
+
+  &:focus-visible {
+    outline: 2px solid theme.$Recepto-Brand-500;
+    outline-offset: 2px;
+  }
+}
+
+.outreachChannelsLabel {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.outreachChannelsIcons {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.outreachChannelIconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.outreachChannelsChevron {
+  color: theme.$Recepto-Grey-Light-500;
+  flex-shrink: 0;
+}
+
+.channelIcon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+// Dialog
+.channelsDialogContent {
+  min-width: 360px;
+}
+
+.channelsDialogBody {
+  padding-top: 0.5rem;
+}
+
+.channelList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.channelRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  background-color: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 8px;
+}
+
+.channelRowInactive {
+  background-color: theme.$Recepto-Error-25;
+  border-color: theme.$Recepto-Error-200;
+}
+
+.channelRowManual {
+  background-color: theme.$Recepto-Grey-Light-50;
+  border-color: theme.$Recepto-Grey-Light-200;
+}
+
+.channelStatusInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.channelName {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: theme.$Recepto-Grey-Light-800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.channelStatusText {
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.channelStatusTextActive {
+  color: theme.$Recepto-Brand-600;
+}
+
+.channelStatusTextInactive {
+  color: theme.$Recepto-Error-600;
+}
+
+.channelStatusTextManual {
+  color: theme.$Recepto-Grey-Light-600;
+}
+
+.channelStatusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px theme.$Recepto-Base-White;
+}
+
+.channelStatusDotActive {
+  background-color: theme.$Recepto-Brand-500;
+}
+
+.channelStatusDotInactive {
+  background-color: theme.$Recepto-Error-500;
+}
+
+.channelStatusDotManual {
+  background-color: theme.$Recepto-Grey-Light-400;
+}
+
+.channelsDialogFooter {
+  padding-top: 1rem;
+  border-top: 1px solid theme.$Recepto-Grey-Light-100;
+}

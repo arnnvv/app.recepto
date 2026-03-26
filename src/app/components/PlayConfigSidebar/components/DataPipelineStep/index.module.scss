@@ -1,0 +1,490 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.dataPipelineStep {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  &Section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2rem;
+    background: theme.$Recepto-Base-White;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  }
+
+  &SectionHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &SectionTitle {
+    margin: 0;
+    @include typography.Heading-Title-S($font-weight: 700);
+    color: theme.$Recepto-Grey-Dark-900;
+    line-height: 1.35;
+  }
+
+  &SectionDescription {
+    margin: 0;
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-600;
+    line-height: 1.5;
+  }
+
+  &ModeGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+
+    @media (max-width: 960px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &ModeOption {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    min-height: 220px;
+    padding: 1.25rem;
+    font: inherit;
+    background: theme.$Recepto-Base-White;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    border-radius: 0.875rem;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+
+    &:hover {
+      border-color: theme.$Recepto-Brand-300;
+      box-shadow: 0 8px 18px rgba(40, 89, 223, 0.07);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 4px theme.$Recepto-Brand-100;
+    }
+
+    &Selected {
+      border-color: theme.$Recepto-Brand-500;
+      background: linear-gradient(180deg, theme.$Recepto-Brand-25 0%, theme.$Recepto-Base-White 100%);
+      box-shadow: 0 0 0 1px theme.$Recepto-Brand-500;
+    }
+  }
+
+  &ModeOptionTopRow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &ModeOptionIdentity {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+    min-width: 0;
+  }
+
+  &ModeOptionIcon {
+    width: 2.75rem;
+    height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    background: theme.$Recepto-Grey-Light-50;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    color: theme.$Recepto-Grey-Dark-700;
+    flex-shrink: 0;
+  }
+
+  &ModeOptionText {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+  }
+
+  &ModeOptionTitleRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &ModeOptionTitle {
+    @include typography.Body-M($font-weight: 700);
+    color: theme.$Recepto-Grey-Dark-900;
+    line-height: 1.35;
+  }
+
+  &ModeOptionBadge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.375rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: theme.$Recepto-Brand-100;
+    color: theme.$Recepto-Brand-700;
+    @include typography.Tag-S($font-weight: 700);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  &ModeOptionStateBadge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.375rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: theme.$Recepto-Brand-50;
+    color: theme.$Recepto-Brand-700;
+    @include typography.Tag-S($font-weight: 700);
+  }
+
+  &ModeOptionSummary {
+    margin: 0;
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-600;
+    line-height: 1.5;
+  }
+
+  &ModeOptionIndicator {
+    width: 1.5rem;
+    height: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    color: theme.$Recepto-Base-White;
+    background: theme.$Recepto-Base-White;
+    flex-shrink: 0;
+
+    .dataPipelineStepModeOptionSelected & {
+      border-color: theme.$Recepto-Brand-600;
+      background: theme.$Recepto-Brand-600;
+    }
+  }
+
+  &ModeOptionList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  &ModeOptionListItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Dark-700;
+    line-height: 1.5;
+  }
+
+  &ModeOptionListIcon {
+    margin-top: 0.125rem;
+    flex-shrink: 0;
+    color: theme.$Recepto-Brand-600;
+  }
+
+  &ModeOptionFooter {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 0.875rem;
+    border-top: 1px solid theme.$Recepto-Grey-Light-200;
+  }
+
+  &ModeOptionPrice {
+    @include typography.Body-S($font-weight: 600);
+    color: theme.$Recepto-Grey-Dark-800;
+
+    strong {
+      color: theme.$Recepto-Brand-600;
+      font-weight: 700;
+    }
+  }
+
+  &ModeOptionMeta {
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-600;
+    line-height: 1.5;
+  }
+
+  &BudgetPanel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: theme.$Recepto-Warning-50;
+    border: 1px solid theme.$Recepto-Warning-200;
+    border-radius: 0.875rem;
+  }
+
+  &BudgetPanelHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+
+    @media (max-width: 640px) {
+      flex-direction: column;
+    }
+  }
+
+  &BudgetPanelCopy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &BudgetPanelTitle {
+    margin: 0;
+    @include typography.Body-M($font-weight: 700);
+    color: theme.$Recepto-Grey-Dark-900;
+  }
+
+  &BudgetPanelDescription {
+    margin: 0;
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-600;
+    line-height: 1.5;
+  }
+
+  &BudgetValue {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: 999px;
+    background: theme.$Recepto-Base-White;
+    border: 1px solid theme.$Recepto-Warning-200;
+    flex-shrink: 0;
+  }
+
+  &BudgetValueAmount {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  &BudgetValueIcon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  &BudgetValueNumber {
+    @include typography.Body-M($font-weight: 700);
+    color: theme.$Recepto-Grey-Dark-900;
+  }
+
+  &BudgetValueUnit {
+    @include typography.Body-XS($font-weight: 600);
+    color: theme.$Recepto-Grey-Light-600;
+    white-space: nowrap;
+  }
+
+  &BudgetSlider {
+    padding: 0.25rem 0 0;
+  }
+
+  &BudgetScale {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+
+  &EnrichmentList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  &EnrichmentRow {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.125rem;
+    cursor: pointer;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    border-radius: 0.875rem;
+    background: theme.$Recepto-Base-White;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+
+    &:hover {
+      border-color: theme.$Recepto-Brand-300;
+    }
+
+    &Locked {
+      cursor: default;
+      background: theme.$Recepto-Grey-Light-50;
+
+      &:hover {
+        border-color: theme.$Recepto-Grey-Light-200;
+      }
+    }
+
+    &Selected {
+      border-color: theme.$Recepto-Brand-500;
+      background: linear-gradient(180deg, theme.$Recepto-Brand-25 0%, theme.$Recepto-Base-White 100%);
+      box-shadow: 0 0 0 1px theme.$Recepto-Brand-500;
+    }
+  }
+
+  &EnrichmentRowInput {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &EnrichmentRowMain {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  &EnrichmentRowIconStack,
+  &EnrichmentRowIconBox {
+    width: 2.75rem;
+    height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border-radius: 0.75rem;
+    background: theme.$Recepto-Base-White;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    flex-shrink: 0;
+  }
+
+  &DataEnrichmentIcon {
+    width: 1rem;
+    height: 1rem;
+    object-fit: contain;
+  }
+
+  &EnrichmentRowContent {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  &EnrichmentRowTitleRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &EnrichmentRowTitle {
+    @include typography.Body-S($font-weight: 700);
+    color: theme.$Recepto-Grey-Dark-900;
+  }
+
+  &EnrichmentRowStatus {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.375rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: theme.$Recepto-Grey-Light-100;
+    color: theme.$Recepto-Grey-Dark-700;
+    @include typography.Tag-S($font-weight: 700);
+  }
+
+  &EnrichmentRowPrice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.1875rem;
+    @include typography.Body-XS($font-weight: 700);
+    color: theme.$Recepto-Warning-700;
+
+    img {
+      width: 1rem;
+      height: 1rem;
+      vertical-align: text-bottom;
+    }
+  }
+
+  &EnrichmentRowDescription {
+    margin: 0;
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-600;
+    line-height: 1.5;
+  }
+
+  &EnrichmentRowTrailing {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &Checkbox,
+  &CheckboxLocked {
+    width: 1.375rem;
+    height: 1.375rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.375rem;
+    border: 1px solid theme.$Recepto-Grey-Light-400;
+    background: theme.$Recepto-Base-White;
+    color: theme.$Recepto-Base-White;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  &CheckboxChecked,
+  &CheckboxLocked {
+    border-color: theme.$Recepto-Brand-600;
+    background: theme.$Recepto-Brand-600;
+  }
+
+  &EnrichmentNote {
+    margin: 0;
+    @include typography.Body-XS;
+    color: theme.$Recepto-Grey-Light-600;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 768px) {
+    &Section {
+      padding: 1.25rem;
+    }
+
+    &EnrichmentRow {
+      align-items: flex-start;
+    }
+  }
+}

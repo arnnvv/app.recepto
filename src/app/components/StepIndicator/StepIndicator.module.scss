@@ -1,0 +1,125 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.stepIndicator {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 400px;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.stepCircleContainer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.stepCircle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.stepCircleCompleted {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: theme.$Recepto-Base-White;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: theme.$Recepto-Brand-500;
+}
+
+.stepCircleCurrent {
+  background: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Brand-600;
+}
+
+.stepCircleUpcoming {
+  background: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.stepNumber {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.connectingLine {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 1px;
+}
+
+.connectingLineFill {
+  width: 100%;
+  height: 100%;
+  border-radius: 1px;
+  transition: all 0.3s ease;
+}
+
+.connectingLineCompleted {
+  background: theme.$Recepto-Base-White;
+}
+
+.connectingLinePartial {
+  background: linear-gradient(
+    to bottom,
+    theme.$Recepto-Base-White 0%,
+    theme.$Recepto-Base-White 50%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+}
+
+.connectingLineUpcoming {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.stepContent {
+  flex: 1;
+  padding-top: 2px;
+}
+
+.stepTitle {
+  @include typography.Body-M;
+  font-weight: 600;
+  color: theme.$Recepto-Base-White;
+  margin: 0 0 4px 0;
+  line-height: 1.3;
+}
+
+.stepTitleUpcoming {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.stepDescription {
+  @include typography.Body-S;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.stepDescriptionUpcoming {
+  color: rgba(255, 255, 255, 0.4);
+}

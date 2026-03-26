@@ -1,0 +1,304 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.templateList {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.title {
+  @include typography.Heading-Title-XS;
+  margin: 0;
+  color: theme.$Recepto-Grey-Light-800;
+}
+
+.count {
+  @include typography.Tag-M;
+  background-color: theme.$Recepto-Brand-50;
+  color: theme.$Recepto-Brand-600;
+  padding: 0.125rem 0.5rem;
+  border-radius: 10px;
+}
+
+// Search
+.searchContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.searchIcon {
+  color: theme.$Recepto-Grey-Light-400;
+  flex-shrink: 0;
+}
+
+.searchInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 0.8125rem;
+  color: theme.$Recepto-Grey-Light-800;
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-400;
+  }
+}
+
+.clearButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border: none;
+  background-color: transparent;
+  color: theme.$Recepto-Grey-Light-400;
+  cursor: pointer;
+  border-radius: 4px;
+
+  &:hover {
+    background-color: #f0f0f0;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+}
+
+// Card List
+.cardList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+// Create Card
+.createCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 2px dashed #e0e0e0;
+  background-color: transparent;
+  color: theme.$Recepto-Grey-Light-500;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: theme.$Recepto-Brand-300;
+    color: theme.$Recepto-Brand-500;
+    background-color: theme.$Recepto-Brand-50;
+  }
+}
+
+// Template Card
+.templateCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem;
+  border: 1px solid #e8e8e8;
+  background-color: white;
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  min-height: 64px;
+
+  &:hover {
+    border-color: theme.$Recepto-Brand-300;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  &.selected {
+    border-color: theme.$Recepto-Brand-500;
+    box-shadow: 0 0 0 2px rgba(40, 89, 223, 0.15);
+  }
+
+  &.current {
+    border-color: theme.$Recepto-Success-500;
+  }
+}
+
+.currentBadge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.375rem;
+  background-color: theme.$Recepto-Success-500;
+  color: white;
+  font-size: 0.625rem;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.templateName {
+  @include typography.Body-S;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Light-800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.channelFlow {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.channelIcon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.channelArrow {
+  color: theme.$Recepto-Grey-Light-400;
+  font-size: 0.75rem;
+}
+
+.selectedIndicator {
+  position: absolute;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background-color: theme.$Recepto-Brand-500;
+  color: white;
+  border-radius: 50%;
+}
+
+@keyframes loadingSkeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.loadingSkeletonBase {
+  background: linear-gradient(
+    90deg,
+    theme.$Recepto-Grey-Light-100 0%,
+    theme.$Recepto-Grey-Light-50 50%,
+    theme.$Recepto-Grey-Light-100 100%
+  );
+  background-size: 200% 100%;
+  animation: loadingSkeletonShimmer 1.5s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+.loadingSkeletonTitle {
+  height: 18px;
+  width: 100px;
+}
+
+.loadingSkeletonCount {
+  height: 20px;
+  width: 32px;
+  border-radius: 10px;
+}
+
+.loadingSkeletonSearch {
+  height: 36px;
+  width: 100%;
+  flex: 1;
+}
+
+.loadingSkeletonCard {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+}
+
+.loadingSkeletonCardIcon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
+.loadingSkeletonCardContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.loadingSkeletonCardTitle {
+  height: 14px;
+  width: 70%;
+}
+
+.loadingSkeletonCardDesc {
+  height: 10px;
+  width: 50%;
+}
+
+// States
+.loadingState,
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: theme.$Recepto-Grey-Light-400;
+  text-align: center;
+
+  p {
+    @include typography.Body-S;
+    margin: 0;
+  }
+}
+
+.loadingSpinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid theme.$Recepto-Brand-100;
+  border-top-color: theme.$Recepto-Brand-500;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 0.5rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

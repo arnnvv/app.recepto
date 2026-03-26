@@ -1,0 +1,271 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.inviteContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.teamAvatars {
+  display: flex;
+  align-items: center;
+}
+
+.avatarWrapper {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid theme.$Recepto-White;
+  overflow: hidden;
+  background-color: theme.$Recepto-Grey-Light-100;
+  margin-left: -8px;
+
+  &:first-child {
+    margin-left: 0;
+  }
+
+  // Target the Avatar component inside
+  :global(.avatar) {
+    width: 90%;
+    height: 0%;
+    object-fit: cover;
+  }
+}
+
+.avatarCount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: theme.$Recepto-Grey-Light-200;
+  border: 2px solid theme.$Recepto-White;
+  margin-left: -8px;
+
+  span {
+    @include typography.Tag-L;
+    color: theme.$Recepto-Grey-Light-600;
+    font-weight: 600;
+    font-size: 0.75rem;
+  }
+}
+
+.inviteButton {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid theme.$Recepto-Brand-500;
+  background-color: theme.$Recepto-White;
+  @include typography.Tag-M;
+  color: theme.$Recepto-Brand-500;
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+
+  span {
+    @include typography.Tag-M;
+  }
+
+  &:hover {
+    cursor: pointer;
+    background-color: theme.$Recepto-Brand-50;
+    border-color: theme.$Recepto-Brand-300;
+  }
+}
+
+.inviteForm {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.inviteFormField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.inviteFormLabel {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-800;
+  font-weight: 500;
+  margin: 0;
+}
+
+.inviteFormInput {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  @include typography.Body-S;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  background-color: theme.$Recepto-White;
+  color: theme.$Recepto-Grey-Light-900;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: theme.$Recepto-Brand-500;
+    box-shadow: 0 0 0 3px rgba(theme.$Recepto-Brand-500, 0.1);
+  }
+
+  &:disabled {
+    background-color: theme.$Recepto-Grey-Light-100;
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-500;
+  }
+
+  &Error {
+    border-color: #f97316;
+
+    &:focus {
+      border-color: #f97316;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+    }
+  }
+}
+
+// Select elements need extra right padding for the dropdown arrow
+select.inviteFormInput {
+  padding-right: 2.5rem;
+}
+
+.inviteFormError {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  background-color: theme.$Recepto-White;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.375rem;
+  position: relative;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 1rem;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 6px solid theme.$Recepto-Grey-Light-300;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 1rem;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 6px solid theme.$Recepto-White;
+  }
+}
+
+.inviteFormErrorIcon {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f97316;
+  border-radius: 0.25rem;
+  color: theme.$Recepto-White;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.inviteFormErrorText {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Grey-Light-900;
+  flex: 1;
+  font-size: 0.75rem;
+}
+
+.inviteFormCancelButton {
+  background-color: theme.$Recepto-White;
+  @include typography.Body-S;
+  font-weight: 500;
+  color: theme.$Recepto-Grey-Light-700;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.375rem;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.1s ease;
+  min-width: auto;
+  height: auto;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-400;
+    color: theme.$Recepto-Grey-Light-900;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.inviteFormButton {
+  background-color: theme.$Recepto-Brand-600;
+  @include typography.Body-S;
+  font-weight: 500;
+  color: theme.$Recepto-White;
+  border: none;
+  border-radius: 0.375rem;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+  min-width: auto;
+  height: auto;
+
+  &:hover:not(:disabled) {
+    background-color: theme.$Recepto-Brand-700;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    background-color: theme.$Recepto-Grey-Light-300;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+}
+
+.inviteFormButtonLoader {
+  flex-shrink: 0;
+}

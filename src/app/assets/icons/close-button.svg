@@ -1,0 +1,9 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg">
+ <g>
+  <title>Layer 1</title>
+  <ellipse opacity="0.4" stroke-width="39" ry="380" rx="380" id="svg_1" cy="400" cx="400" stroke="#000" fill="none"/>
+  <line transform="rotate(45, 400, 396)" opacity="0.4" id="svg_2" y2="396" x2="640" y1="396" x1="160" stroke-width="39" stroke="#000" fill="none"/>
+  <line transform="rotate(135, 400, 396)" opacity="0.4" id="svg_5" y2="396" x2="640" y1="396" x1="160" stroke-width="39" stroke="#000" fill="none"/>
+ </g>
+
+</svg>

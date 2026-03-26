@@ -1,0 +1,122 @@
+@use "@theme" as theme;
+
+.contactAidraftItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background-color: #f9fafb;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+
+  &Content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    width: 100%;
+    cursor: pointer;
+
+    &.selected {
+      border: 1px solid theme.$Recepto-Primary;
+      background-color: #eaf0ff;
+    }
+  }
+
+  &Value {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    max-width: 280px;
+
+    &Text {
+      width: fit-content;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.4;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: theme.$Recepto-Grey-Light-600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  &Radio {
+    position: relative;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 6px;
+    display: inline-block;
+
+    &Container {
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    &Checkbox {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+      width: 0;
+      height: 0;
+
+      &:checked + .contactAidraftItemRadioCheckmark {
+        background-color: theme.$Recepto-Checkbox-BG;
+        border-color: theme.$Recepto-Checkbox-Stroke;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      &:checked + .contactAidraftItemRadioCheckmark:after {
+        content: "";
+        display: inline-block;
+        width: 70%;
+        height: 100%;
+        background: url("@assets/icons/new/checkmark.svg") no-repeat center;
+        background-size: contain;
+      }
+    }
+
+    &Checkmark {
+      width: 1.3rem;
+      height: 1.3rem;
+      border: 1px solid #d0d5dd;
+      border-radius: 6px;
+      display: inline-block;
+    }
+  }
+
+  &Modal {
+    &Followup {
+      &Header {
+        &Copy {
+          background-color: inherit;
+          border: none;
+          color: #757575;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+
+  &Link {
+    color: theme.$Recepto-Primary;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &VerificationIcon {
+    margin-right: 0.25rem;
+    height: 0.9rem;
+    width: 0.9rem;
+  }
+}

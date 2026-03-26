@@ -1,0 +1,73 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.commentsTextarea {
+  @include typography.Body-XS;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: theme.$Recepto-Grey-Light-600;
+  cursor: pointer;
+  width: 80%;
+  text-wrap: wrap;
+  overflow: hidden;
+  padding: 0.5rem;
+  text-overflow: ellipsis;
+  line-height: 1.5rem;
+  border: 1px solid #ecedf0;
+  height: calc(1.5rem * 2);
+  transition: all 0.3s ease-in-out;
+  resize: none;
+  outline: none;
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-400;
+  }
+
+  &Updated {
+    transition: all 0.3s ease-in-out;
+    border: 1px solid theme.$Recepto-Green;
+    box-shadow: 0 0 4px theme.$Recepto-Green;
+    transition: border 0.2s ease-in-out;
+  }
+
+  &:hover {
+    box-shadow: 0 0 2px theme.$Recepto-Primary;
+    transition: border 0.2s ease-in-out;
+  }
+
+  &Filled {
+    border: 1px solid #ecedf0;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+
+  &Focused {
+    top: 100%;
+    height: calc(1.5rem * 4);
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    text-align: start;
+    vertical-align: top;
+    z-index: 100;
+    box-shadow: 0 0 2px theme.$Recepto-Primary;
+  }
+
+  &Nofocused {
+    width: 80%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border: none;
+    height: calc(1.5rem * 2);
+  }
+}
+
+.commentsTextareaContainer {
+  display: flex;
+  min-width: 200px;
+}

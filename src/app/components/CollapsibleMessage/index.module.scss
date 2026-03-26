@@ -1,0 +1,68 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.message {
+  max-width: 100%;
+  white-space: pre-wrap;
+  width: 100%;
+  // Use transform3d to enable hardware acceleration
+  transform: translateZ(0);
+  will-change: auto;
+
+  &Content {
+    overflow: hidden;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+    line-height: 150%;
+    font-weight: 500;
+    color: theme.$Recepto-Grey-Light-600;
+    // Use transform3d for better performance
+    transform: translateZ(0);
+    // Contain layout to prevent reflows
+    contain: layout style;
+
+    &ParsedValue {
+      color: theme.$Recepto-Grey-Light-700;
+    }
+
+    &Collapsed {
+      // Use line-clamp as fallback but rely on max-height from JS for consistency
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+  }
+
+  &Button {
+    color: #3b82f6;
+    font-size: 0.9rem;
+    font-weight: 500;
+    background: white;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    transition:
+      color 0.2s ease-in-out,
+      background-color 0.2s ease-in-out;
+    // Use transform3d for better performance
+    transform: translateZ(0);
+
+    &:hover {
+      color: #2563eb;
+      background-color: theme.$Recepto-Hover;
+    }
+  }
+
+  &ButtonWrapper {
+    z-index: 2;
+    right: 0;
+    text-align: right;
+
+    &.open {
+      margin-top: -1.5rem;
+    }
+  }
+}

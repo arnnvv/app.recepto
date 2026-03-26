@@ -1,0 +1,253 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.nudgeContainer {
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-left: 3px solid;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+
+  &.error {
+    background: theme.$Recepto-Error-50;
+    border-left-color: theme.$Recepto-Error-500;
+  }
+
+  &.warning {
+    background: theme.$Recepto-Warning-50;
+    border-left-color: theme.$Recepto-Warning-500;
+  }
+
+  &.info {
+    background: theme.$Recepto-Brand-50;
+    border-left-color: theme.$Recepto-Brand-500;
+  }
+}
+
+// Full-width compact strip (billing page top)
+.nudgeContainerCompact {
+  padding: 0.5rem 1rem;
+  border-radius: 0;
+  margin-bottom: 0;
+
+  .nudgeContent {
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .nudgeIcon {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 6px;
+    margin-top: 0;
+  }
+
+  .nudgeAction {
+    align-self: center;
+  }
+
+  .actionBtn {
+    height: 32px;
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+  }
+}
+
+.nudgeContent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.625rem;
+  }
+
+  .nudgeContainerCompact & {
+    @media (max-width: 640px) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+  }
+}
+
+.nudgeIcon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  margin-top: 0.0625rem;
+
+  .error & {
+    background: theme.$Recepto-Error-100;
+    color: theme.$Recepto-Error-600;
+  }
+
+  .warning & {
+    background: theme.$Recepto-Warning-100;
+    color: theme.$Recepto-Warning-600;
+  }
+
+  .info & {
+    background: theme.$Recepto-Brand-100;
+    color: theme.$Recepto-Brand-600;
+  }
+}
+
+.nudgeInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.nudgeCompactLine {
+  @include typography.Body-S;
+  margin: 0;
+  line-height: 1.35;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0;
+}
+
+.nudgeCompactSeparator {
+  font-weight: 400;
+  color: theme.$Recepto-Grey-Light-400;
+
+  .error & {
+    color: theme.$Recepto-Error-400;
+  }
+
+  .warning & {
+    color: theme.$Recepto-Warning-400;
+  }
+
+  .info & {
+    color: theme.$Recepto-Brand-400;
+  }
+}
+
+.nudgeTitle {
+  @include typography.Body-S;
+  font-weight: 600;
+  margin-bottom: 0.125rem;
+
+  .nudgeCompactLine & {
+    @include typography.Body-S;
+    margin-bottom: 0;
+    display: inline;
+    font-weight: 600;
+  }
+
+  .error & {
+    color: theme.$Recepto-Error-800;
+  }
+
+  .warning & {
+    color: theme.$Recepto-Warning-800;
+  }
+
+  .info & {
+    color: theme.$Recepto-Brand-800;
+  }
+}
+
+.nudgeDescription {
+  @include typography.Body-S;
+  line-height: 1.4;
+  margin: 0;
+
+  .nudgeCompactLine & {
+    display: inline;
+    font-weight: 400;
+  }
+
+  .error & {
+    color: theme.$Recepto-Error-700;
+  }
+
+  .warning & {
+    color: theme.$Recepto-Warning-700;
+  }
+
+  .info & {
+    color: theme.$Recepto-Brand-700;
+  }
+}
+
+.nudgeAction {
+  flex-shrink: 0;
+
+  @media (max-width: 640px) {
+    align-self: flex-start;
+  }
+
+  .nudgeContainerCompact & {
+    @media (max-width: 640px) {
+      align-self: center;
+      width: 100%;
+
+      .actionBtn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  }
+}
+
+.actionBtn {
+  @include typography.Body-S;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: theme.$Recepto-White;
+  border: 1px solid;
+  border-radius: 6px;
+  cursor: pointer;
+  height: 34px;
+  padding: 0 0.875rem;
+  font-weight: 500;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+  white-space: nowrap;
+
+  .error & {
+    border-color: theme.$Recepto-Error-300;
+    color: theme.$Recepto-Error-700;
+
+    &:hover {
+      background: theme.$Recepto-Error-100;
+      border-color: theme.$Recepto-Error-400;
+    }
+  }
+
+  .warning & {
+    border-color: theme.$Recepto-Warning-300;
+    color: theme.$Recepto-Warning-700;
+
+    &:hover {
+      background: theme.$Recepto-Warning-100;
+      border-color: theme.$Recepto-Warning-400;
+    }
+  }
+
+  .info & {
+    border-color: theme.$Recepto-Brand-300;
+    color: theme.$Recepto-Brand-700;
+
+    &:hover {
+      background: theme.$Recepto-Brand-100;
+      border-color: theme.$Recepto-Brand-400;
+    }
+  }
+}

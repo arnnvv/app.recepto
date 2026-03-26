@@ -1,0 +1,81 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.unsavedChangesModal {
+  &Text {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-700;
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+.unsavedChangesModalButtonCancel {
+  background-color: theme.$Recepto-White;
+  @include typography.Body-S;
+  font-weight: 500;
+  color: theme.$Recepto-Grey-Light-700;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.375rem;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.1s ease;
+
+  &:hover:not(:disabled) {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-400;
+    color: theme.$Recepto-Grey-Light-900;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.unsavedChangesModalButtonSave {
+  background-color: theme.$Recepto-Brand-600;
+  @include typography.Body-S;
+  font-weight: 500;
+  color: theme.$Recepto-White;
+  border: none;
+  border-radius: 0.375rem;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+
+  &:hover:not(:disabled) {
+    background-color: theme.$Recepto-Brand-700;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    background-color: theme.$Recepto-Grey-Light-300;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+}
+
+.unsavedChangesModalButtonLoader {
+  flex-shrink: 0;
+}

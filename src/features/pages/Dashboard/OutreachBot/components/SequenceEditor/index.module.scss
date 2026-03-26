@@ -1,0 +1,926 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+// Single Card Layout style — enterprise dashboard
+.sequenceEditor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  background: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+
+  &WithDrawer {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    position: relative;
+    background: theme.$Recepto-Base-White;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+  }
+}
+
+// Left column: header + visualizer (shrinks when drawer open, animates left)
+.sequenceEditorMain {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 320px;
+  min-height: 0;
+  transition:
+    flex 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    min-width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+// Header: enterprise dashboard style — left (label + selector), right (channel statuses + preview badge)
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: theme.$Recepto-Base-White;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+  padding: 1.25rem 2rem;
+  flex-shrink: 0;
+  position: relative;
+  min-height: 80px;
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.8) inset;
+
+  &WithBg {
+    background: var(--header-bg-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.headerTitleBar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  flex: 1;
+
+  &WithHint {
+    align-items: flex-start;
+  }
+
+  &LottieWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.06),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  }
+
+  &Lottie {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+
+  &LottieFallback {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &Text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  &WithHint &Text {
+    gap: 0.375rem;
+    padding-top: 0.125rem;
+  }
+
+  &TitleRow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  &Label {
+    @include typography.Heading-Title-XS($font-weight: 600);
+    color: theme.$Recepto-Grey-Dark-900;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &Tag {
+    @include typography.Tag-M;
+    flex-shrink: 0;
+    padding: 0.125rem 0.5rem;
+    border-radius: 6px;
+    font-weight: 600;
+    color: theme.$Recepto-Brand-700;
+    background-color: theme.$Recepto-Brand-50;
+  }
+
+  &Description {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-600;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &DescriptionHint {
+    white-space: normal;
+    text-overflow: clip;
+    max-width: 100%;
+    width: 100%;
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-600;
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+
+  &Created {
+    @include typography.Tag-M;
+    flex-shrink: 0;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: theme.$Recepto-Grey-Dark-800;
+    background-color: rgba(theme.$Recepto-Grey-Dark-900, 0.06);
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    text-transform: none;
+    letter-spacing: normal;
+  }
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  flex-shrink: 0;
+}
+
+.launchCampaignButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  height: 36px;
+  margin: 0;
+  font: inherit;
+  color: theme.$Recepto-Base-White;
+  background-color: theme.$Recepto-Brand-600;
+  border: 1px solid theme.$Recepto-Brand-600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+  &:hover {
+    background-color: theme.$Recepto-Brand-700;
+    border-color: theme.$Recepto-Brand-700;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(theme.$Recepto-Brand-500, 0.25);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid theme.$Recepto-Brand-500;
+    outline-offset: 2px;
+  }
+
+  &Icon {
+    flex-shrink: 0;
+    color: theme.$Recepto-Base-White;
+  }
+
+  &Label {
+    @include typography.Body-S($font-size: 14px, $font-weight: 600);
+  }
+}
+
+.pauseResumeButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  height: 36px;
+  margin: 0;
+  font: inherit;
+  color: theme.$Recepto-Grey-Dark-800;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(8px);
+
+  &:hover:not(:disabled) {
+    border-color: rgba(0, 0, 0, 0.15);
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &Icon {
+    flex-shrink: 0;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+
+  &Label {
+    @include typography.Body-S($font-size: 14px, $font-weight: 600);
+  }
+}
+
+.editTemplateButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  height: 36px;
+  margin: 0;
+  font: inherit;
+  color: theme.$Recepto-Grey-Dark-800;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(8px);
+
+  &:hover {
+    border-color: rgba(0, 0, 0, 0.15);
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: 2px solid theme.$Recepto-Brand-500;
+    outline-offset: 2px;
+  }
+}
+
+.editTemplateButtonIcon {
+  flex-shrink: 0;
+  color: theme.$Recepto-Grey-Light-600;
+}
+
+.editTemplateButtonLabel {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.divider {
+  width: 1px;
+  height: 32px;
+  background-color: #e8e8e8;
+  flex-shrink: 0;
+}
+
+.modeToggle {
+  display: flex;
+  align-items: center;
+  background-color: #f1f5f9; // Match reference component background
+  border-radius: 8px;
+  padding: 4px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.modeButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem; // Increased padding for better size consistency
+  border: none;
+  background-color: transparent;
+  color: theme.$Recepto-Grey-Light-600;
+  font-size: 0.8125rem; // ~13px
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: theme.$Recepto-Brand-500;
+    background-color: rgba(255, 255, 255, 0.5); // Subtle hover effect
+  }
+
+  &.active {
+    background-color: white;
+    color: #0f172a; // Changed from brand color to dark slate for neutral active state
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); // Slightly sharper shadow
+    font-weight: 600; // Bold text for active state
+  }
+}
+
+// Main Content - Full Width
+.mainContent {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  // overflow: hidden; // Keep this on inner panels if needed, but be careful with relative sizing
+  z-index: 10;
+}
+
+// Visualizer Panel - Body of Card (full width when alone; shrinks when drawer open)
+.visualizerPanel {
+  flex: 1;
+  min-width: 320px; // Keep graph usable when drawer is open
+  background-color: theme.$Recepto-Base-White;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: min-width 0.2s ease;
+}
+
+// Slot for inline drawer (right column); animates in from right, pushing graph left
+.drawerSlot {
+  flex: 0 0 auto;
+  width: min(50rem, 50vw);
+  min-width: 280px;
+  position: relative;
+  background-color: theme.$Recepto-Base-White;
+  animation: drawerSlotExpand 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes drawerSlotExpand {
+  from {
+    width: 0;
+    min-width: 0;
+    max-width: 0;
+  }
+  to {
+    width: min(50rem, 50vw);
+    min-width: 280px;
+    max-width: none;
+  }
+}
+
+// Empty Visualizer State — enterprise polished
+.emptyVisualizer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 2rem;
+  background-color: theme.$Recepto-Grey-Light-50;
+}
+
+.sequenceLoadingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: theme.$Recepto-Grey-Light-500;
+}
+
+.sequenceLoadingSpinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid theme.$Recepto-Brand-100;
+  border-top-color: theme.$Recepto-Brand-500;
+  border-radius: 50%;
+  animation: sequenceSpin 0.8s linear infinite;
+}
+
+@keyframes sequenceSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sequenceLoadingText {
+  @include typography.Body-M;
+  margin: 0;
+  color: theme.$Recepto-Grey-Light-600;
+}
+
+// Empty state: two-option CTA (Use a template / From scratch)
+.emptyStateOptions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 40px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.emptyStateOptionsHeading {
+  @include typography.Heading-Title-S($font-weight: 600);
+  margin: 0;
+  color: theme.$Recepto-Grey-Dark-900;
+}
+
+.emptyStateOptionsSubtext {
+  @include typography.Body-M;
+  margin: 0;
+  color: theme.$Recepto-Grey-Light-600;
+  line-height: 1.55;
+}
+
+.emptyStateOptionsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .emptyStateOptionsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.emptyStateOptionCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 16px;
+  background-color: theme.$Recepto-Base-White;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    border-color: theme.$Recepto-Brand-200;
+    background-color: theme.$Recepto-Brand-50;
+    box-shadow: 0 4px 12px rgba(theme.$Recepto-Brand-500, 0.08);
+    transform: translateY(-2px);
+  }
+}
+
+.emptyStateOptionIconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background-color: theme.$Recepto-Grey-Light-100;
+  color: theme.$Recepto-Grey-Dark-700;
+}
+
+.emptyStateOptionCard:hover .emptyStateOptionIconWrapper {
+  background-color: theme.$Recepto-Brand-100;
+  color: theme.$Recepto-Brand-600;
+}
+
+.emptyStateOptionIcon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.emptyStateOptionBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.emptyStateOptionTitle {
+  @include typography.Heading-Title-XS($font-weight: 600);
+  color: theme.$Recepto-Grey-Dark-900;
+}
+
+.emptyStateOptionDescription {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-600;
+  line-height: 1.5;
+}
+
+.emptyContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+  max-width: 480px;
+  color: theme.$Recepto-Grey-Light-500;
+
+  h3 {
+    @include typography.Heading-Title-S($font-weight: 600);
+    margin: 0;
+    color: theme.$Recepto-Grey-Light-900;
+    letter-spacing: 0.01em;
+  }
+}
+
+// Create New Drip — card-style CTA placeholder
+.emptyCtaCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+  max-width: 420px;
+  padding: 2.5rem 2rem;
+  background: theme.$Recepto-Base-White;
+  border: 1px dashed theme.$Recepto-Grey-Light-300;
+  border-radius: 16px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: theme.$Recepto-Brand-200;
+    box-shadow: 0 4px 20px rgba(theme.$Recepto-Brand-500, 0.08);
+  }
+}
+
+.emptyCtaCardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, theme.$Recepto-Brand-50 0%, theme.$Recepto-Brand-100 100%);
+  color: theme.$Recepto-Brand-500;
+  transition: transform 0.2s ease;
+
+  .emptyCtaCard:hover & {
+    transform: scale(1.05);
+  }
+}
+
+.emptyCtaCardTitle {
+  @include typography.Heading-Title-S($font-weight: 600);
+  margin: 0;
+  color: theme.$Recepto-Grey-Light-900;
+  letter-spacing: 0.01em;
+}
+
+.emptyCtaCardDescription {
+  @include typography.Body-M;
+  margin: 0;
+  color: theme.$Recepto-Grey-Light-600;
+  line-height: 1.5;
+}
+
+.emptyCtaCardButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  background: theme.$Recepto-Brand-500;
+  color: theme.$Recepto-Base-White;
+  @include typography.Body-S($font-weight: 600);
+  cursor: pointer;
+  border-radius: 10px;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    background: theme.$Recepto-Brand-600;
+    box-shadow: 0 4px 12px rgba(theme.$Recepto-Brand-500, 0.3);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.emptyStateSubtext {
+  @include typography.Body-M;
+  color: theme.$Recepto-Grey-Light-500;
+  margin: 0;
+  max-width: 400px;
+}
+
+.setupCtaText {
+  @include typography.Body-M;
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0;
+}
+
+.emptyStateIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, theme.$Recepto-Brand-50 0%, theme.$Recepto-Brand-100 100%);
+  color: theme.$Recepto-Brand-500;
+  margin-bottom: 0.5rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+
+  :hover {
+    box-shadow: 0 0 10px 0 rgba(theme.$Recepto-Brand-500, 0.2);
+  }
+
+  svg {
+    transition: all 0.2s ease;
+  }
+}
+
+.emptyStateSteps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.emptyStateStep {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.emptyStateStepDot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: theme.$Recepto-Grey-Light-200;
+  color: theme.$Recepto-Grey-Light-600;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.emptyStateStepLabel {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Grey-Light-600;
+  white-space: nowrap;
+}
+
+.emptyStateStepDivider {
+  width: 24px;
+  height: 1px;
+  background-color: theme.$Recepto-Grey-Light-200;
+  flex-shrink: 0;
+}
+
+.emptyStateActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.primaryButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border: none;
+  background: theme.$Recepto-Brand-500;
+  color: white;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: theme.$Recepto-Brand-600;
+    box-shadow: 0 2px 8px rgba(theme.$Recepto-Brand-500, 0.25);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.secondaryButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  background: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Light-700;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-400;
+    color: theme.$Recepto-Grey-Light-900;
+  }
+
+  &:active {
+    background-color: theme.$Recepto-Grey-Light-100;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.createButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border: none;
+  background: linear-gradient(135deg, theme.$Recepto-Brand-500 0%, theme.$Recepto-Brand-600 100%);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  margin-top: 0.5rem;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(40, 89, 223, 0.3);
+  }
+}
+
+.assignTemplateButton {
+  @include typography.Tag-L;
+  padding: 0.5rem 1rem;
+  border: none;
+  background: linear-gradient(135deg, theme.$Recepto-Brand-500 0%, theme.$Recepto-Brand-600 100%);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 4px 8px rgba(40, 89, 223, 0.3);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &Saving {
+    animation: pulse 1.5s infinite;
+  }
+}
+
+.saveButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  background: linear-gradient(135deg, theme.$Recepto-Brand-500 0%, theme.$Recepto-Brand-600 100%);
+  color: white;
+  @include typography.Tag-L;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(40, 89, 223, 0.3);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &Saving {
+    animation: pulse 1.5s infinite;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.spinIcon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sequenceEditorOrbRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sequenceEditorOrbPulse {
+  0%,
+  100% {
+    box-shadow: 0 4px 8px rgba(theme.$Recepto-Grey-Dark-900, 0.08);
+  }
+
+  50% {
+    box-shadow: 0 6px 14px rgba(theme.$Recepto-Grey-Dark-900, 0.14);
+  }
+}
+
+.floatingCtaContainer {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  gap: 12px;
+  z-index: 100;
+}

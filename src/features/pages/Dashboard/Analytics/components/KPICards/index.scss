@@ -1,0 +1,429 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+// KPI Cards Grid - adding padding when inside section card
+.kpi-section-card .kpi-cards-grid {
+  padding: 24px;
+
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+}
+
+.kpi-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+
+    .left-card {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+
+    .left-card {
+      grid-column: span 1;
+    }
+  }
+}
+
+// Common Card Styles - "Minimised"
+.kpi-card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: none;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease;
+  min-height: 160px;
+  justify-content: space-between;
+
+  &:hover {
+    border-color: #cbd5e1;
+  }
+
+  .card-header-mini {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    // Negative margin to pull header to edges of the card (offsetting card padding)
+    margin: -16px -16px 16px -16px;
+    // Add padding back to the header content
+    padding: 16px 20px 16px 20px;
+    border-bottom: 1px solid #e2e8f0; // Match card border color exactly
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title-mini {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 0;
+    }
+
+    .channel-icon-small {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    .info-icon {
+      color: #64748b;
+      cursor: help;
+      flex-shrink: 0;
+
+      &:hover {
+        color: #475569;
+      }
+    }
+  }
+}
+
+// Segment tooltips (react-tooltip) – light mode
+.kpi-segment-tooltip {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  padding: 10px 12px !important;
+  border-radius: 8px !important;
+  max-width: 220px !important;
+  line-height: 1.4 !important;
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+// ============================================
+// Left Card: Funnel Layout (Prospecting Funnel)
+// ============================================
+.left-card {
+  .card-content-funnel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    padding: 0 12px;
+
+    .funnel-chart-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100px;
+      height: 100px;
+      flex-shrink: 0;
+    }
+
+    .funnel-chart-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.06));
+    }
+
+    .funnel-segment {
+      cursor: pointer;
+      stroke: rgba(255, 255, 255, 0.4);
+      stroke-width: 1;
+      transition:
+        opacity 0.2s ease,
+        filter 0.2s ease;
+
+      &:hover {
+        filter: brightness(1.06);
+      }
+
+      &.funnel-segment--dimmed {
+        opacity: 0.4;
+      }
+
+      &.funnel-segment--highlight {
+        opacity: 1;
+        filter: brightness(1.08);
+      }
+    }
+
+    .legend-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      margin-left: 24px;
+    }
+
+    .legend-row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+
+      .label-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+
+      .label-text {
+        font-size: 13px;
+        color: #64748b;
+        font-weight: 500;
+      }
+
+      .value-text {
+        font-size: 14px;
+        color: #0f172a;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      &.legend-row-item--clickable {
+        cursor: pointer;
+        border-radius: 6px;
+        padding: 2px 4px;
+        margin: 0 -4px;
+        transition:
+          opacity 0.2s ease,
+          background-color 0.15s ease;
+
+        &:hover {
+          background-color: #f1f5f9;
+        }
+      }
+
+      &.legend-row-item--dimmed {
+        opacity: 0.45;
+      }
+
+      &.legend-row-item--highlight {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+// ============================================
+// Channel Cards (Compact)
+// ============================================
+.channel-card {
+  .channel-stats-compact {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .primary-stat-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin-bottom: 4px;
+
+    .primary-stat-value {
+      font-size: 24px;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1;
+    }
+
+    .stat-label-inline {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 500;
+    }
+  }
+
+  .funnel-visualization.compact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  // Attendance Style 3-Segment Bar for LinkedIn
+  .attendance-style-bar {
+    height: 10px;
+    width: 100%;
+    display: flex;
+    gap: 3px;
+    border-radius: 5px;
+    overflow: hidden;
+
+    .bar-segment {
+      height: 100%;
+      border-radius: 4px;
+      transition:
+        width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.2s ease;
+      cursor: pointer;
+      min-width: 4px;
+
+      &.yellow {
+        background: #fcd34d;
+      }
+
+      &.blue {
+        background: #60a5fa;
+      }
+
+      &.purple {
+        background: #8b5cf6;
+      }
+
+      &.green {
+        background: #10b981;
+      }
+
+      &.bar-segment--dimmed {
+        opacity: 0.4;
+      }
+
+      &.bar-segment--highlight {
+        opacity: 1;
+      }
+    }
+  }
+
+  // Standard Progress Bar for Email
+  .progress-bar-container {
+    height: 8px;
+    background: transparent;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .custom-progress-bar {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+
+    .progress-segment {
+      height: 100%;
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+      &.remaining {
+        background: #e2e8f0;
+      }
+
+      &.email-color {
+        background: #0ea5e9;
+      }
+    }
+  }
+
+  .legend-row.compact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    &.three-col {
+      justify-content: flex-start;
+      gap: 6px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition:
+        opacity 0.2s ease,
+        background-color 0.15s ease;
+      flex-shrink: 0;
+
+      &:hover {
+        background-color: #f1f5f9;
+      }
+
+      &.legend-item--dimmed {
+        opacity: 0.45;
+      }
+
+      &.legend-item--highlight {
+        opacity: 1;
+      }
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+
+      &.yellow {
+        background: #fcd34d;
+      }
+
+      &.blue {
+        background: #60a5fa;
+      }
+
+      &.purple {
+        background: #8b5cf6;
+      }
+
+      &.green {
+        background: #10b981;
+      }
+
+      &.email-color {
+        background: #0ea5e9;
+      }
+
+      &.reachouts-dot {
+        background: #e2e8f0;
+      }
+    }
+
+    .legend-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #64748b;
+      white-space: nowrap;
+    }
+
+    .legend-value {
+      font-size: 11px;
+      font-weight: 600;
+      color: #374151;
+    }
+  }
+}
+
+// Skeleton with shimmer
+@keyframes kpi-shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.kpi-card-skeleton {
+  background: linear-gradient(to right, #f1f5f9 8%, #e2e8f0 18%, #f1f5f9 33%);
+  background-size: 800px 104px;
+  border-radius: 12px;
+  min-height: 160px;
+  animation: kpi-shimmer 1.5s infinite linear;
+}

@@ -1,0 +1,96 @@
+---
+description: "Product overview, domain constructs, features, and user capabilities. Apply when confused about what the product does, what features exist, where code lives for a feature, or what users can do in the app."
+alwaysApply: false
+---
+# Product Context – Recepto (LiveIntent Panel)
+
+Recepto is a **lead management and marketing automation** SPA. It helps sales and marketing teams generate leads from multiple channels, run outreach campaigns, manage contacts and communications, and track performance.
+
+---
+
+## Core Domain Constructs
+
+| Construct | Purpose |
+|-----------|---------|
+| **Play** | A lead-generation strategy with a hypothesis, target market, and configuration. Has **instances** (variants) that can be activated. Types: `plays.ts`, `PlayInstance`, `PlayConfiguration`. |
+| **Persona** | Customer profile / ICP (Ideal Customer Profile) used to target leads. Plays attach to personas via `attached_persona_ids`. |
+| **Lead** | A prospect generated from a play, with intent summary, rating, and enrichment data. |
+| **Campaign** | Outreach campaign (e.g. email sequences) tied to plays and contacts. |
+| **Credits** | Consumed for lead generation and outreach. |
+
+---
+
+## Main Features & Routes
+
+### Prospect (Lead Generation)
+- **New Leads** (`/dashboard`) – Qualified leads from active plays. Filter by play, score, source. Add to outreach, shortlist. Lead sidebar: intent summary, profile, activity, draft messages.
+- **Accounts** (`/dashboard/crm`) – Qualified accounts/contacts with enrichment. Create campaigns.
+- **Configure** (`/dashboard/configure`) – Configure plays (personas, watchlist, ICP). Play strategy, target market, data pipeline.
+- **Play Library** (`/dashboard/plays`) – Browse/manage plays. Activate/deactivate instances. Search. Org switcher (superadmin).
+
+### Outreach
+- **Outreach AI** (`/dashboard/outreach-bot`) – Assign templates to plays, automated sequences. Play instances with stats (emails sent, contacts, LinkedIn, replies). Create campaigns.
+- **Unibox** (`/dashboard/unibox`) – Unified inbox/outbox (email, LinkedIn, WhatsApp, Slack). Filter by play, sender, folder. Engagement (opens, clicks, replies).
+- **Tasks** (`/dashboard/manual-tasks`) – Manual tasks from outreach (call, LinkedIn, email, etc.). Due dates, priorities, completion.
+
+### Account & Analytics
+- **Analytics** (`/dashboard/analytics`) – KPIs, credits spent, leads qualification, reachouts vs responses, country, team performance.
+- **Settings** – Account and product configuration.
+
+### Platform Integrations
+- **WhatsApp** (`/platform/whatsapp`) – Connect WhatsApp for lead gen via team network.
+- **Slack** (`/platform/slack`) – Recepto extension to capture leads from Slack.
+
+### Settings Pages
+- Personal, Notifications, Sources, Email Accounts, LinkedIn Accounts, Outreach Accounts, Template Config, Billing, Team, HubSpot, Usage, Blacklist.
+
+---
+
+## Where Features Live (Code)
+
+| Feature | Location |
+|---------|----------|
+| New Leads / Qualified Leads | `src/features/pages/Dashboard/QualifiedLead/` |
+| Lead sidebar | `src/features/pages/LeadSideBar/` |
+| Accounts / Campaign list | `src/features/pages/Dashboard/CampaignList/` |
+| Campaign detail | `src/features/pages/Dashboard/Campaign/` |
+| Outreach Bot | `src/features/pages/Dashboard/OutreachBot/` |
+| Unibox | `src/features/pages/Dashboard/Unibox/` |
+| Tasks | `src/features/pages/Dashboard/Tasks/` |
+| Analytics | `src/features/pages/Dashboard/Analytics/` |
+| Play Library | `src/features/pages/Dashboard/PlayLibrary/` |
+| Configure / Play config modal | `src/features/pages/Dashboard/Configuration/`, `src/app/components/PlayConfigSidebar/` |
+| Watchlist | `src/features/pages/Dashboard/Watchlist/` |
+| Settings | `src/features/pages/Settings/` |
+| Platform (WhatsApp, Slack) | `src/features/pages/Platform/` |
+
+---
+
+## User Capabilities (Summary)
+
+1. Generate leads from plays (Slack, WhatsApp, etc.)
+2. Qualify and filter leads by play, score, source
+3. Configure plays (target market, ICP, personas, automation)
+4. Run outreach via automated sequences (email, LinkedIn, etc.)
+5. Manage communications in Unibox (inbox/outbox)
+6. Complete manual tasks from outreach workflows
+7. Manage accounts/contacts and create campaigns
+8. Track performance via analytics
+9. Manage credits (purchase, usage, billing)
+10. Connect channels (email, LinkedIn, WhatsApp, Slack, HubSpot)
+11. Configure personas, templates, integrations in Settings
+
+---
+
+## Related Rules
+
+- **Codebase confusion:** For confusing patterns (naming, routes, types, oversized components), see `.cursor/rules/codebase-confusion.mdc`.
+
+---
+
+## Technical Notes
+
+- Auth: AWS Cognito via Amplify
+- State: Redux + RTK Query
+- No backend in repo; APIs via `VITE_API_URL`
+- Multi-company support for superadmins

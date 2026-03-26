@@ -1,0 +1,82 @@
+@use "@theme" as theme;
+
+.draftDropdown {
+  position: relative;
+  display: flex;
+  gap: 0.8rem;
+
+  &Button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    background: #0085ff;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 8px;
+
+    &:hover {
+      background: #1976d2;
+    }
+
+    &AiDraftIcon {
+      width: 18px;
+      height: 18px;
+    }
+
+    &Text {
+      text-wrap: nowrap;
+      font-size: 14px;
+      font-weight: 600;
+      padding-right: 8px;
+      border-right: 1px solid #fff;
+    }
+
+    &DownArrowIcon {
+      padding: 3px;
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  &Menu {
+    position: absolute;
+    right: 0;
+    top: 120%;
+    min-width: 170px;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 4px 24px rgba(33, 150, 243, 0.12);
+    padding: 8px 12px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    &Item {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      justify-content: space-between;
+      color: #0085ff;
+      padding: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid transparent;
+
+      &:hover {
+        background: #fafaf8;
+        border: 1px solid #e3f2fd;
+        transition: all 0.2s ease-in-out;
+      }
+
+      &Icon {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+}

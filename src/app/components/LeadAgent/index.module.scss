@@ -1,0 +1,98 @@
+@use "@theme" as theme;
+
+.leadAgent {
+  font-family: "Plus Jakarta Sans";
+  font-size: 12px;
+  font-weight: 600;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  background-color: #fff8ef;
+  color: theme.$Recepto-Error-400;
+  padding: 0.2rem 0.5rem;
+  border-radius: 25px;
+
+  &Images {
+    margin-right: 2px;
+    height: fit-content;
+    display: flex;
+    flex-flow: row nowrap;
+
+    .tooltip {
+      height: fit-content;
+      display: flex;
+    }
+
+    &Item {
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      border: 2px solid white;
+
+      &Stacked {
+        margin-left: -6px;
+      }
+
+      &NetworkTooltip {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 0.2rem;
+        white-space: nowrap;
+        padding: 0.5rem;
+        border-radius: 0.5rem;
+        font-weight: 500;
+        background-color: white;
+      }
+    }
+  }
+
+  span {
+    font-family: "Plus Jakarta Sans";
+  }
+
+  &NoText {
+    font-family: "Plus Jakarta Sans";
+    display: flex;
+    align-items: center;
+    background-color: #f7f7f7;
+    padding: 0.3rem;
+    border-radius: 8px;
+
+    &Images {
+      height: fit-content;
+      display: flex;
+      flex-flow: row nowrap;
+
+      .tooltip {
+        height: fit-content;
+        display: flex;
+      }
+
+      &Item {
+        width: 1.25rem;
+        height: 1.25rem;
+        border-radius: 50%;
+
+        &NetworkTooltip {
+          display: flex;
+          flex-direction: row;
+          justify-content: center;
+          align-items: center;
+          gap: 0.2rem;
+          white-space: nowrap;
+          padding: 0.5rem;
+          border-radius: 0.5rem;
+          font-weight: 500;
+          background-color: white;
+        }
+      }
+    }
+
+    span {
+      font-family: "Plus Jakarta Sans";
+    }
+  }
+}

@@ -1,0 +1,28 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.wrapper {
+  padding: 1.5rem 0rem;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  &Header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 30%;
+
+    &Title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+  }
+
+  &Content {
+    width: 70%;
+    color: #475569;
+  }
+}

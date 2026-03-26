@@ -1,0 +1,546 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+@use "sass:color";
+
+// Variables for this component
+$card-bg: #ffffff;
+$border-color: #e5e7eb;
+$primary-color: #f57722; // Adjust based on theme
+$text-primary: #111827;
+$text-secondary: #6b7280;
+$radius-md: 10px;
+$radius-sm: 6px;
+$shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$shadow-md:
+  0 4px 6px -1px rgba(0, 0, 0, 0.1),
+  0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+.container {
+  display: flex;
+  flex-direction: column;
+  margin-top: 48px;
+  gap: 24px;
+  max-width: 1000px;
+}
+
+// Global Toggle Card
+.globalCard {
+  background: $card-bg;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: $radius-md;
+  padding: 20px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: color.scale(theme.$Recepto-Grey-Light-200, $lightness: -10.9913793103%);
+  }
+
+  .cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .headerIcon {
+      width: 40px;
+      height: 40px;
+      background: #fff9ef;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $primary-color;
+      flex-shrink: 0;
+
+      .headerIconImage {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+      }
+    }
+
+    .headerContent {
+      flex: 1;
+
+      h3 {
+        margin: 0 0 4px;
+        font-size: 16px;
+        font-weight: 600;
+        color: $text-primary;
+      }
+
+      p {
+        margin: 0;
+        font-size: 14px;
+        color: $text-secondary;
+      }
+    }
+  }
+}
+
+.mappingsSection {
+  background: white;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: $radius-md;
+  padding: 24px;
+  box-shadow: $shadow-sm;
+}
+
+// Section Headers
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  margin-bottom: -16px; // Pull closer to content
+
+  color: $text-primary;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+.sectionDescription {
+  font-size: 14px;
+  color: $text-secondary;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+// Segments List
+.segmentsList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// Individual Segment Card
+.segmentCard {
+  background: $card-bg;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  position: relative;
+
+  &:hover {
+    border-color: #d1d5db;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  &.selected {
+    border: 1px solid #10b981; // Green border
+    background: #ffffff; // Normal white background
+
+    .segmentHeaderRow {
+      background: inherit;
+    }
+  }
+
+  &.expanded {
+    box-shadow: $shadow-md;
+  }
+
+  .segmentHeaderRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px 16px 16px; // Extra padding logic for drag handle
+    background: inherit;
+    min-height: 72px;
+
+    .segmentMain {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+
+      .dragHandle {
+        color: #d1d5db;
+        cursor: grab;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: -2px;
+        opacity: 0.5;
+        transition: opacity 0.2s;
+        padding: 4px;
+
+        &:hover {
+          opacity: 1;
+        }
+      }
+
+      .segmentInfo {
+        .nameRow {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+
+          h4 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 600;
+            color: $text-primary;
+          }
+
+          .conditionCount {
+            font-size: 12px;
+            color: $text-secondary;
+            background: #f6f5f3;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+          }
+        }
+      }
+    }
+  }
+
+  &.selected {
+    .segmentInfo {
+      .nameRow {
+        .checkIcon {
+          color: #10b981;
+          flex-shrink: 0;
+        }
+
+        .conditionCount {
+          background: #f0fdf4; // Green-50
+          color: #059669; // Success-700
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  .segmentHeaderRow {
+    .segmentControls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .pushToggleWrapper {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-right: 12px;
+
+        .toggleLabel {
+          font-size: 13px;
+          font-weight: 500;
+          color: $text-secondary;
+        }
+      }
+
+      .divider {
+        width: 1px;
+        height: 20px;
+        background: $border-color;
+      }
+
+      .iconButton {
+        background: transparent;
+        border: none;
+        color: $text-secondary;
+        cursor: pointer;
+        padding: 6px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+
+        &:hover {
+          background: #f6f5f3;
+          color: $text-primary;
+        }
+      }
+    }
+  }
+
+  .segmentBody {
+    background: #f9fafb;
+    border-top: 1px solid $border-color;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
+// Condition Logic
+.logicGroup {
+  display: flex;
+  flex-direction: column;
+  position: relative; // For connectors
+}
+
+.groupConnector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: -12px 0 -12px 24px; // Overlap slightly
+  z-index: 1;
+  position: relative;
+
+  .connectorLabel {
+    background: #fff;
+    border: 1px solid #ebe8e5;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #6b7280;
+    text-transform: uppercase;
+  }
+
+  .connectorLine {
+    flex: 1;
+    height: 1px;
+    background: #e5e7eb;
+  }
+}
+
+.groupContainer {
+  background: white;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  padding: 16px;
+
+  .groupHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #f3f4f6;
+    padding-bottom: 12px;
+
+    .groupTitle {
+      font-size: 13px;
+      font-weight: 600;
+      color: $text-secondary;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .logicBadge {
+      background: #eff6ff;
+      color: $primary-color;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+  }
+}
+
+.conditionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.conditionRow {
+  position: relative;
+}
+
+.conditionOrDivider {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #9ca3af;
+  margin: -6px 0 6px 0;
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 45%;
+    height: 1px;
+    background: #f3f4f6;
+  }
+  &::before {
+    left: 0;
+  }
+  &::after {
+    right: 0;
+  }
+}
+
+.conditionCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 6px;
+  border: 1px solid transparent;
+
+  &:hover {
+    border-color: #e2e8f0;
+    background: #f1f5f9;
+  }
+
+  .propertySection {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+
+    .value {
+      font-weight: 600;
+      font-size: 14px;
+      color: $text-primary;
+    }
+  }
+
+  .operatorSection {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+
+    .operatorPill {
+      font-size: 12px;
+      background: white;
+      border: 1px solid $border-color;
+      padding: 2px 8px;
+      border-radius: 12px;
+      color: $text-secondary;
+    }
+  }
+
+  .valuesSection {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+
+    .valueTags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+
+      .valueTag {
+        background: #e0e7ff; // Indigo-100
+        color: #4338ca; // Indigo-700
+        font-size: 12px;
+        font-weight: 500;
+        padding: 2px 8px;
+        border-radius: 4px;
+      }
+    }
+  }
+
+  .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #9ca3af;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+}
+
+// Add Button
+.addButtonRow {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+  border: 2px dashed #e5e7eb;
+  border-radius: $radius-sm;
+  background: #fafafa;
+  transition: all 0.2s;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #d1d5db;
+    background: #f3f4f6;
+  }
+
+  .addSegmentBtn {
+    background: transparent;
+    border: none;
+    // Overriding button styles slightly if needed
+  }
+}
+
+// Bottom Config
+.bottomConfig {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-top: 1px solid $border-color;
+  padding-top: 32px;
+}
+
+.sourceConfigCard {
+  background: #faf9f8;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  padding: 24px;
+
+  .sourceHeader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: $text-primary;
+
+    .infoIcon {
+      color: $primary-color;
+    }
+
+    h4 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+  }
+
+  .inputsGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    label {
+      font-size: 13px;
+      font-weight: 500;
+      color: $text-secondary;
+    }
+
+    select,
+    input {
+      padding: 10px 12px;
+      border: 1px solid $border-color;
+      border-radius: 6px;
+      font-size: 14px;
+      background: white;
+      transition: all 0.2s;
+
+      &:focus {
+        outline: none;
+        border-color: $primary-color;
+        box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+      }
+    }
+  }
+}
+
+.actionFooter {
+  display: flex;
+  justify-content: flex-end;
+
+  .pushNowBtn {
+    padding: 12px 24px;
+    font-weight: 600;
+  }
+}

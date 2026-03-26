@@ -1,0 +1,247 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.filterContainer {
+  display: flex;
+  flex-direction: column;
+  background: theme.$Recepto-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 12px;
+  overflow: hidden;
+  max-height: min(76vh, 760px);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.filterHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0.75rem 0.625rem;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+  background: theme.$Recepto-Base-White;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.filterTitleGroup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+.filterTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  @include typography.Body-L($font-weight: 600);
+  color: theme.$Recepto-Grey-Light-800;
+  min-width: 0;
+}
+
+.filterCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: theme.$Recepto-Brand-100;
+  color: theme.$Recepto-Primary;
+  @include typography.Tag-S($font-weight: 500);
+  padding: 0 0.35rem;
+}
+
+.clearAllButton {
+  border: none;
+  background: transparent;
+  color: theme.$Recepto-Grey-Light-400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 0;
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  &:hover:not(:disabled) {
+    color: theme.$Recepto-Primary;
+    background: theme.$Recepto-Grey-Light-50;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    color: theme.$Recepto-Grey-Light-300;
+    opacity: 0.5;
+  }
+}
+
+.filterContent {
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: theme.$Recepto-Grey-Light-100;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: theme.$Recepto-Grey-Light-300;
+    border-radius: 999px;
+  }
+}
+
+.filterSection {
+  border-top: 1px solid theme.$Recepto-Grey-Light-200;
+  background: theme.$Recepto-Base-White;
+  min-width: 0;
+}
+
+.filterSectionExpanded {
+  background: theme.$Recepto-White;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.625rem 0.75rem;
+  color: theme.$Recepto-Grey-Light-700;
+  min-height: 44px;
+  gap: 0.5rem;
+  cursor: pointer;
+  box-sizing: border-box;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-50;
+  }
+}
+
+.sectionHeaderHasSelection {
+  color: theme.$Recepto-Grey-Light-900;
+}
+
+.sectionToggleButton {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border: none;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  min-height: 36px;
+  flex: 1;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.sectionTitleBlock {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  min-width: 0;
+  flex: 1;
+  width: 100%;
+}
+
+.sectionTitleLeft {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.sectionIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: theme.$Recepto-Primary;
+  flex-shrink: 0;
+
+  :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.sectionTitle {
+  @include typography.Body-M($font-weight: 500);
+  color: theme.$Recepto-Grey-Light-800;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.chevronIcon {
+  color: theme.$Recepto-Grey-Light-400;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.clearSectionButton {
+  border: none;
+  background: transparent;
+  color: theme.$Recepto-Grey-Light-400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  &:disabled {
+    color: theme.$Recepto-Grey-Light-300;
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &:hover:not(:disabled) {
+    color: theme.$Recepto-Primary;
+    background: theme.$Recepto-Grey-Light-50;
+  }
+}
+
+.sectionBody {
+  padding: 0 0.75rem 0.75rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  border-top: 1px solid theme.$Recepto-Grey-Light-100;
+  background: theme.$Recepto-White;
+  max-height: 280px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.sectionSelectedTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  min-width: 0;
+  max-width: 100%;
+}

@@ -1,0 +1,179 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.callbackContainer {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, theme.$Recepto-Base-White 0%, theme.$Recepto-Brand-50 100%);
+  padding: 2rem;
+}
+
+.callbackCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: theme.$Recepto-Base-White;
+  border-radius: 1rem;
+  padding: 3rem;
+  min-height: 50vh;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+}
+
+.callbackContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.loadingIcon {
+  width: 56px;
+  height: 56px;
+}
+
+.successIconContainer {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #00cc99 0%, #00b386 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 204, 153, 0.25);
+  animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.successIcon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.errorIconContainer {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #eb5757 0%, #d32f2f 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(235, 87, 87, 0.25);
+  animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.errorIcon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.contentText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.title {
+  @include typography.Heading-Title-L($font-weight: 600);
+  color: theme.$Recepto-Grey-Dark-900;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.description {
+  @include typography.Body-M;
+  color: theme.$Recepto-Grey-Dark-600;
+  margin: 0;
+  line-height: 1.6;
+  max-width: 420px;
+}
+
+.errorMessage {
+  @include typography.Body-M;
+  color: theme.$Recepto-Error-600;
+  margin: 0;
+  line-height: 1.6;
+  max-width: 420px;
+  font-weight: 500;
+}
+
+@keyframes scaleIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 768px) {
+  .callbackContainer {
+    padding: 1rem;
+  }
+
+  .callbackCard {
+    padding: 2rem 1.5rem;
+    border-radius: 0.75rem;
+  }
+
+  .callbackContent {
+    gap: 1.5rem;
+  }
+
+  .successIconContainer,
+  .errorIconContainer {
+    width: 64px;
+    height: 64px;
+  }
+
+  .successIcon,
+  .errorIcon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .loadingIcon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .title {
+    @include typography.Heading-Title-S($font-weight: 600);
+  }
+
+  .description,
+  .errorMessage {
+    @include typography.Body-S;
+  }
+}

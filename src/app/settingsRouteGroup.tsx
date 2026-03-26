@@ -1,0 +1,13 @@
+export { default as SettingsLayout } from "@features/layouts/SettingsLayout";
+export { default as SettingsOverview } from "@features/pages/Settings/Overview";
+export { default as PersonalSettings } from "@features/pages/Settings/Personal";
+export { default as NotificationsSettings } from "@features/pages/Settings/Notifications";
+export { default as SourcesSettings } from "@features/pages/Settings/Sources";
+export { default as OutreachAccounts } from "@features/pages/Settings/OutreachAccounts";
+export { default as ProfileDetail } from "@features/pages/Settings/OutreachAccounts/ProfileDetail";
+export { default as TemplateConfig } from "@features/pages/Settings/TemplateConfig";
+export { default as BillingSettings } from "@features/pages/Settings/Billing";
+export { default as TeamSettings } from "@features/pages/Settings/TeamSettings";
+export { default as HubspotConfig } from "@features/pages/Settings/HubspotConfig";
+export { default as CreditHistory } from "@features/pages/Settings/CreditHistory";
+export { default as Blacklist } from "@features/pages/Dashboard/Blocklist";

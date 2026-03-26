@@ -1,0 +1,13 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.nameCell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.name {
+  @include typography.Body-M;
+  color: theme.$Recepto-Grey-Light-900;
+}

@@ -1,0 +1,198 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.profileCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 18px;
+  background: theme.$Recepto-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 20px;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(theme.$Recepto-Brand-600, 0.2);
+    box-shadow: 0 10px 24px rgba(theme.$Recepto-Grey-Light-900, 0.05);
+  }
+
+  &:focus-visible {
+    outline: 2px solid theme.$Recepto-Brand-500;
+    outline-offset: 2px;
+  }
+
+  &Dormant {
+    background: linear-gradient(180deg, rgba(theme.$Recepto-Grey-Light-50, 0.9) 0%, theme.$Recepto-White 46%);
+  }
+
+  &Header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  &Identity {
+    display: flex;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+    align-items: center;
+  }
+
+  &Avatar {
+    flex-shrink: 0;
+  }
+
+  &Copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &Name {
+    @include typography.Heading-Title-XS;
+    margin: 0;
+    color: theme.$Recepto-Grey-Light-900;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &Meta {
+    @include typography.Body-S;
+    margin: 0;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+
+  &Body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &Indicators {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  &Indicator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    background: theme.$Recepto-Grey-Light-25;
+  }
+
+  &IndicatorActive {
+    background: linear-gradient(180deg, rgba(theme.$Recepto-Brand-50, 0.42) 0%, theme.$Recepto-White 100%);
+    border-color: rgba(theme.$Recepto-Brand-600, 0.16);
+  }
+
+  &IndicatorIdle {
+    background: linear-gradient(180deg, rgba(theme.$Recepto-Grey-Light-50, 0.82) 0%, theme.$Recepto-White 100%);
+  }
+
+  &IndicatorIcon {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: theme.$Recepto-White;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    flex-shrink: 0;
+  }
+
+  &IndicatorBadge {
+    @include typography.Tag-S;
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid theme.$Recepto-White;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  &IndicatorBadgeActive {
+    background: theme.$Recepto-Success-600;
+    color: theme.$Recepto-White;
+    box-shadow: 0 4px 10px rgba(theme.$Recepto-Success-700, 0.2);
+  }
+
+  &IndicatorBadgeIdle {
+    background: theme.$Recepto-Error-600;
+    color: theme.$Recepto-White;
+    box-shadow: 0 4px 10px rgba(theme.$Recepto-Error-700, 0.2);
+  }
+
+  &IndicatorSymbol {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    display: block;
+  }
+
+  &IndicatorCopy {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &IndicatorLabel {
+    @include typography.Tag-S;
+    color: theme.$Recepto-Grey-Light-500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  &IndicatorMeta {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-700;
+  }
+
+  &Footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 4px;
+    color: theme.$Recepto-Brand-700;
+    font-weight: 600;
+  }
+
+  &FooterLabel {
+    @include typography.Body-S;
+    color: inherit;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    &Indicators {
+      grid-template-columns: 1fr;
+    }
+  }
+}

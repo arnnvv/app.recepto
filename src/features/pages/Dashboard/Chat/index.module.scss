@@ -1,0 +1,316 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  width: 65vw;
+  height: 80vh;
+  margin: 0 auto;
+  padding-top: 1rem;
+  gap: 1rem;
+
+  &Header {
+    display: flex;
+    background-color: theme.$Recepto-White;
+    border-radius: 12px;
+    gap: 0.2rem;
+    width: fit-content;
+    align-items: center;
+  }
+}
+
+.chatContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 1rem;
+  background-color: theme.$Recepto-Brand-50;
+  overflow: hidden;
+}
+
+.chatMessages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  gap: 0.5rem;
+  padding: 1.5rem 1.5rem;
+  flex-direction: column;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: theme.$Recepto-Grey-Light-50;
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: theme.$Recepto-Grey-Light-300;
+    border-radius: 3px;
+
+    &:hover {
+      background: theme.$Recepto-Grey-Light-400;
+    }
+  }
+}
+
+.messageWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.modal {
+  &Title {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+
+    &Icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.875rem 1rem;
+      background-color: theme.$Recepto-Warning-600;
+      border-radius: 0.875rem;
+      border: 1.5px solid theme.$Recepto-Neutral-Black-100;
+
+      &Image {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    &Text {
+      @include typography.Heading-Title-L;
+      color: theme.$Recepto-Grey-Light-800;
+    }
+  }
+
+  &Content {
+    width: 25rem;
+    @include typography.Body-M;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+
+  &Footer {
+    display: flex;
+    gap: 0.875rem;
+    width: 100%;
+
+    &StageButton {
+      @include typography.Heading-Title-S;
+      color: theme.$Recepto-Grey-Light-600;
+      background-color: theme.$Recepto-White;
+      width: 50%;
+      padding: 0.75rem 1rem;
+      border: 1px solid theme.$Recepto-Neutral-Black-100;
+      border-radius: 0.5rem;
+
+      &:hover {
+        background-color: theme.$Recepto-Grey-Light-100;
+        cursor: pointer;
+      }
+    }
+
+    &LeaveButton {
+      @include typography.Body-M;
+      width: 50%;
+      background-color: theme.$Recepto-Warning-600;
+      color: theme.$Recepto-White;
+      border-radius: 0.5rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid theme.$Recepto-Warning-600;
+
+      &:hover {
+        background-color: theme.$Recepto-Warning-600;
+        opacity: 0.8;
+        cursor: pointer;
+      }
+    }
+  }
+
+  &ChangeXStyle {
+    width: 3rem;
+    height: 3rem;
+    padding: 0.75rem;
+    color: theme.$Recepto-Grey-Light-600;
+    background-color: theme.$Recepto-White;
+    border-radius: 0.5rem;
+    border: 1px solid theme.$Recepto-Neutral-Black-100;
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-100;
+      cursor: pointer;
+    }
+  }
+}
+
+.aiResponse {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding: 1rem 1.5rem;
+  border-radius: 0.5rem;
+  border-left: 2px solid theme.$Recepto-Brand-500;
+  background-color: theme.$Recepto-Base-White;
+  box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+
+  &Dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: theme.$Recepto-Brand-500;
+    animation: pulse 1.5s infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.5s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 1s;
+    }
+  }
+
+  @keyframes pulse {
+    0% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.5;
+    }
+  }
+}
+
+.successModal {
+  background-color: theme.$Recepto-White;
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow:
+    0px 10px 38px -10px rgba(22, 23, 24, 0.35),
+    0px 10px 20px -15px rgba(22, 23, 24, 0.2);
+  animation: slideIn 0.3s ease-out;
+  max-width: 400px;
+  width: 90%;
+
+  &Overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  &Content {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  &Text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    h3 {
+      @include typography.Heading-Title-L;
+      color: theme.$Recepto-Grey-Light-800;
+      margin: 0;
+    }
+
+    p {
+      @include typography.Body-M;
+      color: theme.$Recepto-Grey-Light-600;
+      margin: 0;
+    }
+  }
+}
+
+.progressBar {
+  height: 100%;
+  background: linear-gradient(90deg, theme.$Recepto-Brand-400, theme.$Recepto-Brand-600);
+  border-radius: 4px;
+  transition: width 0.1s ease-out;
+  animation: shimmer 2s infinite;
+
+  &Container {
+    width: 90%;
+    height: 8px;
+    background-color: theme.$Recepto-Grey-Light-200;
+    border-radius: 4px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  &Wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  &Text {
+    @include typography.Body-M;
+    color: theme.$Recepto-Grey-Light-600;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}

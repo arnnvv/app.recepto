@@ -1,0 +1,43 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.warningBanner {
+  background-color: theme.$Recepto-Yellow-Light;
+  color: theme.$Recepto-Yellow;
+  display: flex;
+  flex-flow: row;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  word-wrap: break-word;
+
+  &Icon {
+    height: 2rem;
+    width: 2rem;
+  }
+
+  &Close {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    margin-left: auto;
+  }
+
+  &Refunded {
+    background-color: theme.$Recepto-Green-Light;
+    color: theme.$Recepto-Green;
+    padding: 0rem 0.25rem;
+
+    .warning-banner-icon {
+      height: 3rem;
+      width: 3rem;
+    }
+
+    .warning-banner-close {
+      background-color: theme.$Recepto-Green-Light;
+    }
+  }
+}

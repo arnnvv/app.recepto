@@ -1,0 +1,72 @@
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.profileCardShimmer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 8px 16px;
+  border-radius: 12px;
+  width: 265px;
+  height: 56px;
+
+  &AvatarWrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    &Avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #f3f4f6;
+      animation: shimmer 1.5s infinite linear;
+      background: linear-gradient(90deg, #f3f4f6 25%, #ececec 50%, #f3f4f6 75%);
+      background-size: 400px 100%;
+    }
+
+    &Info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      &Line {
+        height: 10px;
+        border-radius: 4px;
+        width: 120px;
+
+        background: #f3f4f6;
+        animation: shimmer 1.5s infinite linear;
+        background: linear-gradient(90deg, #f3f4f6 25%, #ececec 50%, #f3f4f6 75%);
+      }
+
+      &LineShort {
+        height: 10px;
+        width: 80px;
+
+        border-radius: 4px;
+        background: #f3f4f6;
+        animation: shimmer 1.5s infinite linear;
+        background: linear-gradient(90deg, #f3f4f6 25%, #ececec 50%, #f3f4f6 75%);
+        background-size: 400px 100%;
+      }
+    }
+  }
+
+  &CloseBtn {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: #f3f4f6;
+    animation: shimmer 1.5s infinite linear;
+    background: linear-gradient(90deg, #f3f4f6 25%, #ececec 50%, #f3f4f6 75%);
+    background-size: 400px 100%;
+  }
+}

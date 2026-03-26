@@ -1,0 +1,80 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+[class^="extensionPage"] {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.extensionPage {
+  position: relative;
+
+  &Banner {
+    width: 150px;
+    height: 150px;
+    position: absolute;
+    border-radius: 1.4rem;
+    top: 0;
+    right: 0;
+  }
+
+  &Container {
+    background: #ffffff;
+    box-shadow: 0px 4px 15px 0px #cbcbcb;
+    width: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem 2rem;
+    border-radius: 1.4rem;
+
+    &Logo {
+      align-self: center;
+      width: 3rem;
+      height: auto;
+    }
+  }
+
+  &Content {
+    &Title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: rgba(66, 66, 66, 1);
+    }
+
+    &Subtitle {
+      color: rgba(101, 101, 101, 1);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+
+      img {
+        margin: 0 0.5rem;
+      }
+    }
+
+    &Button {
+      margin-top: 1.3rem;
+      display: flex;
+      justify-content: center;
+
+      button {
+        background: inherit;
+        width: 100%;
+        padding: 0.8rem 5rem;
+        border-radius: 3rem;
+        outline: none;
+        border: 0.1px solid rgba(66, 66, 66, 1);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+
+        img {
+          margin-right: 1rem;
+        }
+      }
+    }
+  }
+}

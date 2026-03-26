@@ -1,0 +1,97 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.notificationMessage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  width: 100%;
+  background-color: theme.$Recepto-Brand-50;
+  color: theme.$Recepto-Brand-700;
+
+  &Content {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+  }
+
+  &Icon {
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &Text {
+    font-family: "Plus Jakarta Sans";
+    @include typography.Body-S;
+    font-weight: 500;
+  }
+
+  &Tags {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &Action {
+    display: flex;
+    align-items: center;
+
+    &TextContainer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+
+      &Text {
+        @include typography.Body-S;
+        font-weight: 500;
+      }
+
+      &Icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+
+  &ActionButton {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: white;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: "Plus Jakarta Sans";
+    @include typography.Body-S;
+    font-weight: 500;
+    color: theme.$Recepto-Grey-Light-700;
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-50;
+      border-color: theme.$Recepto-Grey-Light-300;
+    }
+  }
+  &.replied {
+    background-color: theme.$Recepto-Success-50;
+  }
+
+  &.not_interested {
+    background-color: theme.$Recepto-Warning-50;
+    color: theme.$Recepto-Warning-700;
+  }
+
+  &.completed {
+    background-color: theme.$Recepto-Warning-50;
+    color: theme.$Recepto-Warning-700;
+  }
+}

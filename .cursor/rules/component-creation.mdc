@@ -1,0 +1,166 @@
+---
+alwaysApply: true
+---
+# UI Component creation – global check, structure, SCSS, and naming rules
+
+When creating or modifying any UI component, follow these rules strictly.
+
+## 1. Check if the component should be global
+Before creating any new component:
+
+1. **Decide if it’s global**
+   - If the component will (or might) be reused in more than one place (another page, feature, or layout), treat it as a **global/reusable** component.
+
+2. **For global components – check `src/app/components/` first**
+   - Before adding a new global component, search and list the contents of `src/app/components/`.
+   - Check whether a component with the same or very similar purpose already exists.
+   - If a suitable component exists, **reuse or extend it** (via props or variants) instead of creating a new one.
+   - Only create a new component when no existing component fits.
+
+3. **Where to create**
+   - **Global/reusable:** `src/app/components/ComponentName/`
+   - **Page/feature-only:** `src/features/pages/.../components/`
+
+---
+
+## 2. Component folder structure
+- Every component **must be in its own folder**
+- Folder name **must use PascalCase**
+- The folder **must contain only**:
+  - `index.tsx`
+  - `index.module.scss`
+
+Example:
+ComponentName/
+├─ index.tsx
+└─ index.module.scss
+
+---
+
+## 3. Styling approach (mandatory)
+- Use **SCSS Modules only**
+- SCSS file name **must** be `index.module.scss`
+- ❌ No global styles
+- ❌ No styled-components
+- ❌ No inline styles
+
+---
+
+## 4. SCSS file rules
+1. The SCSS file **must contain exactly one top-level class**
+2. The top-level class:
+   - Must be **kebab-case**
+   - Must be derived from the component name
+3. All child styles **must be nested** under the top-level class using `&`
+
+---
+
+## 5. SCSS import order (strict)
+- `@use` rules **must come before anything else**
+- Always include the following at the very top of the file:
+
+```scss
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+```
+
+---
+
+## 6. SCSS nesting rules
+- Do not create standalone child selectors
+- Use `&` for all children
+
+Example:
+
+```scss
+.componentName {
+  display: flex;
+
+  &Icon {
+    margin-right: 8px;
+  }
+
+  &Text {
+    font-weight: bold;
+  }
+}
+```
+
+---
+
+## 7. JSX className usage — declarative
+- Use the same top-level class in `index.tsx`; class names in TSX must match SCSS names 1:1.
+- **className must be declarative:** Compute the `className` value in a variable (e.g. `const rootClassName = ...`) and use that variable in JSX. Do not put long or conditional logic inline in `className={...}`.
+
+**Good (declarative):**
+
+```tsx
+const rootClassName = Styles.componentName;
+const iconClassName = Styles.componentNameIcon;
+
+return (
+  <div className={rootClassName}>
+    <span className={iconClassName} />
+  </div>
+);
+```
+
+**Avoid (inline logic in JSX):**
+
+```tsx
+<div className={isActive ? [Styles.componentName, Styles.active].join(" ") : Styles.componentName} />
+```
+
+---
+
+## 8. Combining multiple classes — declarative
+- When applying multiple classes, compute the `className` in a variable, then use it in JSX. Use the project’s `mergeModuleClasses` utility when merging module classes, or `[Styles.x, Styles[y]].filter(Boolean).join(" ")` in a variable.
+
+**Good (declarative):**
+
+```tsx
+const rootClassName = [Styles.componentName, Styles[type]].filter(Boolean).join(" ");
+// or: const rootClassName = mergeModuleClasses(Styles.componentName, Styles[type]);
+return <div className={rootClassName} />;
+```
+
+**Avoid:** Inline array/join or ternary inside `className={...}`.
+
+---
+
+## 9. TypeScript typing rules
+- **Do not use `any`.** Use proper types or generics instead.
+- **Do not use `unknown`** unless you narrow it (e.g. type guards) before use; prefer a concrete type or generic.
+- **Do not use `as` type assertions** (e.g. `value as SomeType`). Prefer:
+  - Typing the source correctly (props, state, API types),
+  - Type guards (e.g. `typeof x === "string"`, custom guards),
+  - Or generics so TypeScript infers the type.
+
+**Bad:**
+
+```tsx
+const data: any = response;
+const item = payload as ItemType;
+function handle(x: unknown) { return x; }
+```
+
+**Good:**
+
+```tsx
+const data: ApiResponse = response;
+// ItemType from props/API types; no assertion
+function handle<T>(x: T): T { return x; }
+// Or: narrow unknown with a type guard before use
+```
+
+---
+
+## 10. ES6 and modern syntax
+- Use **ES6+** (and TypeScript) consistently in components:
+  - **`const` / `let`** — no `var`.
+  - **Arrow functions** for callbacks and when it keeps code clear: `() => {}`, `(x) => x + 1`.
+  - **Template literals** for strings with variables: `` `Hello ${name}` ``.
+  - **Destructuring** for props, state, and API data: `const { title, onClick } = props;`, `const [count, setCount] = useState(0);`.
+  - **Spread** when appropriate: `{ ...restProps }`, `[...items, newItem]`.
+  - **Optional chaining and nullish coalescing:** `obj?.value`, `value ?? default`.
+- Prefer **named exports** for helpers and **default export** for the component.

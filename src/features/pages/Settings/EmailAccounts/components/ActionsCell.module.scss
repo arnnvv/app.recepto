@@ -1,0 +1,26 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.actionsCell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.deleteButton {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  border-radius: 6px;
+  color: theme.$Recepto-Grey-Light-600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: theme.$Recepto-Error-50;
+    color: theme.$Recepto-Error-700;
+  }
+}

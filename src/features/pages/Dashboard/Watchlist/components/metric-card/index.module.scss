@@ -1,0 +1,99 @@
+@use "@typography" as typography;
+@use "@theme" as theme;
+
+.metricCard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0rem 2rem;
+  border-right: 1px solid theme.$Recepto-Grey-Light-300;
+  &:first-child {
+    padding-left: 0rem;
+  }
+  &:last-child {
+    padding-right: 0rem;
+    border-right: none;
+  }
+}
+
+.metricCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  &Metric {
+    display: flex;
+    flex-direction: column;
+
+    &Heading {
+      @include typography.Heading-Title-L;
+      color: theme.$Recepto-Grey-Light-500;
+    }
+    &Numbers {
+      @include typography.Heading-Display-S;
+      font-size: 1.5rem;
+      color: theme.$Recepto-Grey-Light-700;
+    }
+  }
+  &Icon {
+    padding: 0.75rem;
+    border-radius: 12px;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+  }
+}
+
+.metricCardFooter {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+  align-items: center;
+  width: 100%;
+  margin-top: 0.75rem;
+
+  &Button {
+    @include typography.Tag-L;
+    background-color: theme.$Recepto-Brand-500;
+    color: theme.$Recepto-Base-White;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 0.875rem;
+    height: 2.5rem;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+
+    &:hover {
+      background-color: theme.$Recepto-Brand-600;
+    }
+
+    &:active {
+      background-color: theme.$Recepto-Brand-700;
+    }
+  }
+
+  &Metric {
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+    align-items: center;
+    width: 100%;
+
+    &Delta {
+      display: flex;
+      flex-direction: row;
+      gap: 0.5rem;
+      align-items: center;
+
+      &Number {
+        @include typography.Body-M;
+        color: theme.$Recepto-Grey-Light-500;
+      }
+    }
+
+    &Change {
+      @include typography.Body-M;
+      color: theme.$Recepto-Grey-Light-500;
+      flex: 1;
+    }
+  }
+}

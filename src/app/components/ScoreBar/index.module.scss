@@ -1,0 +1,48 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.scoreBar {
+  width: 2.5rem;
+  min-width: 2.5rem;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 4px;
+  background-color: theme.$Recepto-Background-Primary;
+
+  &Gradient {
+    min-height: 30px;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 1rem;
+    color: white;
+    padding-top: 0.5rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &Blink {
+      animation: scoreBarBlink 400ms ease-out;
+    }
+  }
+}
+
+@keyframes scoreBarBlink {
+  0% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 transparent;
+  }
+  15% {
+    opacity: 1;
+    box-shadow: 0 0 0 3px theme.$Recepto-Brand-400;
+  }
+  30% {
+    opacity: 1;
+    box-shadow: 0 0 12px 4px theme.$Recepto-Brand-300;
+  }
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}

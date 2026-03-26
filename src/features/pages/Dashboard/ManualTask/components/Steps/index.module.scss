@@ -1,0 +1,87 @@
+@use "@theme" as theme;
+@use "@typography" as typography;
+
+.stepsContainer {
+  display: flex;
+  width: 100%;
+  gap: 20px;
+  align-items: flex-start;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.steps {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.stepsEmpty {
+  background-color: theme.$Recepto-White;
+  border-radius: 8px;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  min-height: 300px;
+
+  &Content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  &Text {
+    @include typography.Heading-Title-S;
+    color: theme.$Recepto-Grey-Light-700;
+    margin: 0;
+  }
+
+  &Subtext {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-500;
+    margin: 0;
+    max-width: 400px;
+  }
+}
+
+.prospectsDetailsEmpty {
+  border-radius: 12px;
+  flex: 0 0 520px;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  background-color: theme.$Recepto-White;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  min-height: 400px;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.06);
+  z-index: 10;
+
+  &Content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  &Text {
+    @include typography.Heading-Title-S;
+    color: theme.$Recepto-Grey-Light-700;
+    margin: 0;
+  }
+
+  &Subtext {
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-500;
+    margin: 0;
+    max-width: 300px;
+  }
+}

@@ -1,0 +1,3910 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+// Right-sliding panel
+.sliderPanel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 880px;
+  max-width: 55vw;
+  background-color: theme.$Recepto-Base-White;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.06);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 1px solid theme.$Recepto-Grey-Light-200;
+}
+
+// When rendered inside canvas container (react-flow pane wrapper)
+.sliderPanelInCanvas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  box-shadow: -1px 0 4px rgba(0, 0, 0, 0.04);
+  z-index: 1000;
+}
+
+// When inline layout: panel fills the drawer slot (no fixed width, no backdrop)
+.sliderPanelInline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  box-shadow: -1px 0 4px rgba(0, 0, 0, 0.04);
+  z-index: 1000;
+}
+
+// Dim backdrop behind drawer - click to close
+.sliderPanelBackdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.35);
+  z-index: 999;
+  cursor: pointer;
+}
+
+.sliderPanelBackdropFixed {
+  position: fixed;
+  inset: 0;
+}
+
+.sliderTitleSection {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+  flex-shrink: 0;
+}
+
+.sliderTitleLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.sliderTitleIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  background-color: theme.$Recepto-Brand-50;
+  color: theme.$Recepto-Brand-600;
+  flex-shrink: 0;
+
+  &[data-badge="email"] {
+    background-color: #fadbe0;
+    color: #763d47;
+  }
+
+  &[data-badge="callTask"] {
+    background-color: #fef3c7;
+    color: #b45309;
+  }
+
+  &[data-badge="linkedinMessage"],
+  &[data-badge="linkedinViewProfile"] {
+    background-color: #dbeafe;
+    color: #1e3a8a;
+  }
+
+  &[data-badge="linkedinConnectionRequest"] {
+    background-color: #e0e3ff;
+    color: #3730a3;
+  }
+
+  &[data-badge="end"] {
+    background-color: #f3f4f6;
+    color: #4b5563;
+  }
+
+  &[data-badge="default"] {
+    background-color: #f3f4f6;
+    color: #374151;
+  }
+}
+
+.sliderTitleIconImg {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.sliderTitleText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.sliderTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.sliderTitleName {
+  @include typography.Heading-Title-S;
+  font-size: 14px;
+  font-weight: 700;
+  color: theme.$Recepto-Grey-Dark-800;
+  margin: 0;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sliderTitleStaticBadge {
+  @include typography.Tag-L;
+  font-size: 10px;
+  font-weight: 600;
+  color: #059669;
+  background-color: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.sliderTitleLabel {
+  @include typography.Caption;
+  font-size: 11px;
+  font-weight: 500;
+  color: theme.$Recepto-Grey-Light-600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sliderTitleDescription {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Grey-Light-600;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sliderTitleRight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.sliderTitleToggle {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 2px;
+  background-color: theme.$Recepto-Grey-Light-100;
+  border-radius: 6px;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+}
+
+.sliderTitleClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  background-color: theme.$Recepto-Grey-Light-100;
+  color: theme.$Recepto-Grey-Light-600;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-200;
+    color: theme.$Recepto-Grey-Dark-700;
+  }
+}
+
+.sliderTitleTogglePill {
+  @include typography.Body-S;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 12px;
+  font-weight: 500;
+  color: theme.$Recepto-Grey-Dark-600;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: theme.$Recepto-Grey-Dark-700;
+  }
+
+  &.sliderTitleTogglePillActive {
+    background-color: theme.$Recepto-Base-White;
+    color: #316bff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+}
+
+.sliderTitleTogglePillIcon {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.sliderContent {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sliderContentScroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 1.25rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &.sliderContentScrollAdvanced {
+    padding: 0;
+    gap: 0;
+  }
+}
+
+.sliderInfoBanner {
+  padding: 0.625rem 0.875rem;
+  background: rgba(49, 107, 255, 0.08);
+  border: 1px solid rgba(49, 107, 255, 0.2);
+  border-radius: 0.375rem;
+  border-left: 3px solid #316bff;
+}
+
+.sliderInfoBannerText {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #1e40af;
+  line-height: 1.5;
+}
+
+.sliderSectionChevron {
+  font-size: 9px;
+  color: theme.$Recepto-Grey-Light-500;
+  transition: transform 0.2s ease;
+
+  &.sliderSectionChevronOpen {
+    transform: rotate(180deg);
+  }
+}
+
+.sliderSectionContent {
+  width: 100%;
+  min-width: 0;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+.sliderVariableForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 0.875rem;
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+}
+
+.sliderInput {
+  @include typography.Body-M;
+  font-size: 12px;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 0.375rem;
+  background: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Dark-700;
+
+  &:focus {
+    outline: none;
+    border-color: #316bff;
+  }
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-500;
+  }
+}
+
+.sliderSectionHint {
+  @include typography.Body-S;
+  font-size: 11px;
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0 0 0.75rem 0;
+  line-height: 1.45;
+}
+
+.sliderFeedbackForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.sliderFieldLabel {
+  @include typography.Body-S;
+  font-size: 11px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-600;
+}
+
+.sliderTextarea {
+  @include typography.Body-M;
+  font-size: 12px;
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 0.375rem;
+  background: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Dark-700;
+  resize: vertical;
+  min-height: 72px;
+
+  &:focus {
+    outline: none;
+    border-color: #316bff;
+  }
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-500;
+  }
+}
+
+.sliderFeedbackActions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.sliderFeedbackSave {
+  @include typography.Body-S;
+  padding: 0.375rem 0.75rem;
+  border: none;
+  background: #1a1a1a;
+  color: theme.$Recepto-Base-White;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  font-size: 11px;
+  cursor: pointer;
+
+  &:hover {
+    background: #333;
+  }
+}
+
+.sliderFeedbackCancel {
+  @include typography.Body-S;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  background: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Dark-600;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  font-size: 11px;
+  cursor: pointer;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-50;
+  }
+}
+
+.sliderExistingFeedbacks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.sliderFeedbackPill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.sliderFeedbackVar {
+  @include typography.Body-S;
+  font-size: 11px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Light-600;
+  flex-shrink: 0;
+}
+
+.sliderFeedbackTag {
+  @include typography.Tag-M;
+  display: inline-flex;
+  padding: 0.25rem 0.5rem;
+  background: theme.$Recepto-Grey-Light-100;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 1rem;
+  font-size: 11px;
+  color: theme.$Recepto-Grey-Dark-600;
+}
+
+.sliderFooter {
+  font-size: 12px;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid theme.$Recepto-Grey-Light-200;
+  background: theme.$Recepto-Base-White;
+  flex-shrink: 0;
+}
+
+.disabledButtonWrapper {
+  display: inline-flex;
+}
+
+.sliderCancel {
+  @include typography.Body-S;
+  padding: 0.5rem 1rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  background: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Dark-600;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-400;
+  }
+}
+
+.sliderPublish {
+  @include typography.Heading-Title-S;
+  padding: 0.5rem 1rem;
+  border: none;
+  background: #1a1a1a;
+  color: theme.$Recepto-Base-White;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: #333;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.modalOverlay {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.modalContent {
+  width: 90vw;
+  max-width: 1200px;
+  height: 90vh;
+  max-height: 900px;
+  display: flex;
+  flex-direction: column;
+  background-color: theme.$Recepto-Base-White;
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.mainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+// Left Sidebar (kept for reference, no longer used)
+.leftSidebar {
+  width: 240px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: theme.$Recepto-Grey-Light-50;
+  border-right: 1px solid theme.$Recepto-Grey-Light-200;
+  overflow-y: auto;
+}
+
+.sidebarContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.25rem;
+  gap: 1.5rem;
+}
+
+.getStartedSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.getStartedLabel {
+  @include typography.Body-S;
+  font-size: 10px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Light-600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.getStartedTitle {
+  @include typography.Heading-Title-S;
+  font-size: 16px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-700;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.stepsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1;
+}
+
+.sidebarStep {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.sidebarStepDisabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+
+  &:hover {
+    opacity: 0.5;
+  }
+}
+
+.sidebarStepActive {
+  .stepLabel {
+    color: #316bff;
+    font-weight: 500;
+  }
+
+  .stepCircle {
+    background-color: #316bff;
+    border-color: #316bff;
+  }
+}
+
+.stepIndicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.stepCircle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid theme.$Recepto-Grey-Light-400;
+  background-color: transparent;
+  transition: all 0.2s ease;
+}
+
+.stepLabel {
+  @include typography.Body-M;
+  font-size: 13px;
+  font-weight: 400;
+  color: theme.$Recepto-Grey-Light-700;
+  transition: color 0.2s ease;
+}
+
+.comingSoonBadge {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  background: linear-gradient(135deg, #316bff 0%, #8b5cf6 100%);
+  color: theme.$Recepto-Base-White;
+  font-size: 9px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(49, 107, 255, 0.3);
+}
+
+// Sidebar Playcard
+.sidebarPlaycard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  margin-top: auto;
+  background: linear-gradient(135deg, rgba(49, 107, 255, 0.08) 0%, rgba(139, 92, 246, 0.06) 100%);
+  border: 1px solid rgba(49, 107, 255, 0.15);
+  border-radius: 0.5rem;
+}
+
+.playcardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: rgba(49, 107, 255, 0.1);
+  border-radius: 0.375rem;
+  color: #316bff;
+  flex-shrink: 0;
+}
+
+.playcardContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.playcardTitle {
+  @include typography.Body-M;
+  font-size: 12px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-700;
+  text-align: left;
+}
+
+.playcardDescription {
+  @include typography.Body-S;
+  font-size: 11px;
+  font-weight: 400;
+  color: theme.$Recepto-Grey-Light-600;
+  line-height: 1.4;
+  text-align: left;
+}
+
+// Right Panel
+.rightPanel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: theme.$Recepto-Base-White;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+  background-color: theme.$Recepto-Base-White;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+}
+
+.panelHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.advancedSettingsToggle {
+  @include typography.Body-S;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  background-color: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Dark-600;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  font-size: 12px;
+
+  &:hover {
+    border-color: #316bff;
+    color: #316bff;
+    background-color: rgba(49, 107, 255, 0.04);
+  }
+
+  &.advancedSettingsToggleActive {
+    border-color: #316bff;
+    background-color: rgba(49, 107, 255, 0.08);
+    color: #316bff;
+  }
+}
+
+.panelTitle {
+  @include typography.Heading-Title-S;
+  font-size: 16px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-700;
+}
+
+.panelHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.feedbackButton {
+  @include typography.Body-S;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border: none;
+  background-color: transparent;
+  color: theme.$Recepto-Grey-Dark-600;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  font-size: 13px;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+  }
+}
+
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: theme.$Recepto-Grey-Dark-600;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+  }
+}
+
+.panelContent {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: visible;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  min-height: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.contentWrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1.5rem;
+  flex: 1;
+  gap: 1.5rem;
+}
+
+.introSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: center;
+  max-width: 600px;
+}
+
+.introHeading {
+  @include typography.Heading-Title-S;
+  font-size: 20px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-700;
+  margin: 0;
+}
+
+.introDescription {
+  @include typography.Body-M;
+  font-size: 14px;
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0;
+}
+
+// Search Container
+.searchContainer {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.searchInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 1rem;
+  color: theme.$Recepto-Grey-Light-500;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 0.5rem;
+  background-color: theme.$Recepto-Base-White;
+  font-size: 14px;
+  color: theme.$Recepto-Grey-Dark-700;
+  transition: all 0.2s ease;
+  outline: none;
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-500;
+  }
+
+  &:focus {
+    border-color: #316bff;
+    box-shadow: 0 0 0 3px rgba(49, 107, 255, 0.1);
+  }
+
+  &:hover:not(:focus) {
+    border-color: theme.$Recepto-Grey-Light-300;
+  }
+}
+
+.searchClearButton {
+  position: absolute;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: theme.$Recepto-Grey-Light-500;
+  cursor: pointer;
+  border-radius: 0.25rem;
+  transition: all 0.2s ease;
+  z-index: 1;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-100;
+    color: theme.$Recepto-Grey-Dark-600;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.templatesListContainer {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+}
+
+.templatesList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1rem;
+  padding: 0.5rem;
+}
+
+.templateOption {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  height: 100%;
+
+  &:hover {
+    border-color: #316bff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+  }
+
+  &.templateOptionSelected {
+    border-color: #316bff;
+    background-color: rgba(49, 107, 255, 0.03);
+    box-shadow: 0 0 0 1px #316bff;
+  }
+}
+
+.templateOptionIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  color: #316bff;
+  background-color: rgba(49, 107, 255, 0.05);
+  border-radius: 0.5rem;
+  margin-top: 0.125rem;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.templateOptionContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.templateOptionTitle {
+  @include typography.Body-M;
+  font-size: 14px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-700;
+  display: block;
+}
+
+.templateOptionDescription {
+  @include typography.Body-S;
+  font-size: 13px;
+  color: theme.$Recepto-Grey-Light-600;
+  line-height: 1.4;
+}
+
+.templateOptionRadio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+
+  label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    cursor: pointer;
+    position: relative;
+  }
+
+  input[type="radio"] {
+    appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid theme.$Recepto-Grey-Light-400;
+    border-radius: 50%;
+    background-color: theme.$Recepto-Base-White;
+    cursor: pointer;
+    position: relative;
+    margin: 0;
+    transition: all 0.2s ease;
+
+    &:checked {
+      border-color: #316bff;
+      background-color: #316bff;
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background-color: theme.$Recepto-Base-White;
+      }
+    }
+
+    &:hover {
+      border-color: #316bff;
+    }
+  }
+}
+
+// Template Details
+.templateDetails {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 1rem;
+  background-color: theme.$Recepto-Grey-Light-50;
+}
+
+.templateDetailsBody {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 1rem;
+  flex: 1;
+  min-height: 0;
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+  }
+}
+
+.templateDocument {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: theme.$Recepto-Base-White;
+  border-radius: 0.5rem;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  @media (max-width: 900px) {
+    flex: 1 1 0;
+  }
+}
+
+// Collapsible Section Styles (Minimal & Intuitive)
+.modernCollapseSection {
+  background-color: theme.$Recepto-Base-White;
+  border-radius: 0.5rem;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: theme.$Recepto-Grey-Light-300;
+  }
+}
+
+.collapseHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.875rem 1rem;
+  cursor: pointer;
+  background-color: theme.$Recepto-Base-White;
+  user-select: none;
+  border-bottom: 1px solid transparent;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+  }
+}
+
+.collapseHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex: 1;
+  overflow: hidden;
+}
+
+.collapseIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: theme.$Recepto-Grey-Light-600;
+  flex-shrink: 0;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.collapseTitle {
+  @include typography.Heading-Title-XS;
+  font-size: 13px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-700;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.collapseChevron {
+  color: theme.$Recepto-Grey-Light-500;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+
+  &.expanded {
+    transform: rotate(180deg);
+  }
+}
+
+.collapseContent {
+  padding: 1rem;
+  border-top: 1px solid theme.$Recepto-Grey-Light-100;
+  background-color: theme.$Recepto-Base-White;
+
+  &.hasBorder {
+    border-top-color: theme.$Recepto-Grey-Light-100;
+  }
+}
+
+// Modern Field Styles
+.modernField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-bottom: 1rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.modernLabel {
+  @include typography.Body-S;
+  font-size: 12px;
+  font-weight: 500;
+  color: theme.$Recepto-Grey-Light-700;
+}
+
+.modernValue {
+  @include typography.Body-M;
+  font-size: 13px;
+  color: theme.$Recepto-Grey-Dark-700;
+  padding: 0.625rem 0.875rem;
+  background-color: #f8f9fa;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 0.5rem;
+  line-height: 1.5;
+
+  &.isMono {
+    font-family: "Monaco", "Menlo", "Ubuntu Mono", monospace;
+    font-size: 12px;
+  }
+}
+
+.tagsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.modernTag {
+  @include typography.Tag-M;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: 2rem; // Pill shape
+  font-size: 11px;
+  font-weight: 500;
+  background-color: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  color: theme.$Recepto-Grey-Dark-600;
+
+  &.tagPrimary {
+    background-color: rgba(49, 107, 255, 0.08);
+    border-color: rgba(49, 107, 255, 0.2);
+    color: #316bff;
+  }
+}
+
+.documentHeaderLeft {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  flex: 1;
+}
+
+.documentIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, rgba(49, 107, 255, 0.1) 0%, rgba(49, 107, 255, 0.05) 100%);
+  color: #316bff;
+  flex-shrink: 0;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.documentTitleSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  flex: 1;
+}
+
+.documentTitle {
+  @include typography.Heading-Title-S;
+  font-size: 14px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.documentDescription {
+  @include typography.Body-M;
+  font-size: 12px;
+  color: theme.$Recepto-Grey-Light-600;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 90%;
+}
+
+.documentMeta {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+// Document Tags (Platform-consistent styling)
+.documentTag {
+  @include typography.Tag-L;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  background-color: theme.$Recepto-Grey-Light-100;
+  color: theme.$Recepto-Grey-Dark-600;
+  border-radius: 1rem;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: capitalize;
+  white-space: nowrap;
+
+  svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+  }
+
+  // Platform tag (Email, LinkedIn, etc.)
+  &.tagPlatform {
+    background-color: rgba(49, 107, 255, 0.08);
+    color: #316bff;
+    border: 1px solid rgba(49, 107, 255, 0.15);
+  }
+
+  // Category tag
+  &.tagCategory {
+    background-color: rgba(16, 185, 129, 0.08);
+    color: #059669;
+    border: 1px solid rgba(16, 185, 129, 0.15);
+  }
+
+  // Constraint tag (max chars, etc.)
+  &.tagConstraint {
+    background-color: rgba(245, 158, 11, 0.08);
+    color: #d97706;
+    border: 1px solid rgba(245, 158, 11, 0.15);
+  }
+}
+
+.editTemplateButton {
+  @include typography.Body-S;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid #316bff;
+  background-color: rgba(49, 107, 255, 0.05);
+  color: #316bff;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  font-size: 12px;
+  flex-shrink: 0;
+  position: relative;
+
+  &:hover {
+    background-color: rgba(49, 107, 255, 0.1);
+    border-color: #2563eb;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    border-color: theme.$Recepto-Grey-Light-400;
+    background-color: theme.$Recepto-Grey-Light-50;
+    color: theme.$Recepto-Grey-Light-600;
+
+    &:hover {
+      background-color: theme.$Recepto-Grey-Light-50;
+      border-color: theme.$Recepto-Grey-Light-400;
+    }
+  }
+}
+
+.editTemplateButtonBadge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: linear-gradient(135deg, #316bff 0%, #8b5cf6 100%);
+  color: theme.$Recepto-Base-White;
+  font-size: 8px;
+  font-weight: 600;
+  padding: 1px 4px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(49, 107, 255, 0.3);
+}
+
+.documentContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  gap: 1rem;
+}
+
+.templateSections {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+// Preview Section (Modern)
+.previewSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.previewSectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.previewSectionKey {
+  @include typography.Heading-Title-XS;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: theme.$Recepto-Grey-Light-600;
+  letter-spacing: 0.5px;
+}
+
+.previewSectionContent {
+  @include typography.Body-M;
+  font-size: 12px;
+  color: theme.$Recepto-Grey-Dark-700;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  padding: 0.75rem 1rem;
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  user-select: text;
+
+  // Make it look NOT like an input
+  &:focus {
+    outline: none;
+    border-color: theme.$Recepto-Grey-Light-200;
+    box-shadow: none;
+  }
+
+  table {
+    max-width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    font-family:
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      Helvetica,
+      Arial,
+      sans-serif;
+
+    th,
+    td {
+      padding: 4px 8px;
+      border: 1px solid #e5e7eb;
+    }
+
+    th {
+      background-color: #f8f9fa;
+      font-weight: 600;
+    }
+  }
+}
+
+.previewSectionComments {
+  margin-top: 0.25rem;
+}
+
+.commentsInfoWrapper {
+  @include typography.Body-XS;
+  font-size: 10px;
+  color: theme.$Recepto-Grey-Light-600;
+  font-weight: 500;
+  padding: 0.25rem 0.5rem;
+  background-color: theme.$Recepto-Grey-Light-50;
+  border-radius: 0.25rem;
+  border-left: 2px solid theme.$Recepto-Grey-Light-400;
+  line-height: 1.4;
+}
+
+.clickableVariableWrapper {
+  display: inline;
+  position: relative;
+}
+
+.clickableVariable {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  margin: 0 2px;
+  background-color: rgba(49, 107, 255, 0.08);
+  color: #316bff;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  border: 1px solid rgba(49, 107, 255, 0.15);
+  font-size: 0.9em;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  &Icon {
+    flex-shrink: 0;
+    color: inherit;
+  }
+
+  &Nudge {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    margin-bottom: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 6px;
+    font-size: 9px;
+    font-weight: 600;
+    color: theme.$Recepto-Grey-Dark-900;
+    background-color: theme.$Recepto-Base-White;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+    border-radius: 4px 4px 0 0;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-50%) translateY(4px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  &NudgeIcon {
+    flex-shrink: 0;
+    color: theme.$Recepto-Grey-Dark-600;
+  }
+
+  &:hover &Nudge {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  &:hover {
+    background-color: rgba(49, 107, 255, 0.15);
+    border-color: #316bff;
+  }
+
+  // Selected state - when variable is being configured in right panel
+  &.clickableVariableSelected {
+    box-shadow: 0 0 0 2px theme.$Recepto-Brand-500;
+    border-color: theme.$Recepto-Brand-500;
+    background-color: rgba(49, 107, 255, 0.12);
+    z-index: 1;
+  }
+
+  // Same color variants as .variableBlock (by variable name)
+  &.variableBlockOpening {
+    background-color: #e8f5e9;
+    border-color: #c8e6c9;
+    color: #2e7d32;
+
+    &:hover {
+      background-color: #c8e6c9;
+      border-color: #a5d6a7;
+    }
+  }
+
+  &.variableBlockBody {
+    background-color: #e3f2fd;
+    border-color: #bbdefb;
+    color: #1976d2;
+
+    &:hover {
+      background-color: #bbdefb;
+      border-color: #90caf9;
+    }
+  }
+
+  &.variableBlockAction {
+    background-color: #f3e5f5;
+    border-color: #e1bee7;
+    color: #7b1fa2;
+
+    &:hover {
+      background-color: #e1bee7;
+      border-color: #ce93d8;
+    }
+  }
+
+  &.variableBlockHighlight {
+    background-color: #fff3e0;
+    border-color: #ffe0b2;
+    color: #e65100;
+
+    &:hover {
+      background-color: #ffe0b2;
+      border-color: #ffcc80;
+    }
+  }
+
+  &.variableBlockEnding {
+    background-color: #e0f2f1;
+    border-color: #b2dfdb;
+    color: #00695c;
+
+    &:hover {
+      background-color: #b2dfdb;
+      border-color: #80cbc4;
+    }
+  }
+}
+
+.promptSection {
+  padding: 0.75rem 1rem;
+  background-color: #f8f9fa;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  max-height: 140px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+
+  &:hover {
+    background-color: theme.$Recepto-Brand-25;
+    border-color: theme.$Recepto-Brand-200;
+    // box-shadow: 0 4px 12px rgba(49, 107, 255, 0.08);
+  }
+
+  &.promptSectionExpanded {
+    max-height: none;
+  }
+}
+
+.promptSectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  flex-shrink: 0;
+}
+
+.promptIcon {
+  color: #316bff;
+}
+
+.promptSectionTitle {
+  @include typography.Heading-Title-XS;
+  font-size: 12px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-700;
+  margin: 0;
+}
+
+.promptSectionContent {
+  @include typography.Body-XS;
+  color: theme.$Recepto-Grey-Dark-500;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+
+  &Text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+
+  &TextExpanded {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    overflow: visible;
+  }
+}
+
+.promptSectionSeeMore {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  font-size: 11px;
+  font-weight: 600;
+  color: #316bff;
+}
+
+// Edit Panel - Advanced Settings (Minimal & Sleek) - 50/50 split, same size as template document
+.editPanel {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: theme.$Recepto-Base-White;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  align-self: stretch;
+
+  @media (max-width: 900px) {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    height: 360px;
+    max-height: 50vh;
+    align-self: stretch;
+  }
+}
+
+.closePanelButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: theme.$Recepto-Grey-Light-500;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+    color: theme.$Recepto-Grey-Dark-700;
+    transform: scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.editPanelContent {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: theme.$Recepto-Base-White;
+  overflow: hidden;
+}
+
+.editPanelEmptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  padding: 1rem 1.25rem;
+  text-align: center;
+  background-color: theme.$Recepto-Base-White;
+
+  svg {
+    color: theme.$Recepto-Grey-Light-400;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+  }
+
+  @media (max-width: 900px) {
+    padding: 1rem 1.25rem;
+    min-height: 200px;
+
+    svg {
+      width: 36px;
+      height: 36px;
+      margin-bottom: 0.75rem;
+    }
+  }
+}
+
+.emptyStateTitle {
+  @include typography.Heading-Title-XS;
+  font-size: 14px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-700;
+  margin: 0 0 0.5rem 0;
+  position: relative;
+  z-index: 1;
+  letter-spacing: -0.01em;
+}
+
+.emptyStateDescription {
+  @include typography.Body-M;
+  font-size: 12px;
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0;
+  line-height: 1.6;
+  max-width: 260px;
+  position: relative;
+  z-index: 1;
+}
+
+// Enhanced Edit Sections
+.editPromptSection,
+.editVariableSection {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  gap: 0;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.editPromptSection,
+.editFormatSection,
+.commentSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fullEmailOverrideSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.editLabel {
+  @include typography.Heading-Title-XS;
+  font-size: 12px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  letter-spacing: -0.01em;
+}
+
+.editDescription {
+  @include typography.Body-S;
+  font-size: 11px;
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0.25rem 0 0;
+  line-height: 1.5;
+}
+
+.editVariableHeaderRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex-shrink: 0;
+  background-color: theme.$Recepto-Base-White;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+}
+
+.editVariableHeaderSticky {
+  padding: 1rem 1.25rem;
+  background-color: theme.$Recepto-Base-White;
+  flex-shrink: 0;
+}
+
+.editVariableHeaderTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.editVariableHeaderTitle {
+  @include typography.Heading-Title-XS;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 13px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-700;
+  min-width: 0;
+  flex: 1;
+}
+
+.editVariableHeaderTitleText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editVariableInfoBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  margin: 1rem 1.25rem;
+  background-color: theme.$Recepto-Grey-Light-50;
+  border-radius: 0.5rem;
+  flex-shrink: 0;
+}
+
+.editVariableInfoBannerIcon {
+  color: theme.$Recepto-Grey-Light-500;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.editVariableInfoBannerText {
+  @include typography.Body-S;
+  font-size: 11px;
+  color: theme.$Recepto-Grey-Light-600;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.editVariableHeaderIcon {
+  color: theme.$Recepto-Grey-Light-600;
+  flex-shrink: 0;
+}
+
+.editVariableCloseButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  background-color: theme.$Recepto-Grey-Light-100;
+  color: theme.$Recepto-Grey-Light-600;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-200;
+    color: theme.$Recepto-Grey-Dark-700;
+  }
+}
+
+.editVariableName {
+  @include typography.Heading-Title-XS;
+  font-size: 14px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-700;
+  line-height: 1.3;
+  padding: 0.75rem 1.25rem 0.5rem;
+}
+
+.editVariableScrollArea {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: theme.$Recepto-Grey-Light-300;
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: theme.$Recepto-Grey-Light-400;
+  }
+}
+
+.editVariableTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.editVariableSource {
+  @include typography.Tag-M;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 10px;
+  text-transform: capitalize;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 1rem;
+  white-space: nowrap;
+
+  svg {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+  }
+
+  // LLM Generated source
+  &.sourceLlm {
+    background-color: rgba(139, 92, 246, 0.1);
+    color: #7c3aed;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+  }
+
+  // Campaign source
+  &.sourceCampaign {
+    background-color: rgba(49, 107, 255, 0.08);
+    color: #316bff;
+    border: 1px solid rgba(49, 107, 255, 0.15);
+  }
+
+  // Drip variable source
+  &.sourceDrip {
+    background-color: rgba(16, 185, 129, 0.08);
+    color: #059669;
+    border: 1px solid rgba(16, 185, 129, 0.15);
+  }
+
+  // Static source
+  &.sourceStatic {
+    background-color: theme.$Recepto-Grey-Light-50;
+    color: theme.$Recepto-Grey-Light-600;
+    border: 1px solid theme.$Recepto-Grey-Light-200;
+  }
+}
+
+.editField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.editFieldHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.editFieldLabel {
+  @include typography.Body-M;
+  font-size: 11px;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-600;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+// Enhanced Input Fields (Minimal)
+.editInput {
+  @include typography.Body-M;
+  font-size: 12px;
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 0.375rem;
+  background-color: #ffffff;
+  color: theme.$Recepto-Grey-Dark-700;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: theme.$Recepto-Grey-Light-300;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: #316bff;
+    background-color: #ffffff;
+  }
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-400;
+  }
+}
+
+.editTextarea {
+  @include typography.Body-M;
+  font-size: 11px;
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 0.375rem;
+  background-color: #ffffff;
+  color: theme.$Recepto-Grey-Dark-700;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  resize: vertical;
+  min-height: 120px;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: theme.$Recepto-Grey-Light-300;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: #316bff;
+    background-color: #ffffff;
+  }
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-400;
+  }
+}
+
+.editHint {
+  @include typography.Body-S;
+  font-size: 11px;
+  color: theme.$Recepto-Grey-Light-500;
+  font-style: normal;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  background-color: theme.$Recepto-Grey-Light-50;
+  border-radius: 0.5rem;
+  border-left: 3px solid #316bff;
+}
+
+.requiredStar {
+  color: #ef4444;
+  margin-left: 0.25rem;
+  font-weight: 600;
+}
+
+// Enhanced Add Example Button (Minimal)
+.addExampleButton {
+  @include typography.Body-S;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px dashed theme.$Recepto-Grey-Light-300;
+  background-color: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Dark-600;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  font-size: 11px;
+  width: 100%;
+
+  &:hover {
+    border-color: #316bff;
+    border-style: solid;
+    color: #316bff;
+    background-color: rgba(49, 107, 255, 0.02);
+  }
+}
+
+.editVariableFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid theme.$Recepto-Grey-Light-200;
+  background-color: theme.$Recepto-Base-White;
+  flex-shrink: 0;
+}
+
+.editVariableCancelButton {
+  @include typography.Body-S;
+  padding: 0.5rem 1rem;
+  background-color: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Dark-600;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-400;
+  }
+}
+
+.editVariableSaveButton {
+  @include typography.Body-S;
+  padding: 0.5rem 1rem;
+  background-color: #1a1a1a;
+  color: theme.$Recepto-Base-White;
+  border: none;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #333;
+  }
+}
+
+.readOnlyBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  background: #f3f4f6;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #6b7280;
+  margin-left: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.readOnlyPrompt {
+  padding: 16px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4b5563;
+  white-space: pre-wrap;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.variableSaveSection {
+  margin-top: 20px;
+  padding-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -24px;
+    right: -24px;
+    height: 1px;
+    background: #e5e7eb;
+  }
+}
+
+.cancelVariableButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  background: transparent;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #f3f4f6;
+    color: #374151;
+    border-color: #d1d5db;
+  }
+}
+
+.saveVariableButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #1a1a1a;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #333333;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+    stroke-width: 2;
+  }
+}
+
+.editExamplesList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin-top: 0.5rem;
+}
+
+.editExampleItem {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem;
+  background-color: theme.$Recepto-Grey-Light-50;
+  border-radius: 0.375rem;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: theme.$Recepto-Base-White;
+    border-color: theme.$Recepto-Grey-Light-300;
+  }
+}
+
+.editExampleInput {
+  @include typography.Body-M;
+  font-size: 11px;
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  border-radius: 0.375rem;
+  background-color: #ffffff;
+  color: theme.$Recepto-Grey-Dark-700;
+  transition: border-color 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: #316bff;
+  }
+
+  &::placeholder {
+    color: theme.$Recepto-Grey-Light-400;
+  }
+}
+
+.removeExampleButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  background-color: #ffffff;
+  color: theme.$Recepto-Grey-Light-500;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: #fef2f2;
+    border-color: #fca5a5;
+    color: #ef4444;
+    transform: scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.commentHint {
+  padding: 0.75rem 1rem;
+  background-color: rgba(49, 107, 255, 0.04);
+  border: 1px solid rgba(49, 107, 255, 0.1);
+  border-radius: 0.375rem;
+  border-left: 3px solid #316bff;
+}
+
+.modifiedBadge {
+  @include typography.Body-S;
+  font-size: 11px;
+  color: #316bff;
+  font-weight: 500;
+  padding: 0.125rem 0.375rem;
+  background-color: rgba(49, 107, 255, 0.08);
+  border-radius: 0.25rem;
+  margin-left: 0.5rem;
+}
+
+// Review Content - Email Draft Preview
+.reviewContent {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: visible;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  background: #fafafa;
+  min-height: 100%;
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+  gap: 1rem;
+}
+
+.previewInfoSection {
+  width: 100%;
+  max-width: 700px;
+  margin-bottom: 0.5rem;
+}
+
+.previewInfoContent {
+  padding: 0.875rem 1rem;
+  background-color: rgba(49, 107, 255, 0.05);
+  border: 1px solid rgba(49, 107, 255, 0.15);
+  border-radius: 0.5rem;
+  border-left: 3px solid #316bff;
+}
+
+.previewInfoText {
+  @include typography.Body-M;
+  font-size: 12px;
+  color: theme.$Recepto-Grey-Dark-700;
+  margin: 0;
+  line-height: 1.5;
+
+  strong {
+    font-weight: 600;
+    color: theme.$Recepto-Grey-Dark-700;
+  }
+}
+
+.emailDraftPreview {
+  width: 100%;
+  min-width: 0;
+  max-width: 40rem;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.03);
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+.windowControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.windowControl {
+  color: #c4c4c4;
+  cursor: pointer;
+  transition: color 0.15s ease;
+  stroke-width: 1.5;
+  padding: 4px;
+  border-radius: 4px;
+
+  &:hover {
+    color: #757575;
+    background: rgba(0, 0, 0, 0.04);
+  }
+}
+
+.emailHeader {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  gap: 0;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fafbfc;
+  overflow: visible;
+  position: relative;
+  z-index: 10;
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.emailHeaderTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.emailSubjectWrapper {
+  padding: 12px 16px;
+}
+
+.previewBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  background: #f3f4f6;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
+
+  svg {
+    color: #9ca3af;
+  }
+}
+
+.emailField {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid #f5f5f5;
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+}
+
+.emailFieldContent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.emailLabel {
+  font-size: 14px;
+  color: #9e9e9e;
+  font-weight: 400;
+  min-width: 40px;
+  letter-spacing: -0.01em;
+}
+
+.emailAvatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.emailSender {
+  font-size: 14px;
+  font-weight: 500;
+  color: #212121;
+  letter-spacing: -0.01em;
+}
+
+.emailSenderDropdown {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+
+  svg {
+    color: #bdbdbd;
+  }
+}
+
+.emailHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.emailHeaderAction {
+  font-size: 13px;
+  font-weight: 500;
+  color: #9e9e9e;
+  cursor: pointer;
+  letter-spacing: -0.01em;
+
+  &:hover {
+    color: #616161;
+  }
+}
+
+.emailSubjectRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem 0.75rem;
+  border-bottom: none;
+  overflow: visible;
+  position: relative;
+}
+
+.emailSubjectLabel {
+  @include typography.Body-S($font-size: 12px, $font-weight: 500);
+  color: theme.$Recepto-Grey-Light-600;
+  flex-shrink: 0;
+}
+
+.emailSubject {
+  @include typography.Body-M($font-size: 13px, $font-weight: 500, $line-height: 140%);
+  color: theme.$Recepto-Grey-Dark-800;
+  flex: 1;
+  letter-spacing: -0.01em;
+  overflow: visible;
+  position: relative;
+}
+
+.emailCharCount {
+  font-size: 12px;
+  color: #9e9e9e;
+}
+
+.previewHint {
+  font-size: 12px;
+  color: #9e9e9e;
+  font-style: italic;
+}
+
+@keyframes outlinePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+  }
+  50% {
+    box-shadow:
+      0 0 0 4px rgba(255, 255, 255, 0.9),
+      0 0 16px rgba(255, 255, 255, 0.5);
+  }
+}
+@keyframes generatePreviewButtonPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 2px 8px rgba(49, 107, 255, 0.25),
+      0 0 0 0 rgba(49, 107, 255, 0.4);
+  }
+  50% {
+    box-shadow:
+      0 2px 12px rgba(49, 107, 255, 0.4),
+      0 0 0 6px rgba(49, 107, 255, 0);
+  }
+}
+
+@keyframes generatePreviewButtonIconSparkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.18);
+  }
+}
+
+.generatePreviewButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 13px;
+  font-weight: 600;
+  color: theme.$Recepto-Base-White;
+  background: linear-gradient(135deg, #316bff 0%, #5b8def 100%);
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  animation: generatePreviewButtonPulse 4s ease-in-out infinite;
+
+  &:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #4a7fd9 100%);
+    box-shadow: 0 2px 12px rgba(49, 107, 255, 0.4);
+    animation: none;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &Icon {
+    display: inline-flex;
+    animation: generatePreviewButtonIconSparkle 2s ease-in-out infinite;
+  }
+}
+
+.emailBody {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 1rem 1.25rem;
+  color: theme.$Recepto-Grey-Dark-700;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.8;
+  overflow: visible;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  position: relative;
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  user-select: text;
+
+  // Override inline font-family from API content (e.g. Arial in tables) - use Inter everywhere
+  * {
+    font-family:
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      Helvetica,
+      Arial,
+      sans-serif !important;
+  }
+
+  &PreWrap {
+    white-space: pre-wrap;
+  }
+
+  p {
+    margin: 0 0 1rem 0;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  span + span {
+    margin-left: 0;
+  }
+
+  em {
+    font-style: italic;
+    background: linear-gradient(180deg, transparent 50%, #ffe082 50%);
+    padding: 0 2px;
+  }
+
+  table {
+    width: 100% !important;
+    max-width: none !important;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 1rem 0;
+    font-family:
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      Helvetica,
+      Arial,
+      sans-serif !important;
+
+    th,
+    td {
+      padding: 8px 12px;
+      border: 1px solid #e5e7eb;
+    }
+
+    th {
+      background-color: #f8f9fa;
+      font-weight: 600;
+    }
+  }
+
+  .variableBlock {
+    margin: 0 2px 2px 0;
+    display: inline-block;
+    max-width: 100%;
+    width: fit-content;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+}
+
+.emailBodyPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 48px 24px;
+  text-align: center;
+  color: #9e9e9e;
+
+  svg {
+    color: #bdbdbd;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 280px;
+    color: #757575;
+  }
+}
+
+.loadingBirdAnimation {
+  width: 240px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.loadingTextRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #757575;
+  }
+}
+
+.spinningIcon {
+  animation: spin 2s linear infinite;
+  color: #316bff !important;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// AI-generated email loading shimmer - mirrors generated preview structure
+// Sweeping highlight overlay (pseudo-element) for visible animation
+@keyframes emailShimmerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.emailShimmerBase {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.3) 30%,
+      rgba(255, 255, 255, 0.7) 50%,
+      rgba(255, 255, 255, 0.3) 70%,
+      transparent 100%
+    );
+    animation: emailShimmerSweep 1.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+// Subject shimmer - 1 line (green tint like subject_line variable)
+.emailShimmerSubject {
+  @extend .emailShimmerBase;
+  height: 22px;
+  min-width: 120px;
+  width: 60%;
+  border-radius: 4px;
+  background-color: #e8f5e9;
+}
+
+// Variable block shimmer - inline, compact size
+.emailShimmerVariableBlock {
+  @extend .emailShimmerBase;
+  height: 1.4em;
+  min-width: 10ch;
+  margin: 0 2px 2px 0;
+  border-radius: 4px;
+  display: inline-block;
+  vertical-align: middle;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Inline variable shimmer (e.g. first_name in "Hi {{first_name}},")
+.emailShimmerInlineVariable {
+  @extend .emailShimmerBase;
+  height: 1.2em;
+  min-width: 10ch;
+  border-radius: 4px;
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 2px;
+}
+
+// CTA variable - pill shape
+.emailShimmerCtaBlock {
+  @extend .emailShimmerBase;
+  height: 1.4em;
+  min-width: 12ch;
+  border-radius: 14px;
+  margin: 0 2px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+// Color variants - match variableBlock (Opening=green, Body=blue, Action=purple, Highlight=orange, Ending=teal)
+.emailShimmerVariableOpening {
+  background-color: #e8f5e9 !important;
+}
+
+.emailShimmerVariableBody {
+  background-color: #e3f2fd !important;
+}
+
+.emailShimmerVariableAction {
+  background-color: #f3e5f5 !important;
+}
+
+.emailShimmerVariableHighlight {
+  background-color: #fff3e0 !important;
+}
+
+.emailShimmerVariableEnding {
+  background-color: #e0f2f1 !important;
+}
+
+.emailShimmerBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  p {
+    margin: 0 0 16px 0;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.emailGreeting {
+  margin-bottom: 20px !important;
+}
+
+.emailVariable {
+  display: inline-block;
+  padding: 2px 10px;
+  background-color: #fff3e0;
+  color: #212121;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid #ffe0b2;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  vertical-align: baseline;
+  position: relative;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: #ffd54f;
+    border-color: #ffb300;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(255, 179, 0, 0.2);
+  }
+
+  &.variableGrey {
+    background-color: #f5f5f5;
+    border: 1px solid #e0e0e0;
+    color: #616161;
+
+    &:hover {
+      background-color: #e0e0e0;
+      border-color: #bdbdbd;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+.variableBlock {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  width: fit-content;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 2px 2px 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  font-weight: 500;
+  vertical-align: baseline;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  & > span {
+    font-family: inherit;
+  }
+
+  table {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 4px 0;
+  }
+
+  // Opening type - Green
+  &.variableBlockOpening {
+    background-color: #e8f5e9;
+    border-color: #c8e6c9;
+    color: theme.$Recepto-Grey-Dark-800;
+
+    &:hover {
+      background-color: #c8e6c9;
+      border-color: #a5d6a7;
+    }
+  }
+
+  // Body type - Blue
+  &.variableBlockBody {
+    background-color: #e3f2fd;
+    border-color: #bbdefb;
+    color: theme.$Recepto-Grey-Dark-800;
+
+    &:hover {
+      background-color: #bbdefb;
+      border-color: #90caf9;
+    }
+  }
+
+  // Action type - Purple
+  &.variableBlockAction {
+    background-color: #f3e5f5;
+    border-color: #e1bee7;
+    color: theme.$Recepto-Grey-Dark-800;
+
+    &:hover {
+      background-color: #e1bee7;
+      border-color: #ce93d8;
+    }
+  }
+
+  // Highlight type - Orange
+  &.variableBlockHighlight {
+    background-color: #fff3e0;
+    border-color: #ffe0b2;
+    color: theme.$Recepto-Grey-Dark-800;
+
+    &:hover {
+      background-color: #ffe0b2;
+      border-color: #ffcc80;
+    }
+  }
+
+  // Ending type - Teal
+  &.variableBlockEnding {
+    background-color: #e0f2f1;
+    border-color: #b2dfdb;
+    color: theme.$Recepto-Grey-Dark-800;
+
+    &:hover {
+      background-color: #b2dfdb;
+      border-color: #80cbc4;
+    }
+  }
+
+  // With comments - Yellow
+  &.variableBlockWithComments {
+    background-color: #fff9c4;
+    border-color: #ffe082;
+    color: #f57f17;
+
+    &:hover {
+      background-color: #fff59d;
+      border-color: #ffd54f;
+    }
+  }
+}
+
+.variableTooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  color: #212121;
+  font-size: 11px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  letter-spacing: -0.01em;
+  z-index: 10000;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 160px;
+  max-width: 220px;
+  white-space: normal;
+  word-wrap: break-word;
+
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-bottom-color: #ffffff;
+  }
+}
+
+.tooltipVariableName {
+  font-weight: 600;
+  color: #212121;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.tooltipClickHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 1rem;
+  padding: 0.5rem 0.75rem;
+  margin-left: -0.25rem;
+  margin-right: -0.25rem;
+  color: theme.$Recepto-Brand-600;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+  border: 1px dashed theme.$Recepto-Brand-200;
+  background: linear-gradient(135deg, rgba(49, 107, 255, 0.08) 0%, rgba(49, 107, 255, 0.03) 100%);
+
+  &:hover {
+    background: linear-gradient(135deg, rgba(49, 107, 255, 0.12) 0%, rgba(49, 107, 255, 0.06) 100%);
+    border-style: solid;
+    border-color: theme.$Recepto-Brand-300;
+  }
+}
+
+.tooltipClickHintIcon {
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.tooltipType {
+  font-weight: 400;
+  color: #757575;
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+.tooltipComments {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.tooltipCommentsTitle {
+  font-weight: 600;
+  color: #212121;
+  font-size: 10px;
+  margin-bottom: 3px;
+}
+
+.tooltipCommentItem {
+  font-weight: 400;
+  color: #424242;
+  font-size: 10px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.tooltipReplyCount {
+  font-weight: 400;
+  color: #757575;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+// Comment Input Tooltip
+.commentInputTooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  z-index: 10001;
+  min-width: 240px;
+  max-width: 320px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  will-change: opacity, transform;
+
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-bottom-color: #ffffff;
+  }
+}
+
+.commentInputHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.commentInputTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: #212121;
+  letter-spacing: -0.01em;
+}
+
+.commentInputField {
+  width: 100%;
+  min-height: 72px;
+  padding: 8px 10px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  line-height: 1.5;
+  color: #212121;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease;
+  letter-spacing: -0.01em;
+  resize: vertical;
+
+  &:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+  }
+
+  &::placeholder {
+    color: #9e9e9e;
+  }
+}
+
+.commentInputActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.commentInputSave {
+  padding: 6px 16px;
+  background: #1976d2;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  letter-spacing: -0.01em;
+
+  &:hover {
+    background: #1565c0;
+  }
+
+  &:active {
+    background: #0d47a1;
+  }
+}
+
+.commentInputCancel {
+  padding: 6px 16px;
+  background: #f5f5f5;
+  color: #616161;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  letter-spacing: -0.01em;
+
+  &:hover {
+    background: #e0e0e0;
+  }
+
+  &:active {
+    background: #bdbdbd;
+  }
+}
+
+.emailSelectedText {
+  background-color: #bbdefb;
+  padding: 1px 0;
+  position: relative;
+  display: inline;
+}
+
+.emailFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-top: 1px solid #e5e7eb;
+  border-radius: 0 0 0.5rem 0.5rem;
+  position: relative;
+  margin-top: auto;
+  background: #fafbfc;
+}
+
+.footerLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.footerRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.regeneratePreviewButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 12px;
+  font-weight: 600;
+  color: #316bff;
+  background-color: rgba(49, 107, 255, 0.08);
+  border: 1px solid rgba(49, 107, 255, 0.25);
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: rgba(49, 107, 255, 0.12);
+    border-color: #316bff;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &IconSpinning {
+    animation: spin 1s linear infinite;
+  }
+}
+
+.footerCenter {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #f5f5f5;
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.footerCenterBtn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #757575;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+
+  &:hover {
+    color: #424242;
+    background: #ffffff;
+  }
+}
+
+.sendButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a1a;
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  letter-spacing: -0.01em;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background: #333333;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.sendButtonText {
+  display: flex;
+  align-items: center;
+}
+
+// Comment Pin: sits on the right of the variable block, slightly overlapping. Shows current user avatar + feedback count.
+.commentPinContainer {
+  position: absolute;
+  top: 50%;
+  right: -6px;
+  left: auto;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 4px 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  z-index: 1000;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-50%) scale(1.05);
+  }
+}
+
+.commentPinAvatar {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.commentPinAvatarFallback {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.commentPinReplyCount {
+  font-size: 11px;
+  color: #757575;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+// Comment Thread Styles
+.commentThreadContainer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 360px;
+  max-height: 100%;
+  background: #ffffff;
+  border-left: 1px solid #e0e0e0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 16px rgba(0, 0, 0, 0.1);
+}
+
+.commentThreadInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 713px;
+}
+
+.commentThreadHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid #e0e0e0;
+  flex-shrink: 0;
+}
+
+.commentThreadHeaderLeft {
+  h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #212121;
+  }
+}
+
+.commentThreadHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.commentThreadCloseButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #757575;
+  transition: color 0.2s ease;
+  border-radius: 4px;
+
+  &:hover {
+    color: #212121;
+    background: #f5f5f5;
+  }
+}
+
+.commentThreadScrollContainer {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.commentThreadContent {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.commentThreadElement {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.commentThreadSubelement {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.commentThreadLeftJustified {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.commentThreadAvatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: rgb(242, 72, 34);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.commentThreadAuthorHandle {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #212121;
+}
+
+.commentThreadGrayLabel {
+  font-size: 12px;
+  color: #757575;
+}
+
+.commentThreadMessage {
+  margin-left: 32px;
+  margin-top: 4px;
+}
+
+.commentMessageText {
+  font-size: 13px;
+  color: #212121;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.commentThreadReplyComposer {
+  display: flex;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #e0e0e0;
+  margin-top: 8px;
+}
+
+.commentThreadReplyAuthorElement {
+  flex-shrink: 0;
+}
+
+.commentThreadInputSectionWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.commentThreadEditableTypeahead {
+  position: relative;
+}
+
+.commentThreadEditableInput {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #212121;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+
+  &:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+  }
+
+  &:empty::before {
+    content: attr(aria-placeholder);
+    color: #9e9e9e;
+  }
+}
+
+.commentThreadComposerActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.commentThreadSubmitButton {
+  background: #1976d2;
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: #1565c0;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Panel Footer (REVERTED TO ORIGINAL)
+.panelFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid theme.$Recepto-Grey-Light-200;
+  background-color: theme.$Recepto-Base-White;
+  flex-shrink: 0;
+}
+
+.panelFooterLeft {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.panelFooterRight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.backButton {
+  @include typography.Heading-Title-S;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  background-color: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Dark-700;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  font-size: 13px;
+
+  &:hover {
+    background-color: theme.$Recepto-Grey-Light-50;
+    border-color: theme.$Recepto-Grey-Light-400;
+  }
+}
+
+.continueButton {
+  @include typography.Heading-Title-S;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  background-color: #316bff;
+  color: theme.$Recepto-Base-White;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-weight: 600;
+  font-size: 13px;
+
+  &:hover:not(:disabled) {
+    background-color: #2563eb;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ... Keep other necessary styles ...
+
+.documentMeta {
+  display: none;
+} // Hiding old meta container
+.documentDescription {
+  display: none;
+} // Hiding old description

@@ -1,0 +1,47 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.mandateStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 500;
+
+  span {
+    @include typography.Tag-M;
+  }
+}
+
+.mandateId {
+  @include typography.Tag-M;
+  opacity: 0.8;
+  font-weight: 400 !important;
+}
+
+// Status variants
+.active {
+  background: theme.$Recepto-Success-100;
+  color: theme.$Recepto-Success-700;
+}
+
+.pending {
+  background: theme.$Recepto-Warning-100;
+  color: theme.$Recepto-Warning-700;
+}
+
+.failed {
+  background: theme.$Recepto-Error-100;
+  color: theme.$Recepto-Error-700;
+}
+
+.cancelled {
+  background: theme.$Recepto-Grey-Light-100;
+  color: theme.$Recepto-Grey-Light-700;
+}
+
+.expired {
+  background: theme.$Recepto-Warning-100;
+  color: theme.$Recepto-Warning-700;
+}

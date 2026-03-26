@@ -1,0 +1,40 @@
+@use "@theme" as theme;
+@use "@typography" as typography;
+
+.hoverToggle {
+  display: inline-block;
+  opacity: calc(var(--row-hover, 0) * 1);
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    .hoverToggleButton {
+      background-color: theme.$Recepto-Brand-100;
+      border-color: theme.$Recepto-Brand-300;
+    }
+  }
+}
+
+.hoverToggleButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  background-color: theme.$Recepto-Grey-Light-100;
+  border: 1px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hoverToggleIcon {
+  flex-shrink: 0;
+  color: theme.$Recepto-Grey-Dark-600;
+}
+
+.hoverToggleText {
+  @include typography.Tag-M;
+  font-weight: 600;
+  color: theme.$Recepto-Grey-Dark-600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}

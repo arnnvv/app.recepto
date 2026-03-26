@@ -1,0 +1,45 @@
+@mixin _body-style($font-size, $line-height, $font-weight, $letter-spacing) {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: $font-size;
+  font-weight: $font-weight;
+  line-height: $line-height;
+  letter-spacing: $letter-spacing;
+}
+
+// Canonical body scale
+@mixin Body-L($font-size: 14px, $line-height: 150%, $font-weight: 500, $letter-spacing: 0px) {
+  @include _body-style($font-size, $line-height, $font-weight, $letter-spacing);
+}
+
+@mixin Body-M($font-size: 13px, $line-height: 180%, $font-weight: 600, $letter-spacing: 0px) {
+  @include _body-style($font-size, $line-height, $font-weight, $letter-spacing);
+}
+
+@mixin Body-S($font-size: 12px, $line-height: 140%, $font-weight: 500, $letter-spacing: 0px) {
+  @include _body-style($font-size, $line-height, $font-weight, $letter-spacing);
+}
+
+@mixin Body-XS($font-size: 11px, $line-height: 140%, $font-weight: 600, $letter-spacing: 0px) {
+  @include _body-style($font-size, $line-height, $font-weight, $letter-spacing);
+}
+
+// Semantic variants
+@mixin Body-Label($font-size: 13px, $line-height: 140%, $font-weight: 600, $letter-spacing: 0px) {
+  @include _body-style($font-size, $line-height, $font-weight, $letter-spacing);
+}
+
+@mixin Body-Badge($font-size: 13px, $line-height: 110%, $font-weight: 700, $letter-spacing: 0px) {
+  @include _body-style($font-size, $line-height, $font-weight, $letter-spacing);
+}
+
+@mixin Body-Support($font-size: 12px, $line-height: 150%, $font-weight: 500, $letter-spacing: 0px) {
+  @include _body-style($font-size, $line-height, $font-weight, $letter-spacing);
+}
+
+@mixin Body-Overline($font-size: 11px, $line-height: 120%, $font-weight: 700, $letter-spacing: 0.05em) {
+  @include _body-style($font-size, $line-height, $font-weight, $letter-spacing);
+}
+
+@mixin Caption($font-size: 10px, $line-height: 140%, $font-weight: 500, $letter-spacing: 0px) {
+  @include _body-style($font-size, $line-height, $font-weight, $letter-spacing);
+}

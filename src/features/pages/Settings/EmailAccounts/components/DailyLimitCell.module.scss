@@ -1,0 +1,20 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.dailyLimitCell {
+  display: flex;
+  align-items: center;
+}
+
+.count {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-800;
+
+  &.nearLimit {
+    color: theme.$Recepto-Warning-700;
+  }
+
+  &.atLimit {
+    color: theme.$Recepto-Error-700;
+  }
+}

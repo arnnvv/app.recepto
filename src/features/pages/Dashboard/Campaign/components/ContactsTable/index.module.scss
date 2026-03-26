@@ -1,0 +1,226 @@
+@use "@theme" as theme;
+@use "@typography" as typography;
+
+.campaignAccountsContainerWrapper {
+  display: flex;
+  gap: 1rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.campaignAccountsContainer {
+  flex: 1;
+  width: 78%;
+  transition: width 0.8s ease-in-out;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow:
+    0px 7px 4px 0px rgba(0, 0, 0, 0.02),
+    0px 3px 3px 0px rgba(0, 0, 0, 0.03),
+    0px 1px 2px 0px rgba(0, 0, 0, 0.03),
+    0px 0px 0px 0px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+
+  .campaignAccountsHeader {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.75rem 1.25rem;
+    flex-shrink: 0;
+    &Title {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    &Actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    &SearchBar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid theme.$Recepto-Grey-Light-200;
+      border-radius: 0.5rem;
+      background-color: theme.$Recepto-Base-White;
+      min-width: 250px;
+      &Icon {
+        color: theme.$Recepto-Grey-Light-500;
+        flex-shrink: 0;
+      }
+      &Input {
+        flex: 1;
+        border: none;
+        outline: none;
+        @include typography.Body-S;
+        color: theme.$Recepto-Grey-Dark-700;
+        background: transparent;
+        &::placeholder {
+          color: theme.$Recepto-Grey-Light-500;
+        }
+      }
+      &Close {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.25rem;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        color: theme.$Recepto-Grey-Light-500;
+        transition: color 0.2s ease;
+        &:hover {
+          color: theme.$Recepto-Grey-Dark-700;
+        }
+      }
+    }
+    &FilterButton {
+      display: flex;
+      align-items: center;
+      transition: transform 0.2s ease-in-out;
+      cursor: pointer;
+      gap: 0.25rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      border: 1px solid theme.$Recepto-Grey-Light-200;
+
+      &Active {
+        border: 2px solid theme.$Recepto-Brand-300;
+      }
+
+      &Text {
+        @include typography.Body-XS($font-size: 12px, $font-weight: 700);
+        color: theme.$Recepto-Grey-Light-700;
+      }
+
+      &:hover {
+        background-color: theme.$Recepto-Grey-Light-100;
+      }
+    }
+  }
+}
+
+.emailCampaign {
+  @include typography.Body-S;
+  background-color: theme.$Recepto-Brand-100;
+  color: theme.$Recepto-Brand-700;
+  width: fit-content;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.generalContainer {
+  padding: 0rem 0.25rem;
+}
+
+.emptyState {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: theme.$Recepto-Base-White;
+  text-align: center;
+  min-height: 350px;
+  gap: 1.5rem;
+  border-top: 1px solid theme.$Recepto-Grey-Light-200;
+
+  &Icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  &Content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+
+    &Text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+
+      &Title {
+        @include typography.Heading-Title-L($font-weight: 700, $line-height: 100%);
+        color: theme.$Recepto-Grey-Light-700;
+        margin-bottom: 0.5rem;
+      }
+
+      &Subtitle {
+        @include typography.Body-M;
+        color: theme.$Recepto-Grey-Light-500;
+        max-width: 320px;
+        line-height: 1.5;
+      }
+    }
+  }
+
+  &PrimaryButton {
+    gap: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    border: 1px solid theme.$Recepto-Brand-300;
+    outline: none;
+    background-color: theme.$Recepto-Brand-500;
+    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+
+    &Icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    &Text {
+      @include typography.Sm-Bold($font-weight: 600);
+      color: theme.$Recepto-Base-White;
+    }
+
+    &:hover {
+      background-color: theme.$Recepto-Brand-600;
+    }
+  }
+}
+
+.campaignHeader {
+  display: flex;
+  gap: 0.5rem;
+  width: fit-content;
+  align-items: center;
+  height: 1rem;
+}
+// .select-checkbox-cell {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   height: 1rem !important;
+//   width: 100%;
+// }
+
+.campaignAccountsHeaderSelectedCount {
+  color: theme.$Recepto-Primary;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.4rem;
+  background-color: #f2f6ff;
+  border-radius: 8px;
+  font-weight: 600;
+  gap: 0.25rem;
+}
+
+.countryFlagTooltip {
+  @include typography.Tag-S;
+  color: theme.$Recepto-Grey-Light-600;
+  background-color: theme.$Recepto-Base-White;
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+}

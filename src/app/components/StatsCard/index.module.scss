@@ -1,0 +1,101 @@
+@use "@typography" as typography;
+@use "@theme" as theme;
+
+.statsCard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: 1px solid theme.$Recepto-Grey-Light-200;
+  background: theme.$Recepto-White;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  gap: 0.875rem;
+
+  &Header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: space-between;
+
+    &Icon {
+      width: 2.2rem;
+      height: 2.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.5rem;
+
+      svg {
+        color: theme.$Recepto-Brand-500;
+      }
+
+      &WithBackground {
+        background-color: theme.$Recepto-Brand-50;
+      }
+    }
+
+    &Title {
+      @include typography.Heading-Title-XS($line-height: 100%);
+      color: theme.$Recepto-Grey-Light-900;
+      flex: 1;
+    }
+
+    &RightIcon {
+      width: 2.2rem;
+      height: 2.2rem;
+      flex-shrink: 0;
+    }
+  }
+
+  &Footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    &Metric {
+      @include typography.Heading-Display-S;
+      color: rgb(52, 64, 84);
+    }
+
+    &TimeDifference {
+      @include typography.Body-M;
+      background-color: theme.$Recepto-Grey-Light-100;
+      color: theme.$Recepto-Grey-Light-700;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.5rem;
+    }
+
+    &WeeklyChange {
+      display: flex;
+      align-items: center;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.5rem;
+      gap: 0.2rem;
+
+      &Icon {
+        width: 1rem;
+        height: 1rem;
+      }
+
+      &Positive {
+        background-color: theme.$Recepto-Success-100;
+      }
+
+      &Negative {
+        background-color: theme.$Recepto-Error-100;
+      }
+
+      &Text {
+        @include typography.Body-M;
+      }
+
+      &TextPositive {
+        color: theme.$Recepto-Success-700;
+      }
+
+      &TextNegative {
+        color: theme.$Recepto-Error-700;
+      }
+    }
+  }
+}

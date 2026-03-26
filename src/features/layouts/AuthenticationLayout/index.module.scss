@@ -1,0 +1,78 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.authenticationLayoutLoading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 5rem;
+  height: auto;
+}
+
+.authenticationLayout {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+
+  &Left {
+    height: 100%;
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    @media (max-width: 1200px) {
+      width: 50%;
+    }
+
+    @media (max-width: 992px) {
+      width: 50%;
+    }
+
+    @media (max-width: 768px) {
+      width: 100%;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 100vw;
+        background: url("@assets/images/login-background-new.png") no-repeat center center;
+        background-size: cover;
+        filter: brightness(0.5) grayscale(20%); // Darker and slightly blurred
+        z-index: 0; // Behind the content
+      }
+
+      // Bring actual content above the background
+      > * {
+        position: relative;
+        z-index: 100;
+      }
+    }
+  }
+
+  &Right {
+    width: 60%;
+    height: 100%;
+    object-fit: cover;
+
+    @media (max-width: 1200px) {
+      width: 50%;
+    }
+
+    @media (max-width: 992px) {
+      width: 50%;
+    }
+
+    @media (max-width: 768px) {
+      width: 0%;
+    }
+  }
+}

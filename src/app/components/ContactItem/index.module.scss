@@ -1,0 +1,86 @@
+@use "@theme" as theme;
+
+.contactItem {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+  align-items: center;
+
+  &ContactItems {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    width: 100%;
+    align-items: center;
+  }
+
+  &ContactItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    background-color: #f9fafb;
+    padding: 0.7rem 1rem;
+    border-radius: 6px;
+
+    &VerifiedIcon {
+      display: inline-block;
+      vertical-align: middle;
+      width: 14px;
+      height: 14px;
+    }
+
+    &Label {
+      font-weight: 500;
+      color: theme.$Recepto-Grey-Light-500;
+      min-width: 60px;
+      margin-right: 0.5rem;
+    }
+
+    &Value {
+      color: theme.$Recepto-Grey-Light-600;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      word-break: break-word;
+
+      span {
+        width: fit-content;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: wrap;
+      }
+
+      &VerificationIcon {
+        margin-right: 0.25rem;
+        height: 0.9rem;
+        width: 0.9rem;
+      }
+    }
+
+    &Link {
+      color: theme.$Recepto-Primary;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &Modal {
+    &Followup {
+      &Header {
+        &Copy {
+          background-color: inherit;
+          border: none;
+          color: #757575;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+}

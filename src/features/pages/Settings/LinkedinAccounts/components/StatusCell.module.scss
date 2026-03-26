@@ -1,0 +1,20 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.statusPill {
+  @include typography.Tag-L;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+}
+
+.statusActive {
+  background: theme.$Recepto-Success-50;
+  color: theme.$Recepto-Success-700;
+}
+
+.statusInactive {
+  background: theme.$Recepto-Error-50;
+  color: theme.$Recepto-Error-700;
+}

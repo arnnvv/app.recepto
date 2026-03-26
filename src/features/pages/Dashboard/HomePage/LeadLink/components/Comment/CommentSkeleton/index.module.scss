@@ -1,0 +1,98 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.comment {
+  &Skeleton {
+    display: flex;
+    flex-direction: column;
+    padding: 0.875rem;
+    border-radius: 0.3rem;
+    background-color: theme.$Recepto-Brand-50;
+    border: 1px solid theme.$Recepto-Brand-200;
+    gap: 0.5rem;
+
+    &Text {
+      height: 1.25rem;
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 0.25rem;
+
+      &Short {
+        width: 60%;
+      }
+
+      &Medium {
+        width: 80%;
+      }
+
+      &Long {
+        width: 100%;
+      }
+    }
+
+    &Footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.25rem;
+
+      &User {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        &Avatar {
+          width: 1.5rem;
+          height: 1.5rem;
+          border-radius: 50%;
+          background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+          background-size: 200% 100%;
+          animation: shimmer 1.5s infinite;
+        }
+
+        &Name {
+          width: 5rem;
+          height: 0.875rem;
+          background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+          background-size: 200% 100%;
+          animation: shimmer 1.5s infinite;
+          border-radius: 0.25rem;
+        }
+      }
+
+      &Actions {
+        display: flex;
+        align-items: center;
+        gap: 0.875rem;
+
+        &Edit {
+          width: 5.5rem;
+          height: 0.875rem;
+          background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+          background-size: 200% 100%;
+          animation: shimmer 1.5s infinite;
+          border-radius: 0.25rem;
+        }
+
+        &Time {
+          width: 4rem;
+          height: 0.875rem;
+          background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+          background-size: 200% 100%;
+          animation: shimmer 1.5s infinite;
+          border-radius: 0.25rem;
+        }
+      }
+    }
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}

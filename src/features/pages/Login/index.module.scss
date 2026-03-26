@@ -1,0 +1,425 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+[class^="loginPage"] {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  font-family: "Plus Jakarta Sans";
+}
+
+.loginPage {
+  position: relative;
+
+  &Container {
+    display: flex;
+    flex-direction: column;
+    width: 500px;
+    padding: 2rem 2rem;
+    border-radius: 16px;
+    background-color: white;
+
+    &ReceptoIcon {
+      width: 8rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 1200px) {
+      max-width: 470px;
+    }
+
+    @media (max-width: 992px) {
+      max-width: 360px;
+    }
+    @media (max-width: 768px) {
+      max-width: none;
+      width: 65vw;
+    }
+    @media (max-width: 668px) {
+      width: 90vw;
+      max-width: none;
+    }
+    @media screen and (max-width: 567px) {
+      width: 90vw;
+    }
+  }
+
+  &Content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  &OptionsView,
+  &EmailView {
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.3s ease-in-out;
+    width: 100%;
+  }
+
+  &BackButton {
+    background: none;
+    border: none;
+    color: theme.$Recepto-Primary;
+    font-size: 1rem;
+    padding: 0.5rem 0;
+    cursor: pointer;
+    text-align: left;
+    width: fit-content;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &Header {
+    &Title {
+      color: #3c3c3c;
+      font-size: 2rem;
+      width: fit-content;
+      margin-top: 0.4rem;
+      margin-bottom: 0.2rem;
+      font-weight: 600;
+    }
+
+    &P {
+      color: theme.$Recepto-Grey-Light-400;
+      font-size: 1rem;
+      text-align: start;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: row;
+      justify-content: start;
+      flex-wrap: wrap;
+    }
+
+    &EmailHighlight {
+      color: theme.$Recepto-Primary;
+      font-weight: 700;
+      background-color: theme.$Recepto-Brand-50;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+    }
+  }
+
+  &Divider {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 1.5rem 0;
+
+    span {
+      padding: 0 1rem;
+      color: #6b7280;
+      font-size: 0.875rem;
+      white-space: nowrap;
+    }
+
+    &::before,
+    &::after {
+      content: "";
+      flex-grow: 1;
+      height: 1px;
+      background-color: #e5e7eb;
+    }
+  }
+
+  &LoginOptions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+
+    .bookACall {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      border-radius: 8px;
+      border: 1px solid theme.$Recepto-Brand-500;
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      line-height: 20px;
+      letter-spacing: -0.6%;
+      transition: all 0.2s ease-in-out;
+
+      &:hover {
+        background-color: theme.$Recepto-Brand-50;
+      }
+    }
+  }
+
+  &Signup {
+    display: flex;
+    border: 1px solid theme.$Recepto-Primary;
+    color: theme.$Recepto-Primary;
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 1rem;
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      background-color: theme.$Recepto-Hover;
+    }
+  }
+
+  &CreateAccount {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 0.4rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    color: theme.$Recepto-Grey-Light-700;
+
+    a {
+      color: theme.$Recepto-Brand-500;
+      font-weight: 500;
+    }
+
+    &::before,
+    &::after {
+      content: "";
+      flex-grow: 1;
+      height: 2px;
+      margin: auto 0;
+      background-color: #a9bdf2;
+      opacity: 0.8;
+    }
+  }
+
+  &Google,
+  &EmailOption {
+    display: flex;
+    background-color: theme.$Ripple-White;
+    border: 1px solid #d0d1d2;
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      background-color: theme.$Recepto-Hover;
+    }
+
+    &Image {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    &Avatar {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid #e5e7eb;
+    }
+
+    &TextBlock {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.15rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    &TextPrimary {
+      font-family: "Plus Jakarta Sans";
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.2;
+    }
+
+    &TextSecondary {
+      font-family: "Plus Jakarta Sans";
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #6b7280;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    &Chevron {
+      flex-shrink: 0;
+      color: #9ca3af;
+    }
+
+    &Text {
+      font-family: "Plus Jakarta Sans";
+      font-size: 1rem;
+      color: #1e293b !important;
+    }
+  }
+
+  &GooglePersonalized {
+    justify-content: flex-start;
+    padding-left: 1rem;
+    gap: 1rem;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+
+    .loginPageGoogleImage {
+      margin-left: auto;
+    }
+  }
+
+  &Email {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: start;
+    margin-top: 1rem;
+
+    &Forgot {
+      color: #3c3c3c;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    &Field {
+      display: flex;
+      flex-flow: column nowrap;
+      justify-content: start;
+      align-items: stretch;
+      gap: 0.3rem;
+      margin-bottom: 0.6rem;
+
+      &Email {
+        position: relative;
+        width: 100%;
+
+        img {
+          position: absolute;
+          right: 1.6rem;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 1rem;
+          height: 1rem;
+        }
+      }
+
+      &Password {
+        position: relative;
+        width: 100%;
+
+        button {
+          background-color: inherit;
+          border: none;
+          cursor: pointer;
+          text-decoration: underline;
+          font-size: 0.7rem;
+          position: absolute;
+          right: 1rem;
+          top: 50%;
+          transform: translateY(-50%);
+        }
+      }
+
+      &Input {
+        padding: 0.7rem 1rem;
+        border: 2px solid #d0d1d2;
+        border-radius: 8px;
+        font-size: 1rem;
+        width: 100%;
+
+        &:focus {
+          outline: none;
+          border: 2.5px solid theme.$Recepto-Primary;
+        }
+      }
+    }
+
+    &Footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin-top: 1rem;
+      margin-bottom: 0.25rem;
+
+      a {
+        color: #888888;
+        text-align: right;
+      }
+    }
+
+    &Remember {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: "Plus Jakarta Sans";
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #3c3c3c;
+    }
+
+    &Signin {
+      background-color: theme.$Recepto-Primary;
+      color: white;
+      border: none;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-top: 0.8rem;
+      font-family: "Plus Jakarta Sans";
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 0.8rem;
+      transition: all 0.2s ease-in-out;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+}
+
+.bookACall {
+  &Icon {
+    // Add any specific icon styles here if needed
+  }
+
+  &Text {
+    // Add any specific text styles here if needed
+  }
+}
+
+.disabled {
+  // Add any specific disabled state styles here if needed
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

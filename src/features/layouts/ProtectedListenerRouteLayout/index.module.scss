@@ -1,0 +1,20 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.mobileBanner {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.protectedListenerLoading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 5rem;
+  height: auto;
+}

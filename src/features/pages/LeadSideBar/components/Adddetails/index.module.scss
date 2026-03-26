@@ -1,0 +1,117 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.addDetailsContainer {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  border-radius: 16px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid #eaf0ff;
+
+  .wrongCompanyDetailsButton {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+
+    .button {
+      background: #f0f0f0;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #353535;
+      font-family: "Plus Jakarta Sans", sans-serif;
+
+      &:hover {
+        background: #eaf0ff;
+        cursor: pointer;
+      }
+    }
+  }
+
+  .formGroup {
+    position: relative;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+
+    .container {
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      padding-right: 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d1d1;
+      position: relative;
+
+      .icon {
+        width: 16px;
+        height: 16px;
+      }
+
+      .input {
+        font-size: 14px;
+        color: #353535;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 500;
+        width: 100%;
+        border: none;
+      }
+
+      &.fundingContainer {
+        left: -10px;
+      }
+    }
+
+    label {
+      font-size: 0.875rem;
+      color: #11263c;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 500;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    input,
+    textarea {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 14px;
+      outline: none;
+      font-size: 14px;
+      color: #353535;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 500;
+      border: 1px solid #d1d1d1;
+      resize: none;
+
+      &:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 1000px white inset !important;
+        box-shadow: 0 0 0 1000px white inset !important;
+        -webkit-text-fill-color: #353535 !important;
+      }
+    }
+
+    textarea {
+      min-height: 70px;
+      max-width: 100%;
+    }
+  }
+
+  .rowGroup {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+
+    .formGroup {
+      flex: 1;
+      width: 30%;
+    }
+  }
+}

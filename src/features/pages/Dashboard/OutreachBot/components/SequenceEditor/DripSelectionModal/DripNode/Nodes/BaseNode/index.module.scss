@@ -1,0 +1,67 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+@keyframes baseNodeRevealKeyframes {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.baseNodeReveal {
+  animation: baseNodeRevealKeyframes 0.22s ease-out backwards;
+}
+
+.baseNode {
+  position: relative;
+  background-color: theme.$Recepto-Base-White;
+  color: theme.$Recepto-Grey-Dark-700;
+  border-radius: 0.375rem;
+  // border: 1px solid theme.$Recepto-Grey-Light-300;
+  transition: all 0.2s ease;
+
+  // Selected state when parent .react-flow__node has .selected class
+  :global(.react-flow__node.selected) & {
+    border-color: theme.$Recepto-Grey-Light-400;
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+}
+
+.baseNodeHeader {
+  margin: 0 0 -0.25rem 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.baseNodeHeaderTitle {
+  user-select: none;
+  flex: 1;
+  @include typography.Heading-Title-S($font-weight: 600);
+  color: theme.$Recepto-Grey-Dark-700;
+}
+
+.baseNodeContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+
+.baseNodeFooter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  border-top: 1px solid theme.$Recepto-Grey-Light-300;
+  padding: 0.5rem 0.75rem 0.75rem 0.75rem;
+}

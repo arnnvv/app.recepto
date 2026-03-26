@@ -1,0 +1,369 @@
+@use "@theme" as theme;
+
+@keyframes pulse {
+  0% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+
+.ctaContactDetails {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 1rem 1rem;
+
+  &Body {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 1rem 1rem;
+  }
+
+  &ContactInfo {
+    width: 100%;
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    &ProfileItem {
+      align-items: center;
+      width: 100%;
+
+      &Header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        margin-bottom: 0.5rem;
+      }
+
+      &ContentTitle {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #8e97ab;
+      }
+    }
+  }
+
+  &Modal {
+    &Options {
+      display: flex;
+      border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+      width: 100%;
+
+      &Item {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        cursor: pointer;
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        transition: all 0.3s ease-in-out;
+
+        &Active {
+          background-color: #e4f0ff;
+        }
+
+        img {
+          width: 26px;
+          height: 26px;
+          border-radius: 50%;
+          margin-right: 0.5rem;
+        }
+
+        &Info {
+          display: flex;
+          flex-direction: column;
+          max-width: 150px;
+
+          .name {
+            font-size: 1rem;
+            font-weight: 500;
+            color: theme.$Recepto-Primary;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+
+          .role {
+            font-size: 0.875rem;
+            font-weight: 400;
+            color: theme.$Recepto-Grey-Light-400;
+            max-width: 100px;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+          }
+        }
+      }
+    }
+
+    &Body {
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem 1rem 1rem;
+
+      &Profile {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.8rem;
+        width: 100%;
+
+        &Recommended {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background-color: #edfff2;
+          border-radius: 14px;
+
+          &Text {
+            font-size: 12px;
+            font-weight: 600;
+            color: #05b37c;
+          }
+        }
+
+        &Linkedin {
+          background-color: white;
+          padding: 0.25rem 0.75rem;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 0.5rem;
+          border: 1px solid #d0d5dd;
+          border-radius: 8px;
+          transition: all 0.3s ease-in-out;
+          cursor: pointer;
+
+          &:hover {
+            background-color: #f9fafb;
+          }
+
+          img {
+            width: 1.5rem;
+            height: 1.5rem;
+          }
+        }
+
+        &Container {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+        }
+
+        &Image {
+          width: 2.5rem;
+          height: 2.5rem;
+          border-radius: 50%;
+        }
+
+        &Info {
+          display: flex;
+          flex-direction: column;
+
+          .name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: theme.$Recepto-Grey-Light-600;
+          }
+
+          .role {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: theme.$Recepto-Grey-Light-400;
+            max-width: 300px;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+          }
+        }
+      }
+    }
+
+    &Followup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #d0d5dd;
+      border-radius: 8px;
+      width: 100%;
+      margin-top: 1rem;
+
+      &Header {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.3rem 1rem;
+
+        &Title {
+          font-size: 0.8rem;
+          font-weight: 500;
+          color: theme.$Recepto-Primary;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 0.5rem;
+        }
+
+        &Copy {
+          background-color: white;
+          border: none;
+          color: #757575;
+          cursor: pointer;
+        }
+      }
+
+      &Message {
+        padding: 1rem;
+        border-top: 1px solid rgba($color: #0085ff, $alpha: 0.2);
+        width: 100%;
+        color: theme.$Recepto-Grey-Light-600;
+        overflow: hidden;
+        word-wrap: break-word;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        white-space: pre-wrap;
+
+        &.contacted {
+          color: theme.$Recepto-Grey-Light-200;
+        }
+      }
+    }
+  }
+
+  &Skeleton {
+    padding: 16px;
+    width: 100%;
+
+    &Options {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    &OptionItem {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 8px;
+      background-color: #f5f5f5;
+      width: 30%;
+    }
+
+    &Circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #e0e0e0;
+      animation: pulse 1.5s infinite ease-in-out;
+    }
+
+    &CircleLarge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: #e0e0e0;
+      animation: pulse 1.5s infinite ease-in-out;
+    }
+
+    &Lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    &LineShort {
+      height: 12px;
+      width: 40%;
+      background-color: #e0e0e0;
+      border-radius: 4px;
+      animation: pulse 1.5s infinite ease-in-out;
+    }
+
+    &LineMedium {
+      height: 12px;
+      width: 60%;
+      background-color: #e0e0e0;
+      border-radius: 4px;
+      animation: pulse 1.5s infinite ease-in-out;
+    }
+
+    &LineLong {
+      height: 12px;
+      width: 80%;
+      background-color: #e0e0e0;
+      border-radius: 4px;
+      animation: pulse 1.5s infinite ease-in-out;
+    }
+
+    &Body {
+      padding-top: 16px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    &Profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    &Message {
+      height: 80px;
+      background-color: #f5f5f5;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      animation: pulse 1.5s infinite ease-in-out;
+    }
+
+    &ContactItems {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    &ContactItem {
+      height: 36px;
+      background-color: #f5f5f5;
+      border-radius: 6px;
+      animation: pulse 1.5s infinite ease-in-out;
+    }
+  }
+
+  &RoleLoading {
+    min-width: 6rem;
+    width: 100%;
+    height: 0.75rem;
+    border-radius: 0 !important;
+  }
+
+  &CtaContactDetails {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: #eaf6ff;
+  }
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orb animation preview — Lottie spec</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        font-family: system-ui, sans-serif;
+        background: #f1f5f9;
+      }
+      h1 {
+        font-size: 1.25rem;
+        color: #334155;
+      }
+      .preview {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        animation:
+          orb-rotate 12s linear infinite,
+          orb-pulse 2.5s ease-in-out infinite;
+      }
+      @keyframes orb-rotate {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes orb-pulse {
+        0%,
+        100% {
+          box-shadow:
+            inset 0 2px 4px rgba(255, 255, 255, 0.5),
+            0 0 0 0 rgba(147, 197, 253, 0.4),
+            0 2px 6px rgba(0, 0, 0, 0.06);
+        }
+        50% {
+          box-shadow:
+            inset 0 2px 4px rgba(255, 255, 255, 0.7),
+            0 0 12px 2px rgba(147, 197, 253, 0.5),
+            0 0 20px 4px rgba(191, 219, 254, 0.3),
+            0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+      }
+      .themes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        max-width: 360px;
+        justify-content: center;
+      }
+      .theme-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 2px solid #cbd5e1;
+        cursor: pointer;
+        padding: 0;
+      }
+      .theme-btn:hover {
+        border-color: #64748b;
+      }
+      .theme-btn.active {
+        border-color: #0f172a;
+        box-shadow: 0 0 0 2px #fff;
+      }
+      .copy-hint {
+        font-size: 0.75rem;
+        color: #64748b;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Orb animation preview</h1>
+    <div class="preview" id="orb"></div>
+    <div class="themes" id="themes"></div>
+    <p class="copy-hint">Spec: orb-animation-spec.js · 32×32px · rotate 12s + pulse 2.5s</p>
+
+    <script>
+      // Inline copy of orb themes (from orb-animation-spec.js) for preview
+      const ORB_THEMES = [
+        { name: "Morning Dew", center: "#ffffff", mid: "#d1fae5", edge: "#a7f3d0" },
+        { name: "Golden Hour", center: "#ffffff", mid: "#ffedd5", edge: "#fed7aa" },
+        { name: "Crystal Clear", center: "#ffffff", mid: "#f1f5f9", edge: "#e2e8f0" },
+        { name: "Arctic Sky", center: "#ffffff", mid: "#cffafe", edge: "#a5f3fc" },
+        { name: "Lemon Sorbet", center: "#ffffff", mid: "#fef9c3", edge: "#fde047" },
+        { name: "Coral Reef", center: "#ffffff", mid: "#ffe4e6", edge: "#fda4af" },
+        { name: "Silver Mist", center: "#ffffff", mid: "#e2e8f0", edge: "#cbd5e1" },
+        { name: "Aqua Marina", center: "#ffffff", mid: "#e0f2fe", edge: "#7dd3fc" },
+        { name: "Sage Garden", center: "#ffffff", mid: "#dcfce7", edge: "#86efac" },
+        { name: "Blush Nude", center: "#ffffff", mid: "#ffe4e6", edge: "#fecdd3" },
+        { name: "Starlight", center: "#ffffff", mid: "#e0e7ff", edge: "#cbd5e1" },
+      ];
+
+      const orb = document.getElementById("orb");
+      const container = document.getElementById("themes");
+
+      function setOrbTheme(theme) {
+        orb.style.background = `radial-gradient(circle at 30% 30%, ${theme.center} 0%, ${theme.mid} 20%, ${theme.edge} 100%)`;
+      }
+
+      ORB_THEMES.forEach((theme, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "theme-btn" + (i === 0 ? " active" : "");
+        btn.title = theme.name;
+        btn.style.background = `radial-gradient(circle at 30% 30%, ${theme.center} 0%, ${theme.mid} 40%, ${theme.edge} 100%)`;
+        btn.addEventListener("click", () => {
+          setOrbTheme(theme);
+          container.querySelectorAll(".theme-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+        container.appendChild(btn);
+      });
+
+      setOrbTheme(ORB_THEMES[0]);
+    </script>
+  </body>
+</html>

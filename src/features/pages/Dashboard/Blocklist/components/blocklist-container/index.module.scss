@@ -1,0 +1,128 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.blocklistEmptyContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 400px;
+  padding: 2rem;
+
+  @media (max-width: 768px) {
+    min-height: 300px;
+    padding: 1.5rem;
+  }
+
+  @media (max-width: 480px) {
+    min-height: 250px;
+    padding: 1rem;
+  }
+
+  &Content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    max-width: 400px;
+    text-align: center;
+
+    @media (max-width: 480px) {
+      max-width: 100%;
+      gap: 0.75rem;
+    }
+
+    &Image {
+      width: 200px;
+      height: auto;
+      opacity: 0.8;
+
+      @media (max-width: 768px) {
+        width: 150px;
+      }
+
+      @media (max-width: 480px) {
+        width: 120px;
+      }
+    }
+
+    &Title {
+      @include typography.Heading-Title-L;
+      color: theme.$Recepto-Grey-Dark-700;
+      font-weight: 600;
+
+      @media (max-width: 768px) {
+        font-size: 1.125rem;
+      }
+
+      @media (max-width: 480px) {
+        font-size: 1rem;
+      }
+    }
+
+    &Description {
+      @include typography.Body-M;
+      color: theme.$Recepto-Grey-Light-600;
+
+      @media (max-width: 480px) {
+        font-size: 0.875rem;
+      }
+    }
+  }
+}
+
+.blocklistContainer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding-bottom: 2rem;
+  width: 100%;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+
+  &Wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+.blocklistCardWrapper {
+  width: 100%;
+}
+
+// Shimmer/Skeleton styles
+@keyframes blocklistShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeletonCard {
+  width: 100%;
+  height: 180px;
+  border-radius: 11px;
+  background: linear-gradient(
+    90deg,
+    theme.$Recepto-Grey-Light-100 25%,
+    theme.$Recepto-Grey-Light-200 37%,
+    theme.$Recepto-Grey-Light-100 63%
+  );
+  background-size: 400% 100%;
+  animation: blocklistShimmer 1.2s ease-in-out infinite;
+}

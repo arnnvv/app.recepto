@@ -1,0 +1,50 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.playConfigTabBar {
+  flex-shrink: 0;
+  display: flex;
+  gap: 2rem;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  width: 100%;
+
+  &Tab {
+    @include typography.Body-S($font-weight: 500);
+    padding: 0.75rem 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    color: theme.$Recepto-Grey-Light-600;
+    cursor: pointer;
+    transition: color 0.15s ease;
+    position: relative;
+
+    &:hover {
+      color: theme.$Recepto-Grey-Dark-800;
+      background: transparent;
+    }
+
+    &Active {
+      color: theme.$Recepto-Brand-600;
+      background: transparent;
+      font-weight: 600;
+      box-shadow: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: theme.$Recepto-Brand-600;
+        border-radius: 2px 2px 0 0;
+      }
+    }
+  }
+}

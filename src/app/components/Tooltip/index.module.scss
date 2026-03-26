@@ -1,0 +1,260 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.tooltip {
+  position: relative;
+  --tooltip-text-color: white;
+  --tooltip-background-color: white;
+  --tooltip-margin: 3.5rem;
+  --tooltip-arrow-size: 0.75rem;
+
+  &Content {
+    position: absolute;
+    left: 50%;
+    border-radius: 0.5rem;
+    transform: translateX(-50%);
+    z-index: 100;
+    box-shadow: 2px 4px 7.8px 0px rgba(0, 0, 0, 0.25);
+    text-wrap: wrap;
+    white-space: normal;
+    word-break: break-word;
+
+    &::before {
+      content: " ";
+      left: 50%;
+      border: solid transparent;
+      height: 0;
+      width: 0;
+      position: absolute;
+      pointer-events: none;
+      border-width: var(--tooltip-arrow-size);
+      margin-left: calc(var(--tooltip-arrow-size) * -1);
+    }
+
+    &Top {
+      bottom: calc(100% + 0.75rem);
+
+      &::before {
+        top: 100%;
+        border-top-color: var(--tooltip-background-color);
+      }
+    }
+
+    &Right {
+      left: calc(100% + (var(--tooltip-margin) / 4));
+      top: 50%;
+      transform: translateX(0) translateY(-50%);
+
+      &::before {
+        left: calc(var(--tooltip-arrow-size) * -1);
+        top: 50%;
+        transform: translateX(0) translateY(-50%);
+        border-right-color: var(--tooltip-background-color);
+      }
+    }
+
+    &Bottom {
+      top: calc(100% + 0.75rem);
+
+      &::before {
+        bottom: 100%;
+        border-bottom-color: var(--tooltip-background-color);
+      }
+    }
+
+    &Left {
+      left: auto;
+      left: auto;
+      right: calc(100% + var(--tooltip-margin));
+      top: 50%;
+      transform: translateX(0) translateY(-50%);
+
+      &::before {
+        left: auto;
+        right: calc(var(--tooltip-arrow-size) * -2);
+        top: 50%;
+        transform: translateX(0) translateY(-50%);
+        border-left-color: var(--tooltip-background-color);
+      }
+    }
+
+    // &.leave {
+    //   animation: fadeOut 2s forwards;
+    //   animation-timing-function: cubic-bezier(0.75, 0.195, 0.815, 0.25);
+    // }
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+// Base wrapper for react-tooltip container
+.tooltipWrapper {
+  background-color: theme.$Recepto-Base-White !important;
+  color: theme.$Recepto-Grey-Dark-800 !important;
+  border-radius: 12px !important;
+  padding: 0 !important;
+  font-size: 13px;
+  font-weight: 400;
+  z-index: 999999;
+  max-width: min(320px, 90vw);
+  white-space: normal !important;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  box-shadow:
+    0 10px 40px rgba(16, 24, 40, 0.12),
+    0 4px 12px rgba(16, 24, 40, 0.08) !important;
+  transition: opacity 0.2s ease !important;
+
+  // Let react-tooltip handle the border via the border="" prop so the arrow matches
+  // However we can still style the arrow background if needed
+  :global(.react-tooltip-arrow) {
+    background-color: theme.$Recepto-Base-White !important;
+  }
+
+  &NoBorder {
+    border: none;
+  }
+
+  // Simple content (content prop only) - unique name to avoid collision with .tooltip &Content
+  .tooltipSimpleContent {
+    padding: 10px 14px;
+    @include typography.Body-S;
+    color: theme.$Recepto-Grey-Light-800;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.45;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    white-space: normal;
+    text-align: left;
+    max-width: 100%;
+  }
+}
+
+// Enhanced tooltip styles
+.enhancedTooltip {
+  background: theme.$Recepto-Base-White;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.tooltipImage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  &.clickable {
+    cursor: pointer;
+
+    &:hover .imageOverlay {
+      opacity: 1;
+    }
+  }
+}
+
+.imageOverlay {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 4px;
+  padding: 4px;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tooltipBody {
+  padding: 14px 16px;
+  min-width: 0;
+  white-space: normal;
+}
+
+.tooltipHeader {
+  @include typography.Heading-Title-XS;
+  color: theme.$Recepto-Grey-Light-900;
+  margin: 0 0 6px 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+.tooltipDescription {
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-600;
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  max-width: 100%;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.tooltipFooter {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid theme.$Recepto-Grey-Light-200;
+}
+
+.learnMoreButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: theme.$Recepto-Brand-600;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: theme.$Recepto-Brand-700;
+    text-decoration: underline;
+  }
+
+  &:focus {
+    outline: 2px solid theme.$Recepto-Brand-200;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}

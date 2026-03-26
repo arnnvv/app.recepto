@@ -1,0 +1,24 @@
+.pricing-feature {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &__icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: #10b981;
+    margin-right: 0.75rem;
+    margin-top: 0.125rem;
+    flex-shrink: 0;
+  }
+
+  &__text {
+    color: #4b5563;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+}

@@ -1,0 +1,49 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 1rem;
+  font-size: 12px;
+  font-weight: 500;
+  width: fit-content;
+  font-family: "Inter", sans-serif;
+
+  &Icon {
+    margin-right: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 0.9rem;
+    }
+  }
+
+  &Blue {
+    background-color: #f0f9ff;
+    color: #026aa2;
+  }
+
+  &Red {
+    background-color: #fffaeb;
+    color: #b54708;
+  }
+
+  &Green {
+    background-color: #ecfdf3;
+    color: #027a48;
+  }
+
+  &Yellow {
+    background-color: #eff8ff;
+    color: #175cd3;
+  }
+
+  &Purple {
+    background-color: #eef4ff;
+    color: #3538cd;
+  }
+}

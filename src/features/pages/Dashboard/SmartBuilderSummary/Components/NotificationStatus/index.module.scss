@@ -1,0 +1,41 @@
+@use "@theme" as theme;
+@use "@utilities/typography" as typography;
+
+.notificationStatus {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-family: "Plus Jakarta Sans";
+  @include typography.Tag-M;
+  font-weight: 500;
+
+  &Icon {
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &Text {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  &.replied {
+    background: theme.$Recepto-Success-100;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    @include typography.Body-S;
+    color: theme.$Recepto-Success-800;
+  }
+
+  &.processing {
+    background: theme.$Recepto-Brand-100;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    @include typography.Body-S;
+    color: theme.$Recepto-Brand-800;
+  }
+}

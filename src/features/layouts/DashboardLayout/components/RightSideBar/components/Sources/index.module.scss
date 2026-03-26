@@ -1,0 +1,29 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.sources {
+  &Container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    &Heading {
+      h3 {
+        font-size: 1rem;
+        font-weight: 500;
+      }
+    }
+  }
+
+  &PlatformLoading {
+    padding: 0.25rem 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &Icon {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+  }
+}

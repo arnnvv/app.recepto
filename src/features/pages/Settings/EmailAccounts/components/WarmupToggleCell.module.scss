@@ -1,0 +1,104 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.warmupToggleCell {
+  display: flex;
+  align-items: center;
+}
+
+.toggleWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.toggleSwitch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+
+  &:focus-visible {
+    .slider {
+      box-shadow: 0 0 0 3px rgba(63, 100, 239, 0.2);
+    }
+  }
+
+  &.updating {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+
+  .toggleSwitch.disabled & {
+    background: theme.$Recepto-Grey-Light-300;
+  }
+
+  .toggleSwitch.enabled & {
+    background: theme.$Recepto-Success-600;
+  }
+
+  .toggleSwitch:hover:not(.updating).disabled & {
+    background: theme.$Recepto-Grey-Light-400;
+  }
+
+  .toggleSwitch:hover:not(.updating).enabled & {
+    background: theme.$Recepto-Success-700;
+  }
+}
+
+.thumb {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: theme.$Recepto-White;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  left: 3px;
+
+  .toggleSwitch.enabled & {
+    transform: translateX(20px);
+  }
+
+  .toggleSwitch.updating & {
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+}
+
+.label {
+  @include typography.Tag-L;
+  color: theme.$Recepto-Grey-Light-800;
+  user-select: none;
+  min-width: 28px;
+
+  .toggleSwitch.enabled ~ & {
+    color: theme.$Recepto-Success-700;
+    font-weight: 600;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

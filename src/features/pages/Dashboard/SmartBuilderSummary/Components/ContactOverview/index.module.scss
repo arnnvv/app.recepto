@@ -1,0 +1,100 @@
+@use "@theme" as theme;
+@use "@typography" as typography;
+.contactCounts {
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  &Searching {
+    @include typography.Body-S;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: theme.$Recepto-Grey-Dark-700;
+    background-color: theme.$Recepto-Grey-Dark-100;
+    width: fit-content;
+    border-radius: 4px;
+    padding: 6px;
+  }
+
+  &NotFound {
+    @include typography.Body-S;
+    display: flex;
+    flex-direction: row;
+
+    gap: 0.2rem;
+    color: theme.$Recepto-Grey-Light-500;
+    span {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+  &Badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.2rem 0.5rem;
+    border-radius: 1rem;
+    gap: 0.25rem;
+
+    &.refunded {
+      color: theme.$Recepto-Green-600;
+      background-color: #ecfdf3;
+    }
+
+    &.processing {
+      color: theme.$Recepto-Orange-800;
+      background-color: #fcf6ed;
+
+      &::before {
+        content: "";
+        width: 0.4rem;
+        height: 0.4rem;
+        background-color: theme.$Recepto-Orange-800;
+        border-radius: 50%;
+      }
+    }
+  }
+
+  &Enriched {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+
+    &Badge {
+      padding: 0.2rem 0.5rem;
+      font-size: 0.9rem;
+      border-radius: 4px;
+      color: theme.$Recepto-Brand-700;
+      background-color: theme.$Recepto-Brand-100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.3rem;
+
+      img {
+        height: 0.875rem;
+        width: 0.875rem;
+      }
+    }
+
+    &Extra {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.9rem;
+      border-radius: 4px;
+      color: theme.$Recepto-Grey-Dark-700;
+      background-color: theme.$Recepto-Grey-Dark-100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.25rem;
+    }
+  }
+}

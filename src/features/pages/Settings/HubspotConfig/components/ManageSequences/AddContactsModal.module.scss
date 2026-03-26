@@ -1,0 +1,399 @@
+@use "@utilities/typography" as typography;
+@use "@theme" as theme;
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.15s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modalContent {
+  background: theme.$Recepto-Base-White;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  animation: slideUp 0.2s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px 24px;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+  flex-shrink: 0;
+
+  .headerInfo {
+    flex: 1;
+    min-width: 0;
+
+    h3 {
+      @include typography.Heading-Title-L($font-size: 18px, $font-weight: 600);
+      margin: 0 0 4px 0;
+      color: theme.$Recepto-Grey-Light-900;
+    }
+
+    .sequenceName {
+      @include typography.Body-S($font-size: 13px);
+      color: theme.$Recepto-Grey-Light-600;
+      margin: 0;
+    }
+  }
+
+  .closeButton {
+    background: transparent;
+    border: none;
+    color: theme.$Recepto-Grey-Light-500;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+    margin-left: 16px;
+
+    &:hover {
+      background: theme.$Recepto-Grey-Light-50;
+      color: theme.$Recepto-Grey-Light-900;
+    }
+  }
+}
+
+.modalBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+}
+
+.senderEmailSection {
+  padding-bottom: 16px;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+
+  .label {
+    @include typography.Body-S($font-size: 13px, $font-weight: 600);
+    color: theme.$Recepto-Grey-Light-900;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .senderEmailInput {
+    @include typography.Body-S($font-size: 13px);
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    border-radius: 6px;
+    background: theme.$Recepto-Base-White;
+    color: theme.$Recepto-Grey-Light-900;
+    transition: all 0.15s ease;
+
+    &:focus {
+      outline: none;
+      border-color: theme.$Recepto-Brand-500;
+      box-shadow: 0 0 0 2px theme.$Recepto-Brand-25;
+    }
+
+    &::placeholder {
+      color: theme.$Recepto-Grey-Light-500;
+    }
+  }
+
+  .helperText {
+    @include typography.Body-XS($font-size: 11px);
+    color: theme.$Recepto-Grey-Light-600;
+    margin: 6px 0 0 0;
+  }
+}
+
+.filtersSection {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.searchWrapper {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+
+  .searchIcon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: theme.$Recepto-Grey-Light-500;
+    pointer-events: none;
+    width: 14px;
+    height: 14px;
+  }
+
+  .searchInput {
+    @include typography.Body-S($font-size: 13px);
+    width: 100%;
+    padding: 8px 12px 8px 34px;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    border-radius: 6px;
+    background: theme.$Recepto-Base-White;
+    color: theme.$Recepto-Grey-Light-900;
+    transition: all 0.15s ease;
+
+    &:focus {
+      outline: none;
+      border-color: theme.$Recepto-Brand-500;
+      box-shadow: 0 0 0 2px theme.$Recepto-Brand-25;
+    }
+
+    &::placeholder {
+      color: theme.$Recepto-Grey-Light-500;
+    }
+  }
+}
+
+.segmentFilter {
+  min-width: 200px;
+
+  .label {
+    @include typography.Body-S($font-size: 13px, $font-weight: 600);
+    color: theme.$Recepto-Grey-Light-900;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .segmentSelect {
+    @include typography.Body-S($font-size: 13px);
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid theme.$Recepto-Grey-Light-300;
+    border-radius: 6px;
+    background: theme.$Recepto-Base-White;
+    color: theme.$Recepto-Grey-Light-900;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:focus {
+      outline: none;
+      border-color: theme.$Recepto-Brand-500;
+      box-shadow: 0 0 0 2px theme.$Recepto-Brand-25;
+    }
+  }
+}
+
+.selectionControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+}
+
+.selectAllButton {
+  @include typography.Body-S($font-size: 13px, $font-weight: 500);
+  background: transparent;
+  border: none;
+  color: theme.$Recepto-Brand-600;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: theme.$Recepto-Brand-25;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.selectedCount {
+  @include typography.Body-S($font-size: 13px, $font-weight: 600);
+  color: theme.$Recepto-Brand-600;
+  background: theme.$Recepto-Brand-25;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.contactsList {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid theme.$Recepto-Grey-Light-200;
+  cursor: pointer;
+  transition: all 0.1s ease;
+
+  &:hover {
+    background: theme.$Recepto-Grey-Light-50;
+  }
+
+  &.selected {
+    background: theme.$Recepto-Brand-25;
+    border-color: theme.$Recepto-Brand-200;
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  border: 2px solid theme.$Recepto-Grey-Light-300;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all 0.15s ease;
+  background: theme.$Recepto-Base-White;
+
+  svg {
+    color: theme.$Recepto-Base-White;
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.contactItem.selected .checkbox {
+  background: theme.$Recepto-Brand-600;
+  border-color: theme.$Recepto-Brand-600;
+}
+
+.contactInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.contactName {
+  @include typography.Body-M($font-size: 14px, $font-weight: 500);
+  color: theme.$Recepto-Grey-Light-900;
+  margin-bottom: 4px;
+}
+
+.contactDetails {
+  @include typography.Body-S($font-size: 12px);
+  color: theme.$Recepto-Grey-Light-600;
+  margin-bottom: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.contactMeta {
+  @include typography.Body-XS($font-size: 11px);
+  color: theme.$Recepto-Grey-Light-500;
+}
+
+.loadingContainer,
+.errorContainer,
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  @include typography.Body-S;
+  color: theme.$Recepto-Grey-Light-600;
+  gap: 12px;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loadMoreContainer {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
+  border-top: 1px solid theme.$Recepto-Grey-Light-200;
+  margin-top: 8px;
+}
+
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid theme.$Recepto-Grey-Light-200;
+  flex-shrink: 0;
+  background: theme.$Recepto-Grey-Light-50;
+}
+
+@media (max-width: 768px) {
+  .modalContent {
+    max-width: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .filtersSection {
+    flex-direction: column;
+  }
+
+  .searchWrapper,
+  .segmentFilter {
+    width: 100%;
+  }
+}
